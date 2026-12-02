@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive</title>
+<!-- The Archive · console and briefing · v2 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<link rel="stylesheet" href="archive.css">
+</head>
+<body>
+<header id="hud"></header>
+
+<main>
+
+<!-- TITLE -->
+<section class="screen" id="title">
+  <div class="title-wrap">
+    <div id="titleTablet" class="tablet"></div>
+    <h1>THE ARCHIVE</h1>
+    <div class="tag">Records are being lost. Some can still be brought back.</div>
+    <div class="callbox">
+      <label for="callsign" class="mono" style="text-align:center">Agent, enter a callsign</label>
+      <input type="text" id="callsign" data-key="callsign" maxlength="24" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="btns"><button class="btn amber" id="beginBtn" type="button">Begin</button></div>
+    <div class="title-foot">Global History I · Unit 2 · The First Civilizations</div>
+  </div>
+</section>
+
+<!-- TRANSMISSION -->
+<section class="screen" id="b0">
+  <div class="eyebrow">Briefing · Transmission · about 10 minutes</div>
+  <h2>A message, waiting for you</h2>
+  <div class="now"><strong>What to do now:</strong> read each part of the message. Click Next to bring up the next part. At the end, open the leap board.</div>
+
+  <div class="tx">
+    <div class="tx-head"><span>Incoming · The Archive · to <span id="txCall">agent</span></span><span id="txCount"></span></div>
+    <div class="beat"><p>Records get lost. Tablets crumble, papyrus rots, cities burn, and the people who could read a script die without teaching anyone. Most of what the first cities wrote down is gone. The Archive exists to get some of it back before it goes.</p></div>
+    <div class="beat"><p>We do this with agents. An agent goes into a place and a time, lives in it, and brings records out. That is dangerous work, and agents do not go alone. Behind every agent there is a Chair: someone who sits with the Archive open, reads what earlier agents brought back, and tells the agent in the field what the records say and what to do.</p></div>
+    <div class="beat"><p>You are going to be both. In some places you are the agent on the ground, and your job is to find the records and get them home. In the next place you are the Chair, and the only records you have are the ones you, as the agent, brought back. If you came home with nothing, the Chair has nothing. That is the rule, and it is why agents read what they are carrying.</p></div>
+    <div class="beat"><p>Today is your briefing. You learn the ground you will be working: four rivers, four civilizations, and the seven things every one of them built. You learn what the Chair has to know about any record before trusting it. And you open your Archive, which is almost empty, because nobody has gone yet.</p></div>
+    <div class="beat"><p><strong>The unit, in plain words.</strong> Unit 1 ended with a pile of grain and somebody guarding it. Unit 2 is what happens when the pile gets enormous. Along four rivers, between about 3500 and 1000 BCE, villages became cities of tens of thousands of people, and those people invented the things you live inside: writing, law, taxes, schools, kings, armies, calendars, and the idea that a stranger will keep a promise because it is written down.</p><p>The unit's question is <strong>What does every civilization need, and what does it cost?</strong> The cost part is the part people skip. You will not.</p></div>
+    <div class="beat"><p><strong>What you will make over the unit.</strong></p>
+      <ul>
+        <li>Today: the map, the seven features, and your Archive with its rules.</li>
+        <li>Five leaps, one each sitting: Ur, Babylon, Egypt, the Indus, and your own world. Agent in one, Chair in the next.</li>
+        <li>An Archive full of records you brought back, each one with its bookmark filled in.</li>
+        <li>Your Technology Ledger's first entry, on writing, and Crisis Card 2 for your world.</li>
+      </ul></div>
+    <div class="beat"><p><strong>How this console works.</strong> Everything you type saves in this browser. The bar at the top shows your clearance, the features you have found, and the records you hold. Agent trust is dark because no agent is in the field yet.</p><p>Reference opens the stacks, where you look things up. At the end of every day, press <strong>File report</strong>. It downloads a file with all of your answers. Put that file where your Global History work goes.</p><p>You need clearance before your first leap. Clearance is four checks. They are on the leap board.</p></div>
+    <div class="pips" id="pips"></div>
+  </div>
+  <div class="btns"><button class="btn" id="txNext" type="button">Next</button><button class="btn amber" id="txDone" type="button" style="display:none">Open the leap board</button></div>
+</section>
+
+<!-- LEAP BOARD -->
+<section class="screen" id="board">
+  <div class="eyebrow">The Archive · Home</div>
+  <h2>Leap board</h2>
+  <div class="now"><strong>What to do now:</strong> <span id="boardNow"></span></div>
+
+  <div class="mapbox" id="boardMap"></div>
+  <div class="mapbox" style="margin-top:.5rem" id="rail"></div>
+  <p class="small">The map fills in as you calibrate it. The line under it is time. BCE years count down, so left is earlier.</p>
+
+  <h3>Clearance</h3>
+  <div class="missions" id="missions"></div>
+  <h3>Leaps</h3>
+  <div class="missions" id="leaps"></div>
+</section>
+
+<!-- CHECK 1 -->
+<section class="screen" id="b1">
+  <div class="eyebrow">Clearance · Check 1 of 4 · about 25 minutes</div>
+  <h2>Calibrate the leap drive: the four rivers</h2>
+  <div class="now"><strong>What to do now:</strong> click a pin on the map. Name its river, the civilization that grew along it, the modern country it is in today, and roughly when it began. Try from memory first, then open Reference to check. A pin locks on when the river is right. Do all four pins. Then answer the two questions and set the leap dial.</div>
+
+  <p>The leap drive cannot drop an agent near a river it cannot name. Every one of the first civilizations grew along a river that floods. Not a river that is nice to look at: one that comes up over its banks every year and leaves mud behind. That mud is the richest soil on earth, and it is also the reason these places needed organizing. A flood that feeds your field this year can drown your village next year, and the only way to control it is thousands of people digging channels on somebody's orders.</p>
+
+  <div class="mapbox" id="calMap"></div>
+  <div class="panel" style="margin-top:.5rem">
+    <div class="pintabs" id="pintabs"></div>
+    <div id="pinforms"></div>
+  </div>
+
+  <div class="panel">
+    <label for="map_common">Look at where the four pins sit on the map. What do all four places have in common besides a river? Think about how far north they are, and what kind of land is around them. Two sentences.</label>
+    <textarea class="short" id="map_common" data-key="map_common"></textarea>
+    <label for="map_flood">A river that floods every year is a gift and a threat at the same time. Say what the gift is and what the threat is, and then say what a village has to do about the threat. Three sentences.</label>
+    <textarea id="map_flood" data-key="map_flood"></textarea>
+  </div>
+
+  <h3>Set the leap dial: how long ago is this?</h3>
+  <p>You mixed up two Jerichos by six thousand years, so the dial gets set by hand. BCE dates count down toward zero. 3500 BCE is earlier than 1000 BCE. To find how long ago a BCE date is, add it to the current year: 3500 plus 2026 is about 5,500 years ago. Type an answer and press Enter. The dial holds when the number is right.</p>
+  <div class="panel" id="dials">
+    <div class="dial"><label for="d1">Uruk's temple district was busy around 3200 BCE. How many years ago is that?</label><input type="text" id="d1" data-key="d1" inputmode="numeric"><span class="chip" data-chip="1">not set</span></div>
+    <div class="dial"><label for="d2">Hammurabi ruled Babylon around 1750 BCE. How many years passed between 3200 BCE and 1750 BCE?</label><input type="text" id="d2" data-key="d2" inputmode="numeric"><span class="chip" data-chip="2">not set</span></div>
+    <div class="dial"><label for="d3">The Jericho tower is from about 8000 BCE. The story in Joshua is set around 1400 BCE. How many years apart are they?</label><input type="text" id="d3" data-key="d3" inputmode="numeric"><span class="chip" data-chip="3">not set</span></div>
+    <div class="dial"><label for="d4">Which is older: 2050 BCE or 1750 BCE? By how much? Write both the year and the number.</label><input type="text" id="d4" data-key="d4"><span class="chip" data-chip="4">not set</span></div>
+  </div>
+
+  <div class="btns"><button class="btn ghost" data-go="board" type="button">Leap board</button><button class="btn" data-go="b2" data-needs="1" type="button">Next: field scanner</button><span class="need" data-need="1"></span></div>
+</section>
+
+<!-- CHECK 2 -->
+<section class="screen" id="b2">
+  <div class="eyebrow">Clearance · Check 2 of 4 · about 30 minutes</div>
+  <h2>Field scanner: the seven features</h2>
+  <div class="now"><strong>What to do now:</strong> the scanner is pointed at a river city. Click on the parts of the picture where you think something important is going on. There are seven things to find. Each time you find one, write it up underneath: what it means in your own words, one real example from any of the four civilizations (open Reference), and who paid for it.</div>
+
+  <p>Historians in New York use a list of seven things that every early civilization had. It is a checklist, like the one you used in The Dig for what a settled village leaves behind. The list is worth knowing because you will meet it again on the Grade 10 exam, but it is worth more than that: it is what the Chair looks for when an agent describes a place. If an agent reports a city with all seven, the Chair knows what kind of place it is before reading a single record.</p>
+  <p>The third box is the one that matters most and the one most people leave blank. Every feature on this list cost somebody something: labor, grain, freedom, or a lifetime at a grindstone. Name them.</p>
+
+  <div class="scanbar"><span id="scanCount"></span><span><button class="btn ghost" id="pingBtn" type="button">Ping (shows where to look, costs 3 points)</button></span></div>
+  <div class="scene" id="scene"></div>
+  <div class="readout" id="readout" aria-live="polite"><span class="sig">Scanner ready</span><p>This city is drawn for training. It is no one real place. Click on it.</p></div>
+
+  <div class="panel teal">
+    <h3 style="margin-top:0">A worked example, from Unit 1</h3>
+    <p><strong>Feature: Social classes.</strong> <strong>In my words:</strong> some people are above others and it stays that way; the ones on top decide, eat first, and do not haul stone. <strong>Example:</strong> Uruk, around 3200 BCE: the temple's priests handed out grain in ration bowls to the workers who brought it in, so one group decided and another group carried. <strong>Who paid:</strong> the carriers, who filled the storehouse and got a bowl back.</p>
+  </div>
+
+  <div id="features"></div>
+
+  <div class="panel">
+    <label for="feat_who">Look at your seven "who paid" answers. Is it the same group every time, or different groups? One sentence.</label>
+    <textarea class="short" id="feat_who" data-key="feat_who"></textarea>
+  </div>
+
+  <div class="btns"><button class="btn ghost" data-go="b1" type="button">Back</button><button class="btn" data-go="b3" data-needs="2" type="button">Next: the Chair's desk</button><span class="need" data-need="2"></span></div>
+</section>
+
+<!-- CHECK 3 -->
+<section class="screen" id="b3">
+  <div class="eyebrow">Clearance · Check 3 of 4 · about 20 minutes</div>
+  <h2>The Chair's desk: six questions</h2>
+  <div class="now"><strong>What to do now:</strong> one record is on the desk. Pick up each of the six lenses in turn. Read what the lens asks and why it matters, then answer it for this record. A lens turns green when it has an answer.</div>
+
+  <p>When an agent brings a record back, the Chair does not start by asking "is this true." The Chair starts by asking six things about the record itself. Together they are called <strong>sourcing</strong>, and they are the same six questions you will be asked about every document on the Grade 10 exam. You will answer them so many times this year that by June you will ask them without noticing.</p>
+  <p>An earlier agent brought back one record from Uruk. You know it. It is the first lines of <em>Gilgamesh</em>, which you read in English. Answer from what you remember and what Reference says about the poem. "Unknown" is allowed if you say why.</p>
+
+  <div class="desk">
+    <div class="obj"><div id="deskTablet" class="tablet" style="width:100%;max-width:none"></div><div class="cap">RECORD 001 · Gilgamesh, first lines · from Uruk</div></div>
+    <div>
+      <div class="lenses" id="lenses"></div>
+      <div id="lensbodies">
+        <div class="lensbody"><div class="q"><strong>1. What is it?</strong> A law code, a letter, a list, a poem, a carving, a receipt. The kind of thing tells you what it can and cannot tell you. A receipt is honest about grain and silent about feelings.</div><label for="g_what">1. What is it?</label><input type="text" id="g_what" data-key="g_what"></div>
+        <div class="lensbody"><div class="q"><strong>2. Who made it?</strong> A king, a scribe, a priest, a worker, a stranger writing centuries later. If you cannot say, write "unknown," which is an answer. Then ask what the maker wanted.</div><label for="g_who">2. Who made it?</label><input type="text" id="g_who" data-key="g_who"></div>
+        <div class="lensbody"><div class="q"><strong>3. When, and where?</strong> At the time of the events or long after? In the place or far away? A record written four hundred years after the events is still a record, but of a different thing.</div><label for="g_when">3. When and where?</label><input type="text" id="g_when" data-key="g_when"></div>
+        <div class="lensbody"><div class="q"><strong>4. Who was it for?</strong> The gods, the king's subjects, a business partner, the maker's own future. A thing written to be seen in a public square says something about why it says what it says.</div><label for="g_for">4. Who was it for?</label><input type="text" id="g_for" data-key="g_for"></div>
+        <div class="lensbody"><div class="q"><strong>5. Why was it made?</strong> To count, to command, to praise, to remember, to persuade. Most records that survive were made by people who wanted to be seen a certain way.</div><label for="g_why">5. Why was it made?</label><input type="text" id="g_why" data-key="g_why"></div>
+        <div class="lensbody"><div class="q"><strong>6. What does the maker want me to believe, and what do they leave out?</strong> Hammurabi's code opens by saying the king protects the weak. Then the laws price a nobleman's injury higher than a commoner's. Both are on the stone. The Chair reads both.</div><label for="g_believe">6. What does the maker want me to believe about Uruk and its king, and what do the first lines leave out?</label><textarea class="short" id="g_believe" data-key="g_believe"></textarea></div>
+      </div>
+      <div class="btns" style="margin-top:.8rem"><button class="btn ghost" id="lensNext" type="button">Next lens</button></div>
+    </div>
+  </div>
+
+  <div class="btns"><button class="btn ghost" data-go="b2" type="button">Back</button><button class="btn" data-go="b4" data-needs="3" type="button">Next: open your Archive</button><span class="need" data-need="3"></span></div>
+</section>
+
+<!-- CHECK 4 -->
+<section class="screen" id="b4">
+  <div class="eyebrow">Clearance · Check 4 of 4 · about 10 minutes</div>
+  <h2>Open your Archive</h2>
+  <div class="now"><strong>What to do now:</strong> read the standing orders. Make the Archive doc. Put Record 001 in it. Paste the link, answer the last question, and request clearance.</div>
+
+  <p>This is the vault. One record is held. Every other slot is empty until an agent fills it, and the agent is you.</p>
+  <div class="vault" id="vault"></div>
+
+  <p>Your Archive also lives in a Google Doc called <strong>The Archive</strong>. Every record you bring back as an agent goes in it, and the Chair works only from it. One record, one entry, this shape:</p>
+  <div class="panel teal">
+    <p><strong>Record:</strong> the name of the thing, and a link if it is online.<br>
+    <strong>Brought back from:</strong> the leap it came from.<br>
+    <strong>The six questions:</strong> what, who, when and where, for whom, why, and what the maker wants me to believe and leaves out.<br>
+    <strong>What it can tell the Chair:</strong> one or two lines on what this record is good for and what it is useless for.</p>
+  </div>
+
+  <h3>Standing orders of the Archive</h3>
+  <ol>
+    <li>Nothing goes in without the six questions answered. "Unknown" counts if you say why.</li>
+    <li>The Chair can only use what is in the Archive. If the agent did not bring it back, the Chair does not have it.</li>
+    <li>Some records you will be handed are real and some are rendered: written for the game to set up a situation, the way The Dig added finds from other sites. At the end of every leap you find out which were which, and you are asked which you thought were real and why. Rendered records never carry facts about history, only the agent's situation.</li>
+    <li>Advice from the Chair always has three parts: what I found, who made it and why, what to do. Advice with no record behind it costs the agent trust.</li>
+  </ol>
+
+  <h3>Record 001, from your answers at the desk</h3>
+  <div class="panel amber">
+    <dl class="entry" id="entry"></dl>
+    <div class="btns" style="margin-top:.9rem"><button class="btn ghost" id="copyEntry" type="button">Copy this entry</button><span class="small">Paste it into your Archive doc, then add the last line yourself: what it can tell the Chair.</span></div>
+  </div>
+
+  <div class="panel">
+    <label for="archive_link">Make the Archive doc now and put the Gilgamesh entry in it. Paste the link to the doc here.</label>
+    <input type="text" id="archive_link" data-key="archive_link">
+    <label for="curious">One sentence before you go: which of the four places are you most curious to be dropped into, and why?</label>
+    <textarea class="short" id="curious" data-key="curious"></textarea>
+  </div>
+
+  <div class="btns"><button class="btn ghost" data-go="b3" type="button">Back</button><button class="btn amber" data-go="cleared" data-needs="4" type="button">Request clearance</button><span class="need" data-need="4"></span></div>
+</section>
+
+<!-- CLEARED -->
+<section class="screen" id="cleared">
+  <div class="cleared">
+    <div class="eyebrow">The Archive · to <span id="clCall">agent</span></div>
+    <div class="big">CLEARANCE GRANTED</div>
+    <div class="score"><span id="scoreNum">0</span></div>
+    <div class="small mono">clearance score, out of 100</div>
+    <div class="tally" id="tally"></div>
+    <p class="small" style="max-width:34rem;margin:0 auto">The score counts only what the console can check: the rivers, the dial, and the pings. Dad reads everything you wrote.</p>
+    <div class="now" style="text-align:left;max-width:34rem;margin:1.2rem auto"><strong>What to do now:</strong> press File report. It downloads today's file. Put it where your Global History work goes.</div>
+    <div class="btns" style="justify-content:center"><button class="btn amber" id="clReport" type="button">File report</button><button class="btn ghost" data-go="board" type="button">Leap board</button></div>
+    <p style="margin-top:1.4rem"><strong>Next time:</strong> Leap 1. Ur, about 2050 BCE. You are the agent.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- REFERENCE DRAWER -->
+<aside class="drawer" id="drawer" aria-label="Reference">
+  <button class="btn ghost x" data-drawer-close type="button">Close</button>
+  <div class="eyebrow">Reference stacks</div>
+  <h2>Where to look</h2>
+  <p>Use these for the map, the seven features, and the Gilgamesh record. Links open in a new tab. Pull facts; do not copy sentences.</p>
+  <h3>The four civilizations, one page each</h3>
+  <p>For the map and for examples of the seven features. Read the opening section and the sections on cities, government, religion, and writing. Skip the dynasty lists.</p>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Mesopotamia" target="_blank" rel="noopener">Wikipedia, Mesopotamia</a> (Pin 1)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Ancient_Egypt" target="_blank" rel="noopener">Wikipedia, Ancient Egypt</a> (Pin 2)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Indus_Valley_Civilisation" target="_blank" rel="noopener">Wikipedia, Indus Valley Civilisation</a> (Pin 3)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Shang_dynasty" target="_blank" rel="noopener">Wikipedia, Shang dynasty</a> (Pin 4)</li>
+  </ul>
+  <h3>The seven features, as New York teaches them</h3>
+  <p><a href="https://en.wikipedia.org/wiki/Civilization" target="_blank" rel="noopener">Wikipedia, Civilization</a>, the section on characteristics. The seven in the scanner are the ones the New York framework lists: cities, organized government, organized religion, job specialization, social classes, writing, and technology (including monuments and public works).</p>
+  <h3>Gilgamesh, for the six questions</h3>
+  <p><a href="https://en.wikipedia.org/wiki/Epic_of_Gilgamesh" target="_blank" rel="noopener">Wikipedia, Epic of Gilgamesh</a>, the sections on history and on the tablets. Look for: when the earliest versions were written, in what language, by whom (if known), and when the version we read was put together. Your own notes from English count too.</p>
+  <h3>Your own Unit 1 work</h3>
+  <p>The Two Towns reveal (Uruk) and your Jericho table are both sources for the seven features and for "who paid." Use them.</p>
+</aside>
+
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Your answers save in this browser only. File a report at the end of each day.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  var MAP={"land":"M336 524L338 534L340 538L339 542L338 544L335 539L333 542L335 548L334 551L332 553L331 560L328 569L324 580L319 595L316 606L313 616L306 617L299 621L295 619L288 616L286 612L286 605L283 598L282 592L283 587L287 585L287 583L291 577L292 571L290 568L288 563L288 555L290 551L292 546L296 545L300 544L303 542L307 542L311 538L318 533L320 529L319 525L322 526L327 521L327 516L330 512L332 516L334 519L336 524ZM1084 526L1087 532L1093 529L1095 533L1099 536L1098 539L1100 546L1101 550L1103 551L1105 558L1104 562L1107 568L1116 572L1121 576L1127 579L1126 581L1130 586L1133 595L1137 593L1140 596L1142 595L1143 604L1149 609L1153 612L1159 618L1161 625L1161 629L1161 634L1165 641L1164 648L1163 652L1161 656L1159 656L1156 656L1150 656L1147 656L1144 656L1142 656L1139 656L1137 656L1136 656L1131 656L1122 656L1115 656L1111 656L1107 656L1100 656L1095 656L1096 656L1092 656L1085 656L1078 656L1073 656L1069 656L1061 656L1056 656L1054 656L1053 656L1049 656L1041 656L1044 656L1042 656L1038 656L1031 656L1035 656L1036 656L1039 656L1038 656L1032 656L1027 656L1024 656L1018 656L1013 656L1009 656L1010 656L1000 656L994 656L987 656L972 656L962 656L953 656L945 656L937 656L930 656L928 656L925 656L918 656L913 656L906 656L901 656L895 656L890 656L888 656L884 656L880 656L874 656L869 656L861 656L856 656L860 656L862 656L861 656L862 656L857 656L856 656L856 652L853 646L853 644L849 641L848 635L844 628L843 625L846 628L844 621L847 623L850 626L850 622L846 616L845 613L843 611L844 606L846 604L847 600L846 596L849 590L850 596L853 591L860 588L864 585L870 582L873 581L876 582L882 579L887 578L888 576L890 576L894 576L903 573L907 570L909 566L914 562L914 558L915 554L920 547L923 554L927 553L924 549L927 545L930 547L931 541L935 537L937 533L941 532L941 530L945 531L945 529L949 528L953 527L958 530L963 535L968 535L973 536L971 531L975 525L979 523L977 521L981 516L986 513L990 514L997 513L996 509L991 506L995 505L1000 507L1004 510L1011 512L1013 512L1018 514L1023 512L1026 512L1028 511L1032 515L1029 519L1026 522L1024 523L1025 526L1022 530L1019 534L1020 536L1026 540L1033 543L1037 546L1042 550L1045 550L1049 552L1050 555L1058 558L1063 555L1065 551L1066 547L1067 543L1070 536L1068 532L1069 530L1068 526L1069 520L1071 518L1070 515L1071 511L1073 507L1073 504L1076 501L1078 505L1079 510L1081 511L1081 515L1084 519L1085 523L1084 526ZM902 498L898 498L888 492L895 491L899 493L902 496L902 498ZM931 497L925 499L924 498L924 495L928 490L936 487L937 485L944 483L949 483L952 482L955 483L952 485L943 489L937 491L931 497ZM879 481L882 483L887 482L889 486L880 487L874 488L870 488L873 484L877 484L879 481ZM919 481L918 485L906 487L895 486L895 484L902 482L907 484L912 484L919 481ZM805 470L820 471L822 468L837 472L840 477L852 478L862 483L853 486L844 483L836 483L828 482L821 481L811 478L806 477L802 478L788 475L786 471L779 471L784 463L794 464L801 467L804 467L805 470ZM1014 466L1010 471L1009 465L1010 462L1012 460L1014 462L1014 466ZM1152 460L1148 460L1146 463L1142 465L1138 467L1134 467L1127 464L1123 462L1123 460L1130 461L1135 460L1136 456L1137 456L1138 460L1142 460L1145 457L1149 454L1148 449L1153 449L1155 451L1155 455L1152 460ZM954 444L951 446L945 445L944 441L952 441L954 444ZM980 441L983 447L976 444L969 443L965 443L959 443L961 439L971 438L980 441ZM1161 452L1159 454L1157 449L1155 446L1152 444L1147 440L1141 438L1144 436L1148 438L1151 440L1154 442L1157 445L1160 448L1161 452ZM1009 425L1011 438L1020 443L1026 434L1036 430L1043 430L1049 432L1055 435L1064 437L1078 442L1093 447L1098 451L1103 455L1104 460L1117 465L1119 469L1112 470L1114 475L1121 480L1126 489L1130 489L1130 492L1136 493L1134 495L1142 498L1142 501L1136 501L1134 499L1127 498L1119 497L1113 492L1109 488L1104 481L1094 477L1087 479L1082 482L1083 488L1077 491L1073 489L1064 489L1057 482L1049 481L1047 483L1037 483L1040 477L1045 475L1043 466L1039 459L1024 452L1017 452L1005 444L1003 448L1000 449L998 446L998 442L992 439L1001 436L1006 436L1006 434L994 434L991 429L984 427L980 423L991 422L995 419L1008 422L1009 425ZM938 405L931 413L925 414L918 413L904 413L897 414L896 420L903 427L908 424L923 421L922 425L919 423L915 428L908 431L916 441L914 444L921 453L921 459L917 461L914 458L918 452L910 455L908 453L909 450L903 445L904 437L898 439L899 449L899 460L894 461L891 459L893 452L892 444L889 444L886 438L889 433L891 427L895 415L896 411L903 406L909 408L919 409L929 409L937 403L938 405ZM966 407L965 414L961 413L960 418L963 422L961 423L958 418L955 408L957 402L959 399L960 403L965 404L966 407ZM783 463L774 463L767 456L757 450L753 445L747 438L743 432L737 421L730 415L728 408L725 401L718 396L713 390L707 385L699 376L698 372L703 372L716 374L723 382L729 387L734 391L741 399L749 399L756 405L761 412L767 415L764 422L768 424L771 425L772 430L775 435L781 435L785 440L783 450L783 463ZM879 401L888 409L879 410L876 415L876 422L868 428L868 436L865 448L864 445L855 449L852 444L846 444L842 441L833 444L830 440L824 440L818 439L817 429L813 427L809 420L808 413L809 405L813 400L819 403L825 401L827 394L830 393L840 391L846 385L850 380L853 377L860 372L866 367L870 361L873 361L877 365L878 368L883 370L889 373L889 376L884 376L885 380L879 383L875 390L880 398L879 401ZM947 349L948 354L948 358L946 366L943 358L939 362L941 368L939 371L930 367L928 361L930 357L925 353L922 357L919 356L913 361L911 358L915 352L920 349L924 346L927 350L933 348L934 344L940 344L939 338L946 342L946 346L947 349ZM586 366L579 368L575 362L574 350L577 337L583 342L586 347L590 356L589 364L586 366ZM928 334L925 336L922 341L920 344L915 338L917 336L919 334L920 329L924 328L923 334L929 326L928 334ZM884 341L873 349L877 343L883 339L888 333L892 325L894 332L888 336L884 341ZM911 321L916 323L921 323L921 327L917 330L912 332L912 329L912 325L911 321ZM940 319L942 328L936 326L936 328L938 333L934 335L934 329L932 329L930 324L935 325L935 322L930 316L938 316L940 319ZM908 311L906 318L903 314L899 308L905 309L908 311ZM907 268L912 270L914 268L915 270L913 274L916 279L914 286L909 289L908 295L910 301L914 302L918 301L928 306L927 310L929 312L929 316L922 312L919 308L917 311L912 306L905 307L901 305L901 302L904 300L902 298L901 301L897 296L895 293L895 285L898 288L899 275L902 268L907 268ZM819 267L812 270L805 268L805 261L809 257L818 255L822 255L824 258L821 262L819 267ZM905 234L902 240L898 233L897 228L902 220L908 214L912 216L910 221L905 234ZM1013 143L1014 146L1010 150L1006 148L1002 150L1000 154L995 152L995 148L999 144L1004 144L1007 141L1013 143ZM213 131L207 134L208 136L200 139L196 138L194 135L198 135L200 133L205 133L213 131ZM126 130L130 133L136 133L142 133L142 135L146 134L145 136L134 137L134 135L124 134L126 130ZM60 110L57 116L58 119L57 123L51 120L47 119L35 115L37 111L46 112L54 111L60 110ZM10 86L14 92L13 103L10 102L6 105L3 103L3 93L1 88L6 89L10 86ZM1064 119L1061 125L1062 129L1058 135L1048 139L1034 139L1022 148L1017 145L1017 139L1003 141L993 145L984 145L992 151L987 164L981 168L978 165L980 157L975 155L971 150L979 147L983 142L991 138L997 133L1013 130L1021 132L1030 118L1035 121L1047 113L1051 110L1056 100L1055 91L1058 86L1067 85L1071 96L1071 103L1064 111L1064 119ZM12 79L10 85L6 83L4 78L6 75L11 72L12 79ZM1087 63L1093 64L1099 61L1100 70L1088 72L1081 80L1069 75L1065 83L1056 83L1055 75L1059 69L1067 69L1069 58L1072 52L1081 60L1087 63ZM1085 10L1093 24L1081 22L1076 33L1084 41L1084 47L1078 42L1073 48L1071 42L1072 34L1071 25L1073 19L1073 8L1069 1L1069 -10L1077 -14L1074 -18L1077 -19L1079 -14L1082 -6L1082 2L1085 10ZM-118 -2L-133 3L-144 1L-137 -7L-142 -15L-131 -21L-125 -25L-118 -25L-109 -20L-114 -15L-112 -9L-118 -2ZM38 -29L33 -22L24 -27L23 -30L35 -33L38 -29ZM-88 -53L-97 -44L-88 -46L-80 -45L-82 -39L-89 -32L-81 -31L-73 -21L-67 -20L-63 -11L-60 -7L-51 -6L-52 -1L-56 2L-52 6L-60 10L-70 10L-84 12L-88 10L-93 14L-100 13L-106 16L-110 15L-98 6L-91 5L-104 3L-106 0L-98 -2L-102 -7L-101 -12L-89 -11L-88 -16L-93 -21L-103 -22L-105 -24L-102 -28L-104 -30L-109 -26L-109 -34L-113 -38L-110 -47L-104 -53L-98 -52L-88 -53ZM-180 -116L-182 -110L-173 -105L-183 -99L-206 -93L-213 -92L-224 -93L-246 -96L-238 -99L-256 -103L-241 -105L-242 -107L-259 -109L-253 -114L-241 -115L-229 -110L-216 -114L-206 -112L-193 -116L-180 -116ZM-384 -136L-384 -130L-384 -122L-384 -117L-384 -115L-384 -120L-384 -119L-384 -112L-384 -108L-384 -100L-384 -98L-384 -101L-384 -103L-384 -107L-384 -108L-384 -107L-384 -110L-384 -113L-384 -111L-384 -107L-384 -104L1296 -104L1296 -100L1296 -101L1296 -97L1296 -90L1296 -88L1296 -85L1296 -82L1296 -84L1296 -78L1296 -77L1296 -72L1296 -67L1296 -63L1287 -69L1266 -62L1263 -65L1255 -62L1244 -63L1242 -58L1232 -50L1232 -47L1242 -45L1240 -33L1233 -33L1230 -26L1233 -23L1219 -19L1216 -10L1204 -8L1202 0L1190 8L1187 2L1184 -9L1179 -27L1183 -38L1190 -43L1190 -47L1203 -48L1217 -59L1231 -67L1245 -73L1252 -84L1242 -84L1237 -77L1217 -68L1210 -78L1190 -75L1170 -62L1176 -57L1159 -55L1146 -54L1147 -60L1134 -61L1124 -57L1100 -59L1074 -56L1048 -41L1017 -22L1030 -21L1034 -16L1041 -14L1046 -18L1055 -18L1067 -9L1067 -2L1061 6L1060 16L1056 28L1044 40L1042 46L1031 55L1020 64L1015 69L1004 74L999 74L994 70L983 76L982 78L979 78L976 80L973 83L974 89L970 91L968 92L965 94L960 96L956 98L956 101L955 102L958 104L963 107L970 117L972 122L972 131L969 135L961 137L955 140L948 141L947 137L948 131L945 122L951 121L945 114L942 112L941 114L938 115L938 113L936 112L934 111L936 108L938 107L937 105L939 101L939 100L934 99L930 97L919 99L913 103L904 105L909 101L907 98L913 93L909 88L902 91L893 97L888 102L880 102L876 106L880 112L887 113L887 116L894 119L903 113L910 116L915 116L916 121L905 123L901 127L893 131L889 137L898 141L901 149L906 156L911 162L911 168L906 171L908 175L913 177L912 184L909 190L905 191L899 200L893 210L885 220L874 227L863 234L854 235L849 238L846 236L842 240L831 244L822 245L820 253L815 254L813 248L815 245L804 242L800 244L790 250L783 258L781 264L787 272L795 282L802 287L807 294L811 309L810 323L803 328L794 333L787 340L777 347L774 342L777 337L771 332L764 331L761 327L757 319L750 315L743 315L744 309L737 309L736 318L732 329L729 336L730 342L735 342L738 350L740 357L744 361L749 362L753 366L755 367L760 372L763 377L764 383L763 386L763 389L764 394L767 396L770 403L770 406L764 406L757 400L747 394L746 390L742 384L740 378L738 374L738 368L737 364L734 361L732 357L728 353L724 349L723 354L721 349L722 344L724 337L724 331L726 324L723 320L724 311L721 307L718 297L717 287L713 281L708 285L699 290L694 290L690 288L692 278L691 270L684 261L685 258L681 257L675 251L673 246L672 242L671 239L667 234L660 234L661 237L658 241L655 240L654 241L651 240L648 240L647 242L642 242L632 244L632 250L628 255L616 260L608 270L602 275L594 280L594 284L590 286L582 288L579 289L576 295L578 305L578 312L575 320L575 333L571 334L567 340L570 342L562 345L560 350L556 352L549 345L545 334L542 326L539 322L535 314L533 304L532 299L524 288L521 273L519 262L519 253L517 245L505 250L500 249L489 239L493 236L491 233L481 226L476 224L473 219L467 213L452 214L439 214L428 215L413 213L404 211L395 210L392 200L388 199L382 200L374 204L364 202L356 195L348 193L343 185L337 175L333 176L328 173L325 177L320 176L321 180L321 182L323 188L326 194L330 196L332 199L337 202L338 206L337 208L338 211L340 213L341 216L342 218L342 212L344 208L346 207L349 210L349 214L347 219L349 222L350 222L350 224L357 223L363 223L368 223L374 218L380 212L385 208L387 205L388 206L387 209L386 210L387 217L391 222L395 225L401 226L406 227L409 232L412 235L414 236L414 238L412 242L410 245L407 247L404 253L400 252L399 254L397 258L398 263L398 264L394 264L389 267L388 271L386 273L381 273L378 275L378 278L374 280L370 280L365 282L361 283L355 285L354 288L353 291L345 295L333 298L325 304L322 304L320 304L315 307L310 309L303 309L301 310L299 312L297 312L296 314L292 314L289 315L284 315L282 310L282 306L281 304L279 298L277 294L278 294L278 290L279 289L278 285L277 282L275 279L274 276L270 273L266 267L264 260L258 255L254 253L249 246L248 240L249 235L244 226L240 223L236 222L233 217L234 215L231 211L229 209L226 203L221 197L217 191L213 192L214 187L215 184L216 181L215 180L213 183L211 189L209 193L207 195L205 192L201 189L195 177L195 178L198 186L203 194L209 207L212 211L214 216L222 225L220 226L220 231L230 238L231 240L234 248L232 249L233 258L236 267L239 269L243 272L248 281L250 289L255 293L265 300L270 305L274 309L277 312L281 314L283 317L282 320L278 322L281 324L284 326L285 329L289 332L293 332L300 330L309 329L316 327L320 326L323 325L328 325L330 325L334 323L338 323L342 320L345 320L345 322L344 327L344 331L343 334L340 342L337 351L332 362L325 373L318 382L309 393L301 400L289 408L281 414L272 423L271 428L269 429L263 433L261 436L258 437L257 442L254 445L253 451L250 453L246 463L246 468L252 471L252 473L250 478L250 480L250 484L252 489L256 497L259 499L260 502L259 510L260 517L261 530L262 534L260 539L257 545L252 550L244 553L235 557L226 565L223 567L218 572L214 574L214 580L217 586L219 591L219 593L221 593L220 601L219 604L221 606L220 609L216 612L210 615L200 619L197 622L197 625L199 626L199 630L197 636L196 642L194 646L188 650L187 651L183 655L181 656L176 656L167 656L162 656L156 656L147 656L143 656L142 656L137 656L133 656L125 656L120 656L117 656L108 656L102 656L97 656L93 656L90 656L87 656L83 656L82 656L79 656L82 656L77 656L73 655L72 655L67 645L61 639L58 633L56 625L54 619L51 607L51 597L50 593L47 590L43 583L39 573L37 568L30 561L30 554L29 549L30 542L33 535L33 532L36 524L38 521L42 516L45 512L46 506L45 502L43 499L41 494L39 489L39 488L42 484L39 477L38 471L34 466L35 465L33 462L31 456L25 448L17 440L11 433L6 425L7 422L8 420L10 414L12 408L10 407L13 398L14 391L11 386L8 385L6 381L4 380L4 378L-4 381L-7 380L-10 382L-17 382L-21 377L-24 371L-29 366L-35 366L-42 366L-49 367L-56 369L-68 373L-73 376L-80 378L-87 376L-90 376L-96 375L-101 375L-111 376L-116 378L-124 381L-126 381L-128 381L-136 377L-143 371L-150 367L-156 362L-158 361L-163 358L-168 354L-169 351L-170 345L-173 340L-177 337L-179 336L-181 334L-182 331L-183 329L-185 328L-189 324L-193 324L-195 322L-194 320L-197 319L-197 317L-199 311L-198 307L-201 301L-205 298L-201 297L-198 291L-196 287L-196 283L-194 279L-193 271L-194 263L-195 259L-194 255L-196 251L-200 248L-200 245L-200 241L-197 239L-194 235L-195 232L-192 226L-187 221L-185 220L-183 215L-182 211L-180 206L-174 203L-169 195L-165 192L-158 191L-151 185L-147 183L-141 177L-143 167L-139 160L-138 155L-133 150L-125 146L-119 143L-114 135L-111 130L-106 130L-101 133L-93 133L-85 135L-81 135L-74 130L-65 129L-60 126L-52 123L-39 122L-25 121L-21 122L-14 119L-5 119L-2 121L3 120L12 117L18 118L17 122L24 119L25 121L21 125L21 128L24 130L22 137L17 141L19 146L23 146L25 150L28 151L37 154L41 153L47 154L58 158L62 165L69 167L80 170L89 174L93 172L96 168L95 162L97 158L103 154L108 153L119 155L122 158L125 158L127 160L135 161L137 163L148 163L156 165L164 168L167 169L173 166L177 164L184 164L190 165L192 169L194 166L200 168L206 168L210 166L212 164L212 163L214 159L216 153L217 151L220 145L224 139L223 133L225 129L222 126L225 123L220 123L214 122L208 126L196 127L190 123L181 123L179 126L174 127L166 123L157 123L152 115L147 110L150 104L145 100L154 93L167 92L170 86L185 87L195 82L204 80L217 80L231 85L243 88L252 87L259 88L268 84L270 80L268 75L263 72L259 71L256 69L245 62L236 59L229 54L235 53L242 46L237 43L249 40L249 38L242 39L235 40L230 42L223 43L216 46L216 51L220 53L228 52L227 55L218 56L207 61L203 59L204 56L196 53L197 52L205 49L202 47L190 45L189 42L182 43L179 48L173 54L173 56L169 57L167 57L164 66L160 70L157 75L160 80L161 83L168 86L166 88L157 88L154 90L147 95L144 91L144 89L140 89L135 88L126 91L131 95L127 96L123 96L119 92L117 94L119 99L123 102L120 104L124 108L128 110L128 115L121 113L123 117L118 118L121 125L116 125L109 121L106 115L105 110L102 106L98 101L97 99L96 98L96 97L91 94L91 90L91 85L92 82L91 81L89 80L87 78L84 76L76 73L71 70L64 68L57 62L59 61L55 58L55 55L50 54L48 58L45 55L45 52L46 52L48 51L41 50L35 53L35 57L34 59L37 63L44 67L48 74L57 80L63 80L65 82L63 84L70 87L76 89L83 93L84 95L82 98L78 94L71 92L68 98L73 101L72 105L69 105L65 112L61 113L61 110L63 106L65 104L62 100L59 96L56 95L54 91L48 90L45 86L39 86L33 82L26 77L20 73L18 65L14 64L7 61L3 62L-1 66L-5 66L-12 71L-28 69L-39 71L-40 76L-40 81L-47 86L-58 88L-58 91L-63 95L-66 102L-63 106L-68 110L-69 115L-76 116L-81 123L-91 123L-99 123L-104 125L-107 128L-111 128L-114 125L-116 120L-124 119L-127 121L-131 120L-135 121L-134 115L-135 110L-138 109L-140 106L-140 101L-136 98L-136 95L-134 90L-134 87L-136 84L-136 81L-136 75L-139 72L-128 66L-118 67L-107 67L-99 69L-92 68L-79 69L-75 64L-74 48L-82 39L-88 35L-100 32L-101 27L-90 25L-77 27L-79 18L-72 21L-53 15L-51 8L-44 7L-37 5L-33 3L-26 -9L-15 -12L-9 -12L-7 -14L-1 -14L1 -12L6 -16L5 -19L4 -24L1 -28L1 -36L2 -38L4 -41L11 -41L14 -44L21 -46L20 -42L18 -39L19 -37L23 -36L21 -33L19 -34L13 -28L15 -24L16 -21L24 -19L24 -16L32 -18L36 -20L45 -17L49 -14L54 -16L67 -20L77 -23L85 -21L86 -20L93 -19L95 -23L106 -26L104 -32L105 -38L109 -43L116 -46L123 -40L129 -40L131 -46L131 -51L128 -50L123 -53L123 -58L133 -60L143 -61L152 -60L160 -60L169 -64L161 -68L146 -67L132 -64L119 -63L114 -67L107 -70L108 -78L104 -85L108 -90L116 -95L134 -103L139 -105L138 -108L127 -112L113 -110L106 -104L107 -99L94 -93L79 -86L73 -75L79 -69L86 -65L79 -56L71 -54L68 -40L63 -33L53 -34L49 -27L40 -27L37 -34L30 -44L24 -55L19 -60L3 -51L-8 -49L-19 -53L-22 -61L-24 -80L-17 -85L4 -92L20 -100L35 -111L54 -126L67 -133L89 -143L107 -146L120 -146L132 -152L147 -152L161 -153L186 -148L176 -145L185 -140L193 -143L206 -138L228 -137L258 -127L264 -124L265 -118L256 -114L243 -112L207 -118L201 -117L215 -111L216 -99L226 -97L232 -95L233 -99L228 -102L233 -105L253 -100L259 -102L254 -108L273 -116L280 -115L288 -113L292 -118L286 -123L290 -128L284 -133L306 -130L311 -126L300 -125L301 -120L307 -117L319 -119L321 -124L338 -128L366 -135L372 -134L364 -130L374 -129L380 -132L395 -132L406 -135L416 -130L425 -136L416 -140L420 -143L444 -140L455 -138L484 -129L489 -133L481 -137L481 -139L471 -140L474 -143L470 -150L470 -152L484 -159L490 -167L496 -168L517 -166L518 -162L511 -155L516 -153L518 -147L517 -136L525 -131L522 -126L506 -115L515 -113L519 -116L527 -118L530 -122L536 -126L532 -131L535 -136L527 -137L525 -141L531 -149L521 -156L535 -161L533 -167L537 -167L541 -162L538 -155L547 -153L543 -159L557 -162L573 -163L588 -158L581 -165L580 -173L594 -175L613 -174L631 -175L624 -180L633 -185L643 -185L658 -189L679 -190L682 -192L703 -193L709 -191L727 -196L742 -195L744 -199L752 -202L771 -206L785 -203L774 -201L792 -200L794 -196L801 -198L825 -198L843 -194L849 -191L847 -187L838 -184L817 -180L811 -177L821 -176L833 -174L840 -176L844 -171L848 -173L861 -174L886 -173L888 -169L922 -168L922 -174L939 -172L952 -173L965 -168L968 -163L964 -160L974 -154L986 -150L994 -159L1007 -155L1020 -157L1036 -155L1042 -157L1055 -156L1049 -163L1060 -167L1132 -162L1139 -157L1160 -151L1192 -152L1208 -151L1215 -148L1214 -142L1224 -140L1234 -141L1248 -141L1264 -140L1279 -141L1293 -134L1296 -136L1296 -141L1296 -145L1296 -143L1296 -139L-384 -136ZM329 86L333 91L337 92L339 94L333 95L331 101L330 104L327 105L327 109L330 115L337 117L343 121L354 122L367 120L367 118L366 113L367 104L361 102L363 96L358 96L359 89L367 91L374 88L368 84L366 79L359 81L359 87L356 82L356 80L358 76L356 74L347 71L343 64L339 62L338 59L346 60L347 54L353 53L360 54L362 46L360 41L352 42L346 40L336 43L329 45L325 50L317 51L309 59L317 67L316 72L325 82L329 86ZM1085 -170L1073 -170L1056 -171L1055 -171L1062 -174L1073 -175L1084 -172L1085 -170ZM1142 -185L1133 -182L1120 -182L1105 -185L1107 -188L1122 -187L1142 -185ZM1097 -189L1090 -183L1061 -183L1048 -181L1032 -186L1036 -192L1047 -193L1068 -193L1097 -189ZM396 -150L392 -149L365 -150L363 -154L349 -156L348 -160L356 -162L356 -166L371 -173L364 -174L383 -181L381 -185L399 -189L425 -194L452 -196L466 -198L481 -200L487 -196L481 -194L453 -190L429 -186L404 -178L392 -171L379 -163L381 -156L396 -150ZM82 -222L108 -216L88 -212L84 -207L77 -205L73 -198L63 -198L46 -203L53 -206L41 -208L26 -215L20 -221L41 -224L46 -221L57 -221L60 -224L72 -224L82 -222Z","rivers":{"nile":"M188.8 376.8L189.6 340.0L196.0 291.2L208.0 274.4L202.4 260.0L190.4 271.2L180.0 262.4L186.4 241.6L199.2 223.2L196.8 210.4L197.6 206.4L185.6 198.4L185.6 176.0L184.0 164.0","tigris":"M252.0 108.8L257.6 112.8L273.6 117.6L280.8 125.6L285.6 139.2L291.2 149.6L302.4 156.0L313.6 161.6L315.2 168.0L318.4 172.0L324.8 176.8","euph":"M252.0 104.0L246.4 105.6L240.0 120.0L248.0 128.8L256.8 133.6L263.2 140.0L275.2 143.2L282.4 148.8L291.2 156.0L298.4 165.6L306.4 168.0L315.2 168.0","indus":"M588.0 164.0L556.8 142.4L540.8 133.6L532.8 130.4L519.2 136.8L513.6 144.8L508.0 152.8L503.2 161.6L499.2 184.8L487.2 194.4L480.8 197.6L483.2 212.8L476.0 224.0","yellow":"M704.0 136.0L728.0 140.0L753.6 148.8L742.4 134.4L748.0 128.0L766.4 127.2L786.4 108.0L816.0 91.2L825.6 94.4L818.4 139.2L836.0 137.6L845.6 136.8L852.0 136.8L872.0 122.4L888.0 113.6"},"pins":{"1":[296,155],"2":[186,195],"3":[485,198],"4":[850,131]}};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ---------- drawings ---------- */
+  function rnd(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+  function tablet(broken){
+    var r=rnd(broken?7:11), w='', x, y, t, cls;
+    for(var row=0;row<9;row++){ for(var col=0;col<11;col++){
+      if(r()<.12) continue;
+      x=34+col*21+r()*5; y=40+row*24+r()*4; t=Math.floor(r()*3);
+      cls='wedge'+(broken&&col>5&&r()<(col-5)/5?' lost':'');
+      var st=broken?' style="animation-delay:'+(r()*4).toFixed(1)+'s"':'';
+      if(t===0) w+='<path class="'+cls+'"'+st+' d="M'+x+' '+y+'l12 0m-12 -3l0 6l4 -3z"/>';
+      else if(t===1) w+='<path class="'+cls+'"'+st+' d="M'+x+' '+y+'l0 12m-3 -12l6 0l-3 4z"/>';
+      else w+='<path class="'+cls+'"'+st+' d="M'+x+' '+y+'l9 8m-11 -8l5 -1l-2 5z"/>';
+    } }
+    var shape=broken?'M22 14H200L214 40L204 66L222 96L206 130L224 160L208 196L220 226L206 262H22Q10 262 10 250V26Q10 14 22 14Z':'M22 14H258Q270 14 270 26V250Q270 262 258 262H22Q10 262 10 250V26Q10 14 22 14Z';
+    return '<svg viewBox="0 0 280 276" role="img" aria-label="A clay tablet covered in wedge shaped marks"><defs><linearGradient id="clay'+(broken?1:2)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e6a3e"/><stop offset="1" stop-color="#5a4025"/></linearGradient></defs><path d="'+shape+'" fill="url(#clay'+(broken?1:2)+')" stroke="#c9a56b" stroke-width="1.5"/>'+w+'</svg>';
+  }
+  $('titleTablet').innerHTML=tablet(true);
+  $('deskTablet').innerHTML=tablet(false);
+
+  var RIV={1:['tigris','euph'],2:['nile'],3:['indus'],4:['yellow']};
+  function mapSvg(pre){
+    var s='<svg viewBox="0 0 960 400" role="img" aria-label="Map from the Mediterranean to China with four numbered pins on four rivers"><rect class="map-sea" width="960" height="400"/>';
+    for(var gx=80;gx<960;gx+=80) s+='<line class="map-grid" x1="'+gx+'" y1="0" x2="'+gx+'" y2="400"/>';
+    for(var gy=80;gy<400;gy+=80) s+='<line class="map-grid" x1="0" y1="'+gy+'" x2="960" y2="'+gy+'"/>';
+    s+='<path class="map-land" d="'+MAP.land+'"/>';
+    for(var k in MAP.rivers) s+='<path class="river" data-river="'+k+'" d="'+MAP.rivers[k]+'"/>';
+    for(var i=1;i<=4;i++){ var p=MAP.pins[i];
+      s+='<text class="pin-label" data-plabel="'+i+'" x="'+(p[0]+(i===4?-20:20))+'" y="'+(p[1]+(i===2?26:-16))+'"'+(i===4?' text-anchor="end"':'')+'></text>';
+      s+='<g class="pin" data-pin="'+i+'" tabindex="0" role="button" aria-label="Pin '+i+'" transform="translate('+p[0]+' '+p[1]+')"><circle class="halo" r="14"/><circle class="dot" r="13"/><text>'+i+'</text></g>'; }
+    return s+'</svg>';
+  }
+  $('boardMap').innerHTML=mapSvg(); $('calMap').innerHTML=mapSvg();
+
+  (function rail(){
+    function x(y){ return 60+(3500-y)/2500*640; }
+    var s='<svg class="rail" viewBox="0 0 960 92" role="img" aria-label="Timeline from 3500 BCE to today"><rect class="map-sea" width="960" height="92"/><line class="axis" x1="'+x(3500)+'" y1="56" x2="'+x(1000)+'" y2="56"/><line class="axis" x1="'+(x(1000)+8)+'" y1="56" x2="880" y2="56" stroke-dasharray="3 7"/>';
+    [3500,3000,2500,2000,1500,1000].forEach(function(y){ s+='<line class="tick" x1="'+x(y)+'" y1="50" x2="'+x(y)+'" y2="62"/><text x="'+x(y)+'" y="78" text-anchor="middle">'+y+' BCE</text>'; });
+    s+='<line class="tick" x1="800" y1="50" x2="800" y2="62"/><text x="800" y="78" text-anchor="middle">year 1</text>';
+    s+='<circle cx="890" cy="56" r="5" fill="#3cc6cc"/><text class="now-t" x="890" y="78" text-anchor="middle">today</text>';
+    s+='<circle class="leap" cx="'+x(2050)+'" cy="56" r="6"/><text class="leapt" x="'+x(2050)+'" y="20" text-anchor="end">LEAP 1 · UR</text><line class="tick" x1="'+x(2050)+'" y1="26" x2="'+x(2050)+'" y2="50"/>';
+    s+='<circle class="leap" cx="'+x(1750)+'" cy="56" r="6"/><text class="leapt" x="'+x(1750)+'" y="36" text-anchor="start">LEAP 2 · BABYLON</text><line class="tick" x1="'+x(1750)+'" y1="40" x2="'+x(1750)+'" y2="50"/>';
+    s+='<text x="60" y="20">earlier</text><text x="880" y="36" text-anchor="end">later</text>';
+    $('rail').innerHTML=s+'</svg>';
+  })();
+
+  /* ---------- the river city (Check 2) ---------- */
+  var FEATURES=[
+    {id:'cities',name:'Cities',what:'Large numbers of people living together permanently, most of them not farming.',x:826,y:285,see:'Hundreds of roofs packed inside one wall. Most of the people under them do not farm.'},
+    {id:'gov',name:'Organized government',what:'Someone, or some group, with the power to make rules and make people follow them.',x:700,y:352,see:'A man stands at the gate with a staff and a measuring jar. He takes a share of every load that comes in, and nobody argues.'},
+    {id:'religion',name:'Organized religion',what:'Shared beliefs with priests, temples, and ceremonies, often tied to who rules.',x:560,y:215,see:'The tallest thing in the city is a temple on a stepped platform, with priests on the stairs.'},
+    {id:'jobs',name:'Job specialization',what:'People who do one thing for a living: scribe, potter, soldier, priest, merchant.',x:441,y:250,see:'A row of workshops: a potter, a weaver, a metalworker. Each one does one thing all day.'},
+    {id:'classes',name:'Social classes',what:'Some people above others, and it stays that way.',x:867,y:222,see:'One large house with a courtyard, a tree, and a servant at the door. Around it, rows of one room houses.'},
+    {id:'writing',name:'Writing',what:'A system of marks that records speech or counts, so a record can outlast a memory.',x:690,y:285,see:'A scribe sits by the storehouse pressing marks into wet clay while the sacks are counted.'},
+    {id:'tech',name:'Technology and public works',what:'Tools, metals, wheels, irrigation channels, walls, monuments.',x:290,y:366,see:'A straight channel cut from the river to the fields, with a gate to let the water through. Nobody digs that alone.'}
+  ];
+  function fig(x,y,h){ h=h||14; return '<circle class="ln" cx="'+x+'" cy="'+(y-h)+'" r="2.6"/><path class="ln" d="M'+x+' '+(y-h+3)+'V'+(y-5)+'M'+x+' '+(y-5)+'l-3 5M'+x+' '+(y-5)+'l3 5M'+(x-4)+' '+(y-h+7)+'h8"/>'; }
+  function sceneSvg(){
+    var s='<svg viewBox="0 0 960 440" role="img" aria-label="Line drawing of a walled river city with fields, a canal, a stepped temple, workshops, a storehouse, a gate, and houses"><rect width="960" height="440" fill="#060d18"/>';
+    s+='<path class="ln2" d="M0 118Q120 84 240 112T480 98T720 108T960 90"/><path class="ln2" d="M0 140H960"/>';
+    /* river */
+    s+='<path class="water" d="M40 140C92 212 60 282 150 342S242 420 252 440"/><path class="water" d="M112 140C160 204 142 270 218 326S312 410 322 440"/>';
+    [[90,180],[104,230],[150,300],[214,372],[268,420],[120,262],[240,398]].forEach(function(p){ s+='<path class="water" style="opacity:.5" d="M'+p[0]+' '+p[1]+'q8 -5 16 0t16 0"/>'; });
+    /* canal and sluice */
+    s+='<path class="water" d="M226 334L332 384H604"/><path class="water" d="M218 346L328 396H604"/>';
+    s+='<path class="ln hi" d="M236 328v22M250 334v22M233 330h20"/><rect class="fillw" x="239" y="338" width="8" height="12"/>';
+    /* fields */
+    for(var fx=340;fx<600;fx+=66){ s+='<rect class="ln2" x="'+fx+'" y="350" width="58" height="28"/><rect class="ln2" x="'+fx+'" y="402" width="58" height="30"/>';
+      for(var h=6;h<58;h+=8){ s+='<path class="ln2" d="M'+(fx+h)+' 354v20M'+(fx+h)+' 406v22"/>'; } }
+    s+=fig(372,398,12)+fig(520,398,12);
+    /* wall */
+    s+='<path class="ln" d="M400 320V176H930V320"/><rect class="fillw" x="392" y="318" width="546" height="22"/>';
+    for(var cx=396;cx<934;cx+=18){ if(cx>636&&cx<684) continue; s+='<rect class="fillw" x="'+cx+'" y="310" width="10" height="8"/>'; }
+    s+='<rect class="fillw" x="384" y="300" width="22" height="44"/><rect class="fillw" x="924" y="300" width="22" height="44"/>';
+    s+='<path d="M642 340V322Q660 304 678 322V340Z" fill="#060d18" stroke="#3d7fa6" stroke-width="1.4"/>';
+    s+='<path class="ln2" d="M646 340L628 440M674 340L700 440"/>';
+    /* gate official and a carrier */
+    s+=fig(700,362,16)+'<path class="ln hi" d="M708 340V364"/><ellipse class="ln hi" cx="690" cy="360" rx="4" ry="5"/>';
+    s+=fig(668,392,14)+'<ellipse class="ln" cx="668" cy="372" rx="7" ry="4"/>'+fig(652,420,14)+'<ellipse class="ln" cx="652" cy="400" rx="7" ry="4"/>';
+    for(var qy=186;qy<246;qy+=16){ for(var qx=484;qx<640;qx+=19){ s+='<rect class="ln2" x="'+qx+'" y="'+qy+'" width="14" height="10"/>'; } }
+    /* ziggurat */
+    s+='<path class="fillw" d="M480 300V250H640V300Z"/><path class="fillw" d="M505 250V205H615V250Z"/><path class="fillw" d="M530 205V165H590V205Z"/><path class="fillw hi" d="M548 165V142H572V165Z"/>';
+    s+='<path class="ln" d="M552 300V165M568 300V165"/>'; for(var sy=172;sy<300;sy+=9) s+='<path class="ln2" d="M552 '+sy+'h16"/>';
+    s+='<circle class="ln hi" cx="560" cy="188" r="2.4"/><circle class="ln hi" cx="560" cy="226" r="2.4"/><circle class="ln hi" cx="560" cy="268" r="2.4"/>';
+    /* workshops */
+    [195,235,275].forEach(function(y,i){ s+='<path class="fillw" d="M412 '+(y+30)+'V'+y+'H470V'+(y+30)+'"/><path class="ln" d="M408 '+y+'H474"/>';
+      if(i===0) s+='<path class="ln hi" d="M434 '+(y+24)+'q-8 -8 0 -14h14q8 6 0 14z"/>';
+      if(i===1) s+='<path class="ln hi" d="M430 '+(y+8)+'h22v18h-22zM436 '+(y+8)+'v18M441 '+(y+8)+'v18M446 '+(y+8)+'v18"/>';
+      if(i===2) s+='<path class="ln hi" d="M441 '+(y+24)+'q-9 -8 0 -18q9 10 0 18zM430 '+(y+26)+'h22"/>';
+      s+=fig(460,y+30,11); });
+    /* small houses */
+    var r=rnd(5), hx, hy;
+    for(hy=186;hy<250;hy+=16){ for(hx=656;hx<806;hx+=19){ if(r()<.08) continue; s+='<rect class="ln2" x="'+(hx+r()*3)+'" y="'+(hy+r()*2)+'" width="14" height="10"/>'; } }
+    for(hy=264;hy<306;hy+=15){ for(hx=738;hx<912;hx+=19){ if(r()<.08) continue; s+='<rect class="ln2" x="'+(hx+r()*3)+'" y="'+(hy+r()*2)+'" width="14" height="10"/>'; } }
+    /* big house */
+    s+='<rect class="fillw hi" x="822" y="190" width="92" height="62"/><rect class="ln" x="842" y="204" width="46" height="34"/><circle class="ln hi" cx="865" cy="218" r="6"/><path class="ln hi" d="M865 224v10"/>'+fig(900,264,11);
+    /* storehouse and scribe */
+    s+='<path class="fillw" d="M660 306V280Q674 262 688 280V306Z"/><path class="fillw" d="M692 306V280Q706 262 720 280V306Z"/>';
+    s+='<ellipse class="ln" cx="668" cy="300" rx="5" ry="6"/><ellipse class="ln" cx="680" cy="301" rx="5" ry="6"/>';
+    s+='<circle class="ln hi" cx="704" cy="292" r="2.6"/><path class="ln hi" d="M704 295v8l8 2M704 298l7 0"/><rect class="ln hi" x="710" y="294" width="6" height="7"/>';
+    s+='<g id="marks"></g><circle class="ret" id="ret" r="18" cx="-50" cy="-50"/></svg>';
+    return s;
+  }
+  $('scene').innerHTML=sceneSvg();
+  var fhtml='';
+  FEATURES.forEach(function(f,i){
+    fhtml+='<div class="panel feat hidden-f" data-feat="'+f.id+'" id="card_'+f.id+'"><h3><span data-fname></span></h3>'+
+      '<div class="lockmsg">Not found yet. Scan the city.</div><div class="body"><p class="small">'+f.what+'</p>'+
+      '<label for="f_'+f.id+'_words">In my words</label><textarea class="short" id="f_'+f.id+'_words" data-key="f_'+f.id+'_words"></textarea>'+
+      '<label for="f_'+f.id+'_ex">One real example, from one of the four civilizations. Name the place and the thing.</label><textarea class="short" id="f_'+f.id+'_ex" data-key="f_'+f.id+'_ex"></textarea>'+
+      '<label for="f_'+f.id+'_paid">Who paid for it, in that example?</label><textarea class="short" id="f_'+f.id+'_paid" data-key="f_'+f.id+'_paid"></textarea></div></div>';
+  });
+  $('features').innerHTML=fhtml;
+  function found(f){ return !!S['__found_'+f.id]||!!(val('f_'+f.id+'_words')||val('f_'+f.id+'_ex')||val('f_'+f.id+'_paid')); }
+  function foundCount(){ return FEATURES.filter(found).length; }
+  function showFind(f,fresh){
+    $('readout').innerHTML='<span class="sig">Signature '+(fresh?'found':'on file')+' · '+foundCount()+' of 7</span><p>'+f.see+'</p><p>Historians call this <span class="term">'+f.name+'</span>. '+f.what+'</p><p><button class="btn ghost" type="button" data-card="'+f.id+'">Write it up</button></p>';
+  }
+  var sceneSvgEl=$('scene').querySelector('svg');
+  sceneSvgEl.addEventListener('click',function(e){
+    var mk=e.target.closest('[data-mark]'), f;
+    if(mk){ f=FEATURES.filter(function(q){ return q.id===mk.getAttribute('data-mark'); })[0]; showFind(f,false); return; }
+    var pt=sceneSvgEl.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; pt=pt.matrixTransform(sceneSvgEl.getScreenCTM().inverse());
+    var ret=$('ret'); ret.setAttribute('cx',pt.x); ret.setAttribute('cy',pt.y);
+    var best=null, bd=1e9; FEATURES.forEach(function(q){ var d=Math.hypot(q.x-pt.x,q.y-pt.y); if(d<bd){ bd=d; best=q; } });
+    if(bd<=36){ var fresh=!found(best); if(fresh){ A.set('__found_'+best.id,1); } showFind(best,fresh); update(); }
+    else $('readout').innerHTML='<span class="sig">Nothing on the list here</span><p>Look for where people are doing something, or where something big was built.</p>';
+  });
+  $('pingBtn').addEventListener('click',function(){
+    var left=FEATURES.filter(function(q){ return !found(q); }); if(!left.length){ A.toast('All seven are found.'); return; }
+    A.bump('__pings'); var f=left[0]; var g=$('marks'); var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','ping'); c.setAttribute('cx',f.x); c.setAttribute('cy',f.y); c.setAttribute('r',30); g.appendChild(c); setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },3400);
+    $('readout').innerHTML='<span class="sig">Ping sent</span><p>Something is there. Click on it.</p>'; update();
+  });
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-card]'); if(b){ var c=$('card_'+b.getAttribute('data-card')); c.scrollIntoView({behavior:'smooth',block:'center'}); var t=c.querySelector('textarea'); if(t) setTimeout(function(){ t.focus({preventScroll:true}); },400); } });
+
+  /* ---------- Check 1: pins and dial ---------- */
+  var selPin=1, pf='', pt='';
+  for(var i=1;i<=4;i++){
+    pt+='<button type="button" data-pintab="'+i+'" aria-label="Pin '+i+'">'+i+'</button>';
+    pf+='<div class="pinform" data-pinform="'+i+'"><div class="grid2">'+
+      '<div><label for="r'+i+'_river">Pin '+i+' · River (or rivers)</label><input type="text" id="r'+i+'_river" data-key="r'+i+'_river" autocomplete="off"></div>'+
+      '<div><label for="r'+i+'_civ">Civilization</label><input type="text" id="r'+i+'_civ" data-key="r'+i+'_civ" autocomplete="off"></div>'+
+      '<div><label for="r'+i+'_country">Modern country</label><input type="text" id="r'+i+'_country" data-key="r'+i+'_country" autocomplete="off"></div>'+
+      '<div><label for="r'+i+'_when">Roughly when it began</label><input type="text" id="r'+i+'_when" data-key="r'+i+'_when" autocomplete="off"></div>'+
+      '</div><div class="lockline" data-lockline="'+i+'"></div></div>';
+  }
+  $('pintabs').innerHTML=pt; $('pinforms').innerHTML=pf;
+  function pickPin(n,focus){ selPin=n; update(); if(focus){ var f=$('r'+n+'_river'); if(f) f.focus({preventScroll:true}); } }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-pintab]'); if(t){ pickPin(+t.getAttribute('data-pintab'),true); return; }
+    var p=e.target.closest('[data-pin]'); if(p){ var n=+p.getAttribute('data-pin'); if(cur!=='b1'){ if(show('b1')) pickPin(n,true); } else pickPin(n,true); }
+  });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-pin]')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
+  for(i=1;i<=4;i++)(function(n){
+    $('r'+n+'_river').addEventListener('change',function(){ if(val('r'+n+'_river')&&!A.riverOk(n)){ A.bump('__miss_r'+n); update(); } });
+    $('d'+n).addEventListener('change',function(){ S['__set_d'+n]=1; if(val('d'+n)&&!A.dialOk(n)) A.bump('__miss_d'+n); A.save(); update(); });
+    $('d'+n).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.target.blur(); } });
+  })(i);
+
+  /* ---------- Check 3: lenses ---------- */
+  var LNAMES=['What is it','Who made it','When and where','Who was it for','Why was it made','Believe, and left out'], selLens=0, lh='';
+  LNAMES.forEach(function(n,ix){ lh+='<button type="button" class="lens" data-lens="'+ix+'">'+(ix+1)+' · '+n+'</button>'; });
+  $('lenses').innerHTML=lh;
+  document.addEventListener('click',function(e){ var l=e.target.closest('[data-lens]'); if(l){ selLens=+l.getAttribute('data-lens'); update(); } });
+  $('lensNext').addEventListener('click',function(){ selLens=(selLens+1)%6; update(); var f=document.querySelectorAll('.lensbody')[selLens].querySelector('[data-key]'); if(f) f.focus({preventScroll:true}); });
+
+  /* ---------- Check 4: vault and entry ---------- */
+  var vh='<div class="slot held"><span>Record 001</span><b>Gilgamesh, first lines</b><span>Uruk · real</span></div>';
+  for(i=2;i<=12;i++) vh+='<div class="slot">empty</div>';
+  $('vault').innerHTML=vh;
+  var ENTRY=[['What is it','g_what'],['Who made it','g_who'],['When and where','g_when'],['Who was it for','g_for'],['Why was it made','g_why'],['What the maker wants me to believe, and what is left out','g_believe']];
+  function entryText(){ var t='Record: Gilgamesh, first lines\nBrought back from: Uruk, by an earlier agent\n'; ENTRY.forEach(function(r){ t+=r[0]+': '+(val(r[1])||'')+'\n'; }); return t+'What it can tell the Chair: '; }
+  $('copyEntry').addEventListener('click',function(){ A.copyText(entryText(),'Entry copied. Paste it into your Archive doc.'); });
+
+  /* ---------- transmission ---------- */
+  var beats=[].slice.call(document.querySelectorAll('#b0 .beat')), beatAt=0;
+  function drawBeats(){
+    var all=!!S.__intro;
+    beats.forEach(function(b,ix){ b.classList.toggle('on',all||ix===beatAt); });
+    $('pips').innerHTML=beats.map(function(b,ix){ return '<i class="'+((all||ix<=beatAt)?'on':'')+'"></i>'; }).join('');
+    $('txCount').textContent=all?'complete':'part '+(beatAt+1)+' of '+beats.length;
+    var last=all||beatAt===beats.length-1;
+    $('txNext').style.display=last?'none':''; $('txDone').style.display=last?'':'none';
+  }
+  $('txNext').addEventListener('click',function(){ if(beatAt<beats.length-1){ beatAt++; drawBeats(); document.querySelector('#b0 .tx').scrollIntoView({block:'nearest'}); } });
+  $('txDone').addEventListener('click',function(){ A.set('__intro',1); show('board'); });
+
+  /* ---------- navigation and gating ---------- */
+  var ORDER=['title','b0','board','b1','b2','b3','b4','cleared'], cur='title';
+  function blocked(id){
+    if(A.unlocked) return '';
+    if(id==='title') return '';
+    if(val('callsign').length<2) return 'Enter a callsign first.';
+    if(id==='b0') return '';
+    if(!S.__intro) return 'Read the transmission first.';
+    if(id==='board'||id==='b1') return '';
+    if(!A.check(1)) return 'Check 1 is not finished: '+missing(1)[0];
+    if(id==='b2') return '';
+    if(!A.check(2)) return 'Check 2 is not finished: '+missing(2)[0];
+    if(id==='b3') return '';
+    if(!A.check(3)) return 'Check 3 is not finished: '+missing(3)[0];
+    if(id==='b4') return '';
+    if(!A.check(4)) return 'Check 4 is not finished: '+missing(4)[0];
+    return '';
+  }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='board';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__screen=id; A.save(); window.scrollTo(0,0); if(id==='b0'){ beatAt=0; drawBeats(); } update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('hud').addEventListener('click',function(e){ if(e.target.closest('#hudBrand')){ e.preventDefault(); show(blocked('board')?'title':'board'); } });
+  $('beginBtn').addEventListener('click',function(){ if(val('callsign').length<2){ A.toast('Enter a callsign first. Two letters or more.'); $('callsign').focus(); return; } show(S.__intro?'board':'b0'); });
+  $('callsign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('beginBtn').click(); });
+  $('clReport').addEventListener('click',function(){ A.fileReport(); });
+
+  function missing(n){
+    var m=[], i;
+    if(n===1){
+      for(i=1;i<=4;i++){ if(!A.riverOk(i)) m.push('Pin '+i+' is not locked on.'); else if(!A.pinOk(i)) m.push('Pin '+i+' has a blank box.'); }
+      if(val('map_common').length<20) m.push('The first map question needs two sentences.');
+      if(val('map_flood').length<30) m.push('The flood question needs three sentences.');
+      for(i=1;i<=4;i++) if(!A.dialOk(i)) m.push('Dial question '+i+' is not holding.');
+    } else if(n===2){
+      var left=7-A.featCount(); if(left) m.push(left+' of 7 features still need all three boxes.');
+      if(val('feat_who').length<12) m.push('The last question is blank.');
+    } else if(n===3){
+      A.LENS.forEach(function(k,ix){ if(!A.lensOk(k)) m.push('Lens '+(ix+1)+' needs an answer.'); });
+    } else if(n===4){
+      if(!(val('archive_link').length>=8&&/\./.test(val('archive_link')))) m.push('Paste the link to your Archive doc.');
+      if(val('curious').length<15) m.push('The last sentence is blank.');
+    }
+    return m;
+  }
+  function sumk(p){ var t=0; for(var i=1;i<=4;i++) t+=A.count(p+i); return t; }
+  function score(){ return 100-Math.min(20,5*sumk('__miss_r'))-Math.min(20,5*sumk('__miss_d'))-Math.min(15,3*A.count('__pings')); }
+
+  var MISSIONS=[['b1','Check 1','Calibrate the leap drive','The four rivers, and how long ago'],['b2','Check 2','Field scanner','The seven features, and who paid'],['b3','Check 3','The Chair\'s desk','Six questions for any record'],['b4','Check 4','Open your Archive','The vault and its standing orders']];
+  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You are the agent','No signal yet. Opens Monday, December 7.','leap1.html'],['Leap 2','Babylon, about 1750 BCE','You are the Chair','Locked'],['Leap 3','Egypt','You are the agent','Locked'],['Leap 4','Mohenjo-daro, on the Indus','You are the Chair','Locked'],['Leap 5','Your own world','You are the Chair, with the full Archive','Locked']];
+
+  function update(){
+    var i, n;
+    $('txCall').textContent=val('callsign')||'agent'; $('clCall').textContent=val('callsign')||'agent';
+    $('beginBtn').textContent=S.__intro?'Continue':'Begin';
+    /* maps */
+    document.querySelectorAll('[data-pin]').forEach(function(p){ n=+p.getAttribute('data-pin'); p.classList.toggle('locked',A.riverOk(n)); p.classList.toggle('sel',cur==='b1'&&n===selPin&&!!p.closest('#calMap')); });
+    document.querySelectorAll('[data-river]').forEach(function(r){ var k=r.getAttribute('data-river'), ok=false; for(var j=1;j<=4;j++) if(RIV[j].indexOf(k)>=0&&A.riverOk(j)) ok=true; r.classList.toggle('locked',ok); });
+    document.querySelectorAll('[data-plabel]').forEach(function(t){ n=+t.getAttribute('data-plabel'); var v=A.riverOk(n)?val('r'+n+'_river'):''; t.textContent=v.length>26?v.slice(0,25)+'…':v; });
+    document.querySelectorAll('[data-pintab]').forEach(function(b){ n=+b.getAttribute('data-pintab'); b.classList.toggle('sel',n===selPin); b.classList.toggle('locked',A.riverOk(n)); });
+    document.querySelectorAll('[data-pinform]').forEach(function(f){ f.classList.toggle('on',+f.getAttribute('data-pinform')===selPin); });
+    document.querySelectorAll('[data-lockline]').forEach(function(l){ n=+l.getAttribute('data-lockline'); var ok=A.riverOk(n), all=A.pinOk(n);
+      l.className='lockline'+(ok?' ok':''); l.textContent=all?'Pin '+n+' locked on. All four boxes filled.':(ok?'River confirmed. Fill the other boxes for this pin.':(val('r'+n+'_river')?'No lock. That is not the river the drive sees here.':'Not locked. Name the river.')); });
+    for(i=1;i<=4;i++){ var chip=document.querySelector('[data-chip="'+i+'"]'), ok=A.dialOk(i), has=val('d'+i);
+      chip.className='chip'+(ok?' ok':(has&&S['__set_d'+i]?' bad':'')); chip.textContent=ok?'dial holds':(has&&S['__set_d'+i]?'dial slips':'not set'); }
+    /* scanner */
+    var fc=foundCount(); $('scanCount').textContent='Signatures found: '+fc+' of 7 · written up: '+A.featCount()+' of 7';
+    var marks='';
+    FEATURES.forEach(function(f,ix){ var card=$('card_'+f.id), fd=found(f);
+      card.classList.toggle('hidden-f',!fd); card.classList.toggle('done',A.featOk(f.id));
+      card.querySelector('[data-fname]').textContent=fd?f.name:'Unidentified signature';
+      if(fd) marks+='<g class="found" data-mark="'+f.id+'" transform="translate('+f.x+' '+f.y+')"><circle r="11"/><text>'+(A.featOk(f.id)?'✓':'!')+'</text></g>'; });
+    var mg=$('marks'), pings=[].slice.call(mg.querySelectorAll('.ping')); mg.innerHTML=marks; pings.forEach(function(p){ mg.appendChild(p); });
+    /* lenses */
+    document.querySelectorAll('[data-lens]').forEach(function(l){ n=+l.getAttribute('data-lens'); l.classList.toggle('sel',n===selLens); l.classList.toggle('full',A.lensOk(A.LENS[n])); });
+    document.querySelectorAll('.lensbody').forEach(function(b,ix){ b.classList.toggle('on',ix===selLens); });
+    /* entry */
+    var eh='<dt>Record</dt><dd>Gilgamesh, first lines</dd><dt>Brought back from</dt><dd>Uruk, by an earlier agent</dd>';
+    ENTRY.forEach(function(r){ eh+='<dt>'+r[0]+'</dt><dd>'+(val(r[1])?esc(val(r[1])):'<span class="blank">blank</span>')+'</dd>'; });
+    $('entry').innerHTML=eh+'<dt>What it can tell the Chair</dt><dd><span class="blank">You write this line in the doc.</span></dd>';
+    /* need lines and next buttons */
+    document.querySelectorAll('[data-need]').forEach(function(s){ n=+s.getAttribute('data-need'); var m=missing(n); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    document.querySelectorAll('[data-needs]').forEach(function(b){ n=+b.getAttribute('data-needs'); b.classList.toggle('is-locked',!A.unlocked&&!A.check(n)); });
+    /* board */
+    var done=A.checksDone(), next=0; for(i=1;i<=4;i++){ if(!A.check(i)){ next=i; break; } }
+    var mh='';
+    MISSIONS.forEach(function(m,ix){ n=ix+1; var st=A.check(n)?'done':(n===next?'open':(A.unlocked||n<next||!next?'open':'locked'));
+      mh+='<button type="button" class="mission '+st+'" data-go="'+m[0]+'"><span class="code">'+m[1]+'</span><span class="what"><b>'+m[2]+'</b><span>'+m[3]+'</span></span><span class="st">'+(st==='done'?'passed':(st==='open'?(n===next?'start here':'open'):'locked'))+'</span></button>'; });
+    if(done===4) mh+='<button type="button" class="mission done" data-go="cleared"><span class="code">Result</span><span class="what"><b>Clearance granted</b><span>Your score and today\'s report</span></span><span class="st">view</span></button>';
+    $('missions').innerHTML=mh;
+    var lh2='';
+    LEAPS.forEach(function(l){ lh2+=(l[4]?'<a class="mission nosignal" href="'+l[4]+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+l[2]+'</span></span><span class="st">'+(l[4]?'no signal':'locked')+'</span>'+(l[4]?'</a>':'</div>'); });
+    $('leaps').innerHTML=lh2;
+    $('boardNow').textContent=done===4?'you are cleared. File your report if you have not. Leap 1 opens Monday, December 7.':'you need clearance before your first leap. Start with the check marked "start here."';
+    /* reveal */
+    $('scoreNum').textContent=score();
+    $('tally').innerHTML='<div><span>Rivers locked on</span><b>4 of 4 · '+sumk('__miss_r')+' missed locks</b></div><div><span>Leap dial set</span><b>4 of 4 · '+sumk('__miss_d')+' slips</b></div><div><span>Features found and written up</span><b>'+A.featCount()+' of 7 · '+A.count('__pings')+' pings</b></div><div><span>Lenses answered</span><b>6 of 6</b></div><div><span>Records held</span><b>'+A.records()+'</b></div>';
+    A.hud();
+  }
+
+  A.setStatus(function(){
+    if(val('callsign').length<2) return '<b>Now:</b> enter a callsign.';
+    if(!S.__intro) return '<b>Now:</b> read the transmission.';
+    for(var n=1;n<=4;n++){ var m=missing(n); if(m.length) return '<b>Check '+n+':</b> '+m[0]+(m.length>1?' ('+(m.length-1)+' more after that)':''); }
+    return '<b>Briefing complete.</b> File your report.';
+  });
+  A.setBar(function(){
+    var keys=[].slice.call(document.querySelectorAll('main [data-key]')).map(function(f){ return f.getAttribute('data-key'); });
+    return Math.round(100*keys.filter(function(k){ return val(k); }).length/keys.length);
+  });
+
+  /* ---------- report ---------- */
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; }, i;
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Briefing\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n';
+    o+='## Check 1: The four rivers\n\n';
+    for(i=1;i<=4;i++) o+='**Pin '+i+'**\n- River (or rivers): '+b('r'+i+'_river')+'\n- Civilization: '+b('r'+i+'_civ')+'\n- Modern country: '+b('r'+i+'_country')+'\n- Roughly when it began: '+b('r'+i+'_when')+'\n\n';
+    o+='**What do all four places have in common besides a river?**\n'+b('map_common')+'\n\n**The gift, the threat, and what a village has to do about the threat**\n'+b('map_flood')+'\n\n';
+    o+='**How long ago is this?**\n- 3200 BCE is how many years ago: '+b('d1')+'\n- Years between 3200 BCE and 1750 BCE: '+b('d2')+'\n- Years between 8000 BCE and 1400 BCE: '+b('d3')+'\n- Which is older, 2050 BCE or 1750 BCE, and by how much: '+b('d4')+'\n\n';
+    o+='## Check 2: The seven features\n\n';
+    FEATURES.forEach(function(f){ o+='### '+f.name+'\n**In my words**\n'+b('f_'+f.id+'_words')+'\n\n**Example**\n'+b('f_'+f.id+'_ex')+'\n\n**Who paid**\n'+b('f_'+f.id+'_paid')+'\n\n'; });
+    o+='**Same group every time, or different groups?**\n'+b('feat_who')+'\n\n';
+    o+='## Check 3: The six questions, on Gilgamesh\n\n'; ENTRY.forEach(function(r,ix){ o+='**'+(ix+1)+'. '+r[0]+'**\n'+b(r[1])+'\n\n'; });
+    o+='## Check 4: Your Archive\n\n**Link to the Archive doc**\n'+b('archive_link')+'\n\n**Most curious to be dropped into, and why**\n'+b('curious')+'\n\n';
+    o+='## What the console checked\n\n- Checks passed: '+A.checksDone()+' of 4\n- Rivers locked on: '+[1,2,3,4].filter(A.riverOk).length+' of 4 (missed locks: '+sumk('__miss_r')+')\n- Dial questions holding: '+[1,2,3,4].filter(A.dialOk).length+' of 4 (slips: '+sumk('__miss_d')+')\n- Features found: '+foundCount()+' of 7, written up: '+A.featCount()+' of 7 (pings used: '+A.count('__pings')+')\n- Clearance score: '+(A.checksDone()===4?score()+' of 100':'not cleared yet')+'\n';
+    return {text:o,name:'archive_briefing'};
+  });
+
+  A.bind(); A.onChange(update);
+  var start=S.__screen; if(start==='research'||start==='l1') start='board';
+  if(val('callsign').length<2||!start||ORDER.indexOf(start)<0||blocked(start)) start=val('callsign').length>=2&&!blocked('board')?'board':'title';
+  show(start);
+});
+</script>
+</body>
+</html>
