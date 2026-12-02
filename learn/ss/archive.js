@@ -1,4 +1,4 @@
-/* The Archive · shared script · v2 (Dec 1, 2026)
+/* The Archive · shared script · v5 (Dec 1, 2026)
    Used by archive.html and every leap page.
    Save key is archive_v1. Field names (data-key values) must never change once used.
    Keys that start with __ are the console's own bookkeeping, not student answers. */
@@ -45,7 +45,7 @@
   function check(n){
     var i;
     if(n===1){ for(i=1;i<=4;i++){ if(!pinOk(i)||!dialOk(i)) return false; } return len('map_common',20)&&len('map_flood',30); }
-    if(n===2) return featCount()===7 && len('feat_who',12);
+    if(n===2) return featCount()===7 && len('feat_who',12) && FEATS.every(function(f){ return !!state['__carried_'+f]; });
     if(n===3) return LENS.every(lensOk);
     if(n===4) return len('archive_link',8) && /\./.test(val('archive_link')) && len('curious',15);
     return false;
@@ -65,16 +65,20 @@
         '<span class="stat"><i>Agent</i><b id="hudCall"></b></span>'+
         '<span class="stat"><i>Clearance</i><b id="hudClear"></b></span>'+
         '<span class="stat"><i>Features</i><b id="hudFeat"></b></span>'+
-        '<span class="stat"><i>Records held</i><b id="hudRec"></b></span>'+
+        '<span class="stat"><i>Records</i><b id="hudRec"></b></span>'+
+        '<span class="stat"><i>Fragments</i><b id="hudFrag"></b></span>'+
         '<span class="stat"><i>Agent trust</i><span class="meter off" id="hudTrust" title="No agent in the field yet"><span></span></span></span>'+
       '</div>'+
       '<div class="hud-btns">'+
+        '<button type="button" id="hudAsk"></button>'+
         '<button type="button" id="hudRef">Reference</button>'+
         '<button type="button" id="hudSound" aria-pressed="false">Sound off</button>'+
         '<button type="button" class="primary" id="hudReport">File report</button>'+
       '</div></div>'+
       '<div class="hud-status" id="hudStatus"></div><div class="hud-bar"><div id="hudBar"></div></div>';
-    el('hudRef').addEventListener('click',function(){ drawer(true); });
+    el('hudRef').addEventListener('click',function(){ drawer(true,'drawer'); });
+    el('hudAsk').addEventListener('click',function(){ drawer(true,'ask'); });
+    if(!el('ask')) el('hudAsk').style.display='none';
     el('hudReport').addEventListener('click',function(){ fileReport(); });
     el('hudSound').addEventListener('click',sound);
     if(!el('drawer')) el('hudRef').style.display='none';
@@ -87,6 +91,8 @@
     el('hudClear').textContent=c===4?'Cleared':c+' of 4 checks'; el('hudClear').className=c===4?'ok':'';
     var f=featCount(); el('hudFeat').textContent=f+' of 7'; el('hudFeat').className=f===7?'ok':'';
     el('hudRec').textContent=records();
+    var fr=0; for(var q=1;q<=5;q++) if(state['__frag_'+q]) fr++; el('hudFrag').textContent=fr+' of 5';
+    el('hudAsk').textContent='Ask '+(val('chair_name')||'your Chair');
     var t=el('hudTrust');
     if(typeof state.__trust==='number'){ t.className='meter'; t.firstChild.style.width=Math.max(0,Math.min(100,state.__trust))+'%'; t.title='Agent trust'; }
     el('hudStatus').innerHTML=statusFn?statusFn():'';
@@ -94,7 +100,7 @@
   }
 
   /* ---- Drawer, toast, files ---- */
-  function drawer(open){ var d=el('drawer'); if(d) d.classList.toggle('open',!!open); }
+  function drawer(open,id){ document.querySelectorAll('.drawer').forEach(function(d){ d.classList.toggle('open',!!open&&d.id===(id||'drawer')); }); }
   function toast(m){ var t=el('toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); } t.textContent=m; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(function(){ t.classList.remove('show'); },2600); }
   function copyText(txt,ok){
     function fb(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(ok); }catch(e){ toast('Copy did not work. Use File report to download instead.'); } document.body.removeChild(ta); }

@@ -4,24 +4,478 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive · Leap 1 · Ur</title>
-<!-- The Archive · Leap 1 placeholder · v1 (Dec 1, 2026). Shows the field skin only. The leap itself is not built yet. -->
+<!-- The Archive · Leap 1, agent half · v1 (Dec 1, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l1_ . Field names must never change once used. -->
 <link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .scan{border-left:4px solid var(--amber);background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0;font-family:var(--mono);font-size:.92rem}
+  .scan .sig{color:#f2b431;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .scan b{color:#fff}.scan p{margin:.35rem 0;font-family:var(--sans);font-size:1rem}
+  .scan .mine{color:#9fe3e6}
+  .urbox{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#efdfc0;position:relative}
+  .urbox svg{display:block;width:100%;height:auto}
+  .ur .k{fill:none;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .ur .k2{fill:none;stroke:#8a6d48;stroke-width:1}
+  .ur .f{fill:#e2cda6;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round}
+  .ur .w{fill:#9cc3cf;stroke:#2f6f7c;stroke-width:1.4}
+  .ur .hot{cursor:pointer}.ur .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .ur .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .ur .hot.done circle.d{fill:#1f6f78}.ur .hot.done .h{display:none}
+  .ur .rise{transform-box:view-box;transform:translateY(0)}
+  .flooding .ur .rise{animation:rise2 14s ease-in forwards}
+  @keyframes rise2{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+  .obj{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start}
+  @media(max-width:640px){.obj{grid-template-columns:1fr}}
+  .obj .pic{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 30%,#4a3620,#22160c 80%);padding:.6rem;text-align:center}
+  .obj .pic svg{width:100%;height:auto;display:block}
+  .tabtext{font-family:var(--mono);font-size:.92rem;background:#2a1c10;color:#f3e7cf;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;white-space:pre-line}
+  .tag{border:1px dashed var(--line2);border-radius:6px;padding:.3rem 1rem 1rem;margin:1rem 0;background:var(--panel)}
+  .tag h3{margin-top:.9rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+  .opt{font-family:var(--serif);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.6rem .8rem;cursor:pointer;flex:1 1 15rem}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);background:#fbeecb;box-shadow:0 0 0 2px var(--amber) inset}
+  .opt.used{opacity:.7}.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+  .found{border:1px solid var(--line2);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0;background:#fbf4e3}
+  .dialrow{display:grid;grid-template-columns:1fr 9rem 7.5rem;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+  .dialrow:first-of-type{border-top:0}.dialrow label{margin:0;font-weight:500}.dialrow input{text-align:center;font-family:var(--mono)}
+  @media(max-width:640px){.dialrow{grid-template-columns:1fr 1fr}.dialrow label{grid-column:1/-1}}
+  .sat{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+  @media(max-width:700px){.sat{grid-template-columns:repeat(2,1fr)}}
+  .satc{border:2px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem;cursor:pointer;text-align:center;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+  .satc.sel{border-color:var(--teal);background:#dff0ee;box-shadow:0 0 0 2px var(--teal) inset}
+  .satc b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+  .rev{border:1px solid var(--line2);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:var(--panel)}
+  .rev .stamp2{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:4px;padding:.1rem .5rem;margin-right:.5rem}
+  .rev .real{color:#3d7a49;border-color:#3d7a49}.rev .rend{color:#a8402d;border-color:#a8402d}
+  .rev .you{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .gbtn{display:flex;gap:.4rem;margin:.3rem 0 .2rem}
+  .dark{background:#0a111d;color:#dfe7f2;border-radius:6px;padding:1.2rem 1.2rem 1.4rem;border:1px solid #26385a;font-family:var(--sans)}
+  .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
+  .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
+  .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
+</style>
 </head>
 <body class="field">
 <header id="hud"></header>
 <main>
-  <section class="screen active">
-    <div class="eyebrow">Leap 1 · You are the agent</div>
-    <h2>Ur, about 2050 BCE</h2>
-    <div class="now"><strong>What to do now:</strong> nothing here yet. Go back to the leap board.</div>
-    <div class="panel amber">
-      <p><strong>No signal yet.</strong> The drive is still being tuned for this drop. It opens Monday, December 7.</p>
-      <p>When it opens, the console goes quiet and this is what the field looks like: clay, lamplight, and whatever you can find to read.</p>
-    </div>
+
+<section class="screen" id="x0">
+  <div class="dark">
+    <div class="eyebrow">Leap 1 · Ur</div>
+    <h2>No clearance yet</h2>
+    <p>The leap drive will not open for an agent who has not passed all four checks. Go back to the leap board and finish your clearance.</p>
     <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
-  </section>
+  </div>
+</section>
+
+<!-- L0 the drop -->
+<section class="screen" id="l0">
+  <div class="dark">
+    <div class="eyebrow">Leap 1 · Agent half · about 50 minutes</div>
+    <h2>Ur, about 2050 BCE: the drop</h2>
+    <div class="now"><strong>What to do now:</strong> read your orders. Then leap.</div>
+    <div class="say"><span class="who" data-chair></span>
+      <p>"This is your first leap, so listen. You are going to Ur, on Terra, about 2050 BCE. Ur is the biggest city on the lower Euphrates. Its king is Shulgi. His father, Ur-Nammu, founded the kingdom and began the great temple tower. Shulgi finished it."</p>
+      <p>"<strong>Your cover:</strong> you are a new apprentice in the temple storehouse. Apprentices carry clay, count sacks, and keep quiet. Nobody looks twice at one, unless he gives them a reason."</p>
+      <p>"<strong>Your job:</strong> find the records that matter. For each one, work out who made it and who is missing from it. That second question is the one the rot grew in."</p>
+      <p>"<strong>Your satchel holds three records.</strong> You will find more than three. What you leave in Ur is gone, and the Chair who guides the next agent will have only what you carried. That Chair is you."</p>
+      <p>"<strong>Notice:</strong> if people start watching you, you will have less room to move at the end. You can still do what you think is right. It costs what it costs."</p>
+      <p>"I cannot talk you through every step. The signal is thin that far back. Go."</p>
+    </div>
+    <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="l1" type="button">Leap</button></div>
+  </div>
+</section>
+
+<!-- L1 arrival -->
+<section class="screen" id="l1">
+  <div class="eyebrow">Ur · morning · the quay</div>
+  <h2>Arrival</h2>
+  <div class="now"><strong>What to do now:</strong> you are standing on the quay with a basket of wet clay. Point your scanner at the city. Click the marked points. Read at least five before you go in.</div>
+  <p>The heat is the first thing. Then the smell of river mud and barley. Then the size of it: a tower of brick steps standing over more roofs than you can count. Your scanner wakes up in your sleeve. It only knows what you taught it.</p>
+  <div class="urbox ur" id="urA"></div>
+  <div class="scan" id="scanOut" aria-live="polite"><span class="sig">Scanner ready</span><p>It will answer in your words. Click a marked point.</p></div>
+  <div class="btns"><button class="btn ghost" data-go="l0" type="button">Back</button><button class="btn" data-go="l2" type="button">Go in to the storehouse</button><span class="need" data-need="l1"></span></div>
+</section>
+
+<!-- L2 rations -->
+<section class="screen" id="l2">
+  <div class="eyebrow">Ur · the temple storehouse · mid morning</div>
+  <h2>The ration list</h2>
+  <div class="now"><strong>What to do now:</strong> the chief scribe hands you this month's ration list and tells you to total it. Do the sum. Then tag the record and say who pays.</div>
+  <p>The storehouse is long and dark and stacked with sacks. A crew is waiting at the door for their month's barley. The chief scribe does not look up. He pushes a tablet at you. Your scanner reads the wedges for you.</p>
+  <div class="obj">
+    <div class="pic" id="picR1"></div>
+    <div>
+      <div class="tabtext">BARLEY RATIONS · CANAL CREW · THIS MONTH
+4 men, 60 sila each
+3 women, 30 sila each
+2 children, 20 sila each
+Issued from the storehouse of Nanna.</div>
+      <div class="scan"><span class="sig">Scanner · measures</span><p>The <b>sila</b> is the storehouse's cup, about one liter. Five times sixty sila make one <b>gur</b>, so 1 gur is 300 sila. They count in sixties here. You still do, every time you read a clock.</p></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="dialrow"><label for="l1_calc_total">How many sila of barley does this crew get this month, all together?</label><input type="text" id="l1_calc_total" data-key="l1_calc_total" inputmode="numeric"><span class="chip" data-chk="total">not checked</span></div>
+    <div class="dialrow"><label for="l1_calc_gur">Write that the storehouse way: how many gur, and how many sila left over?</label><input type="text" id="l1_calc_gur" data-key="l1_calc_gur"><span class="chip" data-chk="gur">not checked</span></div>
+  </div>
+  <div class="say"><span class="who" data-chair></span><p>"Look at what that list tells you and what it does not. It knows a child gets a third of what a man gets. It does not say who decided that, or what the crew did for it, or whether it was enough. A list is honest about barley and silent about everything else."</p></div>
+  <div class="tag" data-tag="1"></div>
+  <div class="panel"><label for="l1_bill1">The bill. The temple feeds these nine people from its storehouse. Who filled the storehouse? One sentence.</label><textarea class="short" id="l1_bill1" data-key="l1_bill1"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="l1" type="button">Back</button><button class="btn" data-go="l3" type="button">Next</button><span class="need" data-need="l2"></span></div>
+</section>
+
+<!-- L3 dispute -->
+<section class="screen" id="l3">
+  <div class="eyebrow">Ur · the storehouse door · noon</div>
+  <h2>The tablet and the overseer</h2>
+  <div class="now"><strong>What to do now:</strong> two men are arguing and everyone is looking at you, because you are holding the basket of tablets. Look into it before you decide anything. Then choose what to do, and say who pays.</div>
+  <p>A farmer named Dada stands in the doorway with his hands open. Facing him is Ur-gigir, overseer of the temple's plow teams, a man with a seal on a cord and a voice that carries.</p>
+  <p>Ur-gigir says Dada never delivered the two gur of barley he owed at harvest. He remembers it clearly. Dada says he brought it, every sack, and that the scribe Lu-dingira wrote it down. Lu-dingira drowned at the levee last flood season. The chief scribe looks at you. "Apprentice. Find the tablet."</p>
+  <h3>Look into it</h3>
+  <div class="opts" id="explore"></div>
+  <div id="foundBox"></div>
+  <h3>Decide</h3>
+  <div class="opts" id="decide"></div>
+  <div class="panel">
+    <label for="l1_dispute_why">Why that choice? One or two sentences.</label>
+    <textarea class="short" id="l1_dispute_why" data-key="l1_dispute_why"></textarea>
+  </div>
+  <div id="outcome"></div>
+  <div class="tag" data-tag="2"></div>
+  <div class="panel"><label for="l1_bill2">The bill. Somebody pays whichever way this goes. Who pays if the tablet is believed? Who pays if the overseer's memory is believed? Two sentences.</label><textarea class="short" id="l1_bill2" data-key="l1_bill2"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="l2" type="button">Back</button><button class="btn" data-go="l4" type="button">Next</button><span class="need" data-need="l3"></span></div>
+</section>
+
+<!-- L4 the laws -->
+<section class="screen" id="l4">
+  <div class="eyebrow">Ur · the tablet house · afternoon</div>
+  <h2>The king's laws</h2>
+  <div class="now"><strong>What to do now:</strong> you are sent to the tablet house with clay for the students. They are copying the king's laws. Read what the laws promise, then what they charge. Do the two sums. Then tag the record.</div>
+  <p>The tablet house is a courtyard full of boys bent over clay. An older student reads the lines aloud and the rest press them in. This is how the laws travel: copied, and copied again.</p>
+  <div class="obj">
+    <div class="pic" id="picR3"></div>
+    <div>
+      <div class="scan"><span class="sig">Scanner · the opening of the laws</span><p>The laws begin with the king, named as <b>Ur-Nammu</b>. He says the gods chose him and that he set things right in the land. He says he fixed the weights and measures. And he says that under him the rich man did not get to take the orphan, the powerful man did not get to take the widow, and the man with sixty shekels did not get to take the man with one.</p></div>
+      <div class="scan"><span class="sig">Scanner · three of the laws</span><p>If a man commits a murder, he is killed.</p><p>If a man knocks out another man's tooth, he pays <b>two shekels</b> of silver.</p><p>If a man smashes another man's limb with a club in a fight, he pays <b>one mina</b> of silver.</p></div>
+    </div>
+  </div>
+  <div class="scan"><span class="sig">Scanner · what silver is worth here</span><p>Sixty shekels make one mina. By the storehouse's own reckoning, one shekel of silver equals one gur of barley, which is 300 sila. A working man's ration is 60 sila a month.</p></div>
+  <div class="panel">
+    <div class="dialrow"><label for="l1_law_tooth">The fine for a tooth is two shekels. How many months of a working man's barley is that?</label><input type="text" id="l1_law_tooth" data-key="l1_law_tooth" inputmode="numeric"><span class="chip" data-chk="tooth">not checked</span></div>
+    <div class="dialrow"><label for="l1_law_mina">The fine for a smashed limb is one mina. How many months of a working man's barley is that?</label><input type="text" id="l1_law_mina" data-key="l1_law_mina" inputmode="numeric"><span class="chip" data-chk="mina">not checked</span></div>
+  </div>
+  <div class="say"><span class="who" data-chair></span><p>"Hold both halves at once. The opening says the man with sixty shekels did not get to take the man with one. The laws then set a fine of sixty shekels. Both are in the same record. Ask yourself who can pay that fine and walk away, and who cannot."</p></div>
+  <p>One of the students mutters that the old king is dead and it was the son who had all this written. Another tells him to be quiet.</p>
+  <div class="tag" data-tag="3"></div>
+  <div class="btns"><button class="btn ghost" data-go="l3" type="button">Back</button><button class="btn" data-go="l5" type="button">Next</button><span class="need" data-need="l4"></span></div>
+</section>
+
+<!-- L5 Wren's cache -->
+<section class="screen" id="l5">
+  <div class="eyebrow">Ur · behind the tablet house · late afternoon</div>
+  <h2>Something that does not belong</h2>
+  <div class="now"><strong>What to do now:</strong> your scanner is pulling toward the back wall. Find out why. Then tag what you find.</div>
+  <p>Behind the tablet house, where the wall meets the canal, one brick sits a finger's width proud of the others. Your scanner is ticking at it.</p>
+  <div class="opts"><button class="opt" id="brickBtn" type="button">Work the brick loose</button></div>
+  <div id="cacheBox" style="display:none">
+    <div class="obj">
+      <div class="pic" id="picR4"></div>
+      <div>
+        <p>Inside the wall is a scrap of cloth with an Archive mark on it, a broken tablet down one side, and one word scratched under it: <strong>WREN</strong>. Wrapped in the cloth is a flat piece of shell, bigger than your hand. It is not clay and the marks on it are not wedges.</p>
+        <div class="scan"><span class="sig">Scanner · unknown object</span><p>Turtle shell, the flat underside. It has been burned from the back until it cracked. Beside the cracks someone has cut small signs with a knife. The scanner can read one pair: a question asked two ways. <b>"We will have a good harvest this year."</b> And beside it: <b>"We will not have a good harvest this year."</b></p><p>Not from this river. Not from this time. No reading on how it got here.</p></div>
+        <div class="found"><em>Scratched on the cloth, in a hurry:</em> "Carried this out of my last leap. I should not have. If you found it, they sent someone after me, and you are better than I was. Do not ask what it says. Ask who it was <strong>for</strong>."</div>
+      </div>
+    </div>
+    <div class="tag" data-tag="4"></div>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="l4" type="button">Back</button><button class="btn" data-go="l6" type="button">Next</button><span class="need" data-need="l5"></span></div>
+</section>
+
+<!-- L6 the flood -->
+<section class="screen" id="l6">
+  <div class="eyebrow">Ur · the levee · night</div>
+  <h2>The river comes up</h2>
+  <div class="now"><strong>What to do now:</strong> read what happens on the levee. Tag the last record. Then say who pays.</div>
+  <div class="urbox ur" id="urB"></div>
+  <p>The horn sounds at dusk. The river is coming up a month early. Every crew on the ration list is sent to the levee with baskets of earth, and so are the apprentices.</p>
+  <div id="floodDada"></div>
+  <p>Near midnight the water holds a hand's width below the top, and the gangs sit down where they stand. An old man starts to sing, the way they do here, half speaking it. It is about a king of Uruk who went to the end of the world to find the one man who lived through the great flood, to ask him how. Everyone on the levee knows it. Some of them say the words with him.</p>
+  <p>You cannot carry a song. You can press what you remember of it into a lump of clay from your basket.</p>
+  <div class="obj">
+    <div class="pic" id="picR5"></div>
+    <div class="tag" data-tag="5" style="margin-top:0"></div>
+  </div>
+  <div class="panel"><label for="l1_bill3">The bill. The levee held tonight and the city is dry. Who held it? Who was asleep? Two sentences.</label><textarea class="short" id="l1_bill3" data-key="l1_bill3"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="l5" type="button">Back</button><button class="btn" data-go="l7" type="button">Next</button><span class="need" data-need="l6"></span></div>
+</section>
+
+<!-- L7 satchel -->
+<section class="screen" id="l7">
+  <div class="eyebrow">Ur · the storehouse · before dawn</div>
+  <h2>What you carry</h2>
+  <div class="now"><strong>What to do now:</strong> the drive is pulling you home. Choose what goes in the satchel. Then go.</div>
+  <p>Water is seeping under the storehouse door and the lamp is nearly out. You have five records and a satchel that will not hold five.</p>
+  <div class="say"><span class="who" data-chair></span><p id="satSay"></p></div>
+  <div class="sat" id="sat"></div>
+  <p class="need" id="satCount"></p>
+  <div class="panel"><label for="l1_carry_why">Why these? What made you leave the others? Two sentences.</label><textarea class="short" id="l1_carry_why" data-key="l1_carry_why"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="l6" type="button">Back</button><button class="btn amber" data-go="l8" type="button">Leap home</button><span class="need" data-need="l7"></span></div>
+</section>
+
+<!-- L8 home: guesses -->
+<section class="screen" id="l8">
+  <div class="dark">
+    <div class="eyebrow">Orrath · the Archive · home</div>
+    <h2>Before the reveal</h2>
+    <div class="now"><strong>What to do now:</strong> you are home. Before the Archive tells you anything, say what you think. For each of the five things you met in Ur: was it a real record that exists on Terra, or was it rendered, made up for this leap?</div>
+    <div class="say"><span class="who" data-chair></span><p>"Standing order three. Some of what an agent meets is real and some is rendered to set up the situation. Tell me which you think is which, and why. Then I will tell you."</p></div>
+    <div id="guesses"></div>
+    <label for="l1_guess_why" style="color:#dfe7f2">How did you decide? What made something feel real or made up? Two sentences.</label>
+    <textarea class="short" id="l1_guess_why" data-key="l1_guess_why"></textarea>
+    <div class="btns"><button class="btn amber" data-go="l9" type="button">Show me</button><span class="need" data-need="l8"></span></div>
+  </div>
+</section>
+
+<!-- L9 reveal -->
+<section class="screen" id="l9">
+  <div class="eyebrow">Orrath · the Archive · the reveal</div>
+  <h2>What was real</h2>
+  <div class="now"><strong>What to do now:</strong> read each card and open the real records. Answer the last question. Then file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="revScore">0</span> of 5</div><div class="small mono">called correctly</div></div>
+  <div id="reveals"></div>
+  <div class="say"><span class="who" data-chair></span><p id="revSay"></p></div>
+  <div class="panel">
+    <label for="l1_missing">You left records in Ur. Next time you sit in the Chair and guide another agent through the same city. What will the Chair be missing? One or two sentences.</label>
+    <textarea class="short" id="l1_missing" data-key="l1_missing"></textarea>
+  </div>
+  <p><strong>Next sitting:</strong> you unpack the satchel into your Archive doc, with all six seals on each record. Then another agent goes to Ur, and you take the Chair.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="l9"></span></div>
+</section>
+
 </main>
-<div class="footer">The Archive · Global History and Geography I, Unit 2</div>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 1, agent half · Your answers save in this browser only.</div>
+
 <script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function rnd(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+
+  /* ---------- drawings ---------- */
+  function tablet(seed,cols,rows){
+    var r=rnd(seed), w='', x, y, t; cols=cols||9; rows=rows||8;
+    for(var row=0;row<rows;row++) for(var col=0;col<cols;col++){ if(r()<.14) continue; x=24+col*(150/cols)+r()*3; y=30+row*(170/rows)+r()*3; t=Math.floor(r()*3);
+      w+=t===0?'<path d="M'+x+' '+y+'l9 0m-9 -2.5l0 5l3 -2.5z"/>':(t===1?'<path d="M'+x+' '+y+'l0 9m-2.5 -9l5 0l-2.5 3z"/>':'<path d="M'+x+' '+y+'l7 6m-8.5 -6l4 -1l-1.5 4z"/>'); }
+    return '<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M18 10H182Q192 10 192 20V200Q192 210 182 210H18Q8 210 8 200V20Q8 10 18 10Z" fill="#8e6a3e" stroke="#c9a56b" stroke-width="1.5"/><g stroke="#e9c98a" stroke-width="1.4" stroke-linecap="round" fill="none">'+w+'</g></svg>';
+  }
+  function shell(){ return '<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M100 12C150 12 178 50 176 108C174 170 146 208 100 208C54 208 26 170 24 108C22 50 50 12 100 12Z" fill="#d9c9a0" stroke="#7a6a45" stroke-width="2"/><path d="M100 14V206M40 70H160M34 120H166M46 168H154" stroke="#a8966a" stroke-width="1.2" fill="none"/><g stroke="#3a2716" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M66 46v26m0 -14l12 -5M132 50v24m0 -12l-12 -5M64 96v26m0 -13l13 -4M136 98v24m0 -12l-12 -5M72 146v22m0 -11l11 -4"/></g><g stroke="#5a1f14" stroke-width="1.3" fill="none"><path d="M82 60l5 4l-5 4M84 78h8M116 62l-5 4l5 4M110 80h8M84 108l4 5l-5 3M112 110h7m-4 -3v7M88 152l4 4l-4 4"/></g></svg>'; }
+  function lump(){ return '<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M30 60Q60 20 120 30Q178 40 176 110Q174 190 110 198Q40 204 26 140Q16 96 30 60Z" fill="#8e6a3e" stroke="#c9a56b" stroke-width="1.5"/><g stroke="#e9c98a" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M56 78h30M96 74h40M60 100h20M92 104h50M58 126h44M112 130h30M66 152h26M104 156h34"/></g></svg>'; }
+  $('picR1').innerHTML=tablet(21); $('picR3').innerHTML=tablet(33,12,11); $('picR4').innerHTML=shell(); $('picR5').innerHTML=lump();
+
+  var SPOTS=[
+    {id:'gov',f:'Organized government',x:92,y:236,see:'The gate. An official checks every load against a bronze measure. The king\'s laws boast that he fixed its size.'},
+    {id:'writing',f:'Writing',x:206,y:262,see:'The temple storehouse. A scribe sits at the door with wet clay. Nothing goes in or out without a mark.'},
+    {id:'tech',f:'Technology and public works',x:330,y:356,see:'The quay and the canal. The barley comes in by boat, on water somebody dug a path for.'},
+    {id:'religion',f:'Organized religion',x:500,y:150,see:'The temple tower of the moon god Nanna. King Ur-Nammu began it. His son Shulgi finished it.'},
+    {id:'cities',f:'Cities',x:650,y:262,see:'Roofs to the wall in every direction.'},
+    {id:'jobs',f:'Job specialization',x:770,y:318,see:'Workshops along the wall: weavers, potters, a smith.'},
+    {id:'classes',f:'Social classes',x:812,y:176,see:'One large house beside the temple, and rows of small ones against the wall.'}
+  ];
+  function urSvg(hot){
+    var s='<svg viewBox="0 0 960 400" role="img" aria-label="The city of Ur from the quay: a stepped temple tower, a storehouse, a gate, houses, workshops, and boats on the river"><rect width="960" height="400" fill="#efdfc0"/><circle cx="820" cy="64" r="26" fill="#f7e6a8" stroke="#b7791a" stroke-width="1.2"/>';
+    s+='<path class="k2" d="M0 120Q200 96 420 112T960 100"/>';
+    /* wall */
+    s+='<path class="f" d="M40 300V200H920V300Z"/>'; for(var c=44;c<916;c+=20) s+='<rect class="f" x="'+c+'" y="192" width="11" height="8"/>';
+    /* ziggurat */
+    s+='<path class="f" d="M360 300V214H640V300Z"/><path class="f" d="M400 214V150H600V214Z"/><path class="f" d="M436 150V104H564V150Z"/><path class="f" d="M474 104V78H526V104Z"/>';
+    s+='<path class="k" d="M486 300V104M514 300V104M486 300L400 214M514 300L600 214"/>'; for(var y=112;y<300;y+=10) s+='<path class="k2" d="M486 '+y+'h28"/>';
+    for(var b=372;b<636;b+=22){ if(b>470&&b<520) continue; s+='<path class="k2" d="M'+b+' 224v70"/>'; }
+    /* gate */
+    s+='<path d="M70 300V252Q92 228 114 252V300Z" fill="#3a2716"/><path class="k" d="M126 300V214M120 214h14l-7 -12z"/><circle class="k" cx="140" cy="276" r="3"/><path class="k" d="M140 279v14m-5 -8h10m-5 8l-4 8m4 -8l4 8"/>';
+    /* storehouse */
+    s+='<path class="f" d="M170 300V262Q188 236 206 262V300Z"/><path class="f" d="M210 300V262Q228 236 246 262V300Z"/><path class="f" d="M250 300V262Q268 236 286 262V300Z"/><circle class="k" cx="196" cy="290" r="3"/><path class="k" d="M196 293v8l9 2M196 296h8"/><rect class="k" x="204" y="291" width="7" height="8"/>';
+    /* houses */
+    var r=rnd(9); for(var hy=222;hy<292;hy+=17) for(var hx=660;hx<740;hx+=21){ if(r()<.1) continue; s+='<rect class="k2" x="'+(hx+r()*3)+'" y="'+hy+'" width="15" height="11"/>'; }
+    for(hy=262;hy<292;hy+=17) for(hx=300;hx<350;hx+=21) s+='<rect class="k2" x="'+hx+'" y="'+hy+'" width="15" height="11"/>';
+    /* big house */
+    s+='<rect class="f" x="770" y="146" width="92" height="54"/><rect class="k" x="790" y="158" width="46" height="30"/><path class="k" d="M813 176v10m-6 -12q6 -8 12 0"/>';
+    /* workshops */
+    [750,790,830].forEach(function(x,i){ s+='<path class="f" d="M'+x+' 300V274H'+(x+34)+'V300"/><path class="k" d="M'+(x-3)+' 274H'+(x+37)+'"/>'; if(i===0) s+='<path class="k" d="M'+(x+10)+' 294h14v-12h-14zM'+(x+15)+' 282v12M'+(x+19)+' 282v12"/>'; if(i===1) s+='<path class="k" d="M'+(x+12)+' 296q-6 -7 0 -12h10q6 5 0 12z"/>'; if(i===2) s+='<path class="k" d="M'+(x+17)+' 296q-7 -7 0 -15q7 8 0 15z"/>'; });
+    /* river, quay, boats */
+    s+='<g class="rise"><path class="w" d="M0 330Q240 316 480 328T960 322V560H0Z"/><path class="k2" style="stroke:#2f6f7c" d="M60 352q14 -7 28 0t28 0M420 366q14 -7 28 0t28 0M700 350q14 -7 28 0t28 0M860 372q14 -7 28 0"/></g>';
+    s+='<path class="f" d="M250 322H420V334H250Z"/><path class="k" d="M270 334v18M330 334v18M400 334v18"/>';
+    s+='<path class="f" d="M440 346Q490 366 560 346L548 360H452Z"/><path class="k" d="M500 346V310M500 312l26 12l-26 10"/><ellipse class="k" cx="476" cy="344" rx="8" ry="5"/><ellipse class="k" cx="524" cy="344" rx="8" ry="5"/>';
+    s+='<path class="f" d="M120 356Q160 372 216 356L206 368H130Z"/>';
+    if(hot) SPOTS.forEach(function(p){ s+='<g class="hot" data-spot="'+p.id+'" tabindex="0" role="button" aria-label="Scan point" transform="translate('+p.x+' '+p.y+')"><circle class="h" r="12"/><circle class="d" r="8"/></g>'; });
+    return s+'</svg>';
+  }
+  $('urA').innerHTML=urSvg(true); $('urB').innerHTML=urSvg(false);
+  function scanSpot(id){
+    var p=SPOTS.filter(function(q){ return q.id===id; })[0]; A.set('__l1_scan_'+id,1);
+    var k=val('f_'+id+'_words'), w=val('f_'+id+'_paid');
+    $('scanOut').innerHTML='<span class="sig">Scanner · '+p.f+'</span><p>'+p.see+'</p><p><b>Your key:</b> <span class="mine">'+(k?esc(k):'no key loaded for this one')+'</span></p><p><b>Your weight reading:</b> <span class="mine">'+(w?esc(w):'no reading loaded')+'</span></p><p>Does your key still fit, now that you are standing in front of one?</p>';
+  }
+  document.addEventListener('click',function(e){ var h=e.target.closest('[data-spot]'); if(h) scanSpot(h.getAttribute('data-spot')); });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-spot]')){ e.preventDefault(); scanSpot(e.target.closest('[data-spot]').getAttribute('data-spot')); } });
+  function scans(){ return SPOTS.filter(function(p){ return S['__l1_scan_'+p.id]; }).length; }
+
+  /* ---------- record tags ---------- */
+  var RECS=[
+    {n:1,name:'The ration list',short:'Ration list'},
+    {n:2,name:'Dada\'s delivery tablet',short:'Delivery tablet'},
+    {n:3,name:'The king\'s laws',short:'King\'s laws'},
+    {n:4,name:'The cut shell from the wall',short:'Cut shell'},
+    {n:5,name:'Your note of the flood song',short:'Flood song note'}
+  ];
+  var KINDS=['a list','a receipt','a law code','a poem or song','a question put to the gods','a letter','something else'];
+  document.querySelectorAll('[data-tag]').forEach(function(t){
+    var n=t.getAttribute('data-tag'), rc=RECS[n-1], o='<option value="">choose</option>'; KINDS.forEach(function(k){ o+='<option>'+k+'</option>'; });
+    t.innerHTML='<h3>Field tag · Record '+n+' · '+rc.name+'</h3>'+
+      '<label for="l1_r'+n+'_what">What kind of thing is it?</label><select id="l1_r'+n+'_what" data-key="l1_r'+n+'_what">'+o+'</select>'+
+      '<label for="l1_r'+n+'_who">Who made it, and why?</label><textarea class="short" id="l1_r'+n+'_who" data-key="l1_r'+n+'_who"></textarea>'+
+      '<label for="l1_r'+n+'_out">What does it leave out, or who is missing from it?</label><textarea class="short" id="l1_r'+n+'_out" data-key="l1_r'+n+'_out"></textarea>';
+  });
+  function tagOk(n){ return val('l1_r'+n+'_what')&&val('l1_r'+n+'_who').length>=12&&val('l1_r'+n+'_out').length>=12; }
+
+  /* ---------- sums ---------- */
+  function num(k){ var m=val(k).replace(/,/g,'').match(/\d+(\.\d+)?/); return m?parseFloat(m[0]):NaN; }
+  var CHK={
+    total:function(){ return num('l1_calc_total')===370; },
+    gur:function(){ var t=val('l1_calc_gur'); return /\b1\b/.test(t)&&/\b70\b/.test(t); },
+    tooth:function(){ return num('l1_law_tooth')===10; },
+    mina:function(){ var n=num('l1_law_mina'), t=val('l1_law_mina').toLowerCase(); return n===300||(n===25&&/year/.test(t)); }
+  };
+  var CK={total:'l1_calc_total',gur:'l1_calc_gur',tooth:'l1_law_tooth',mina:'l1_law_mina'};
+  Object.keys(CK).forEach(function(c){ var f=$(CK[c]); f.addEventListener('change',function(){ S['__l1_set_'+c]=1; if(val(CK[c])&&!CHK[c]()) A.bump('__l1_miss'); A.save(); update(); }); f.addEventListener('keydown',function(e){ if(e.key==='Enter') f.blur(); }); });
+
+  /* ---------- the dispute ---------- */
+  var EXP=[
+    ['read','Read the tablet with your scanner','<div class="tabtext">2 gur of barley, delivered by Dada, farmer of the field by the old canal.\nReceived into the storehouse of Nanna. Month of the harvest.\nSeal of Lu-dingira, the scribe.</div><p>The tablet says Dada paid. The only seal on it belongs to a dead man.</p>'],
+    ['env','Search the basket for the envelope','<p>Under the tablets are pieces of a clay shell: the envelope this tablet was once sealed inside. Fitted together, the outside says the same thing as the tablet, word for word, and carries the same seal rolled across it. Nobody could have changed the inside without breaking the outside.</p>'],
+    ['porter','Ask the old porter what he remembers','<p>The porter scratches his neck. "I carried sacks all that month. A hundred men\'s sacks. I could not tell you whose." He is honest, and his memory is no use to anyone.</p>'],
+    ['seal','Look at the overseer\'s seal','<p>Ur-gigir\'s seal hangs on his cord in plain sight. It is not on the tablet and it is not on the envelope. He never put his name to anything about this barley. All he has is what he says.</p>']
+  ];
+  var eh=''; EXP.forEach(function(x){ eh+='<button type="button" class="opt" data-exp="'+x[0]+'">'+x[1]+'</button>'; }); $('explore').innerHTML=eh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-exp]'); if(b){ A.set('__l1_x_'+b.getAttribute('data-exp'),1); } });
+  var DEC=[
+    ['aloud','Read the tablet out loud, in front of everyone','You say what the record says, and you say it to the overseer\'s face.'],
+    ['chief','Hand everything you found to the chief scribe and let him read it','You stay an apprentice. The chief scribe decides with what you give him.'],
+    ['agree','Say you cannot make it out, and let the overseer\'s word stand','You keep your head down. The tablet goes back in the basket.']
+  ];
+  var dh=''; DEC.forEach(function(x){ dh+='<button type="button" class="opt" data-dec="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>'; }); $('decide').innerHTML=dh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-dec]'); if(b){ A.set('l1_dispute',b.getAttribute('data-dec')); } });
+  function dadaWins(){ var d=val('l1_dispute'); return d==='aloud'||(d==='chief'&&S.__l1_x_env); }
+  function notice(){ var d=val('l1_dispute'); return d==='aloud'?2:(d==='chief'?1:0); }
+  function slots(){ return notice()>=2?2:3; }
+  function outcomeHtml(){
+    var d=val('l1_dispute'); if(!d) return '';
+    if(d==='aloud') return '<div class="found"><p><strong>What happens.</strong> You read it out. The doorway goes quiet. Ur-gigir looks at the tablet, then at you, for a long moment. "The dead scribe\'s boy can read," he says. The chief scribe rules for the tablet. Dada owes nothing.</p><p>Ur-gigir does not forget a face. For the rest of the day, someone from the plow teams is always nearby. <strong>Notice is high. Your satchel will hold two, since you will not get a quiet moment to pack a third.</strong></p></div>';
+    if(d==='chief'&&S.__l1_x_env) return '<div class="found"><p><strong>What happens.</strong> You put the tablet and the pieces of its envelope in the chief scribe\'s hands and say nothing. He fits the shell together, reads the outside, reads the inside, and holds them up. "Sealed twice. It stands." Dada owes nothing. Ur-gigir blames the scribe, who is dead and cannot mind.</p><p>Nobody remembers who fetched the basket. <strong>Notice is low. Your satchel holds three.</strong></p></div>';
+    if(d==='chief') return '<div class="found"><p><strong>What happens.</strong> You hand the tablet to the chief scribe. He reads it and frowns. "One dead man\'s seal, against a living overseer." He sets it down. Without anything else to hold it up, the tablet loses. Dada owes two gur he says he already paid: ten months of a man\'s barley. He does not have it. His son will work it off on the temple\'s gangs.</p><p><strong>Notice is low. Your satchel holds three.</strong></p></div>';
+    return '<div class="found"><p><strong>What happens.</strong> You say the clay is too worn. Ur-gigir nods as if that settles it, and it does. Dada owes two gur he says he already paid: ten months of a man\'s barley. He does not have it. His son will work it off on the temple\'s gangs. The tablet goes back in the basket, still saying what it says.</p><p><strong>Notice is nil. Your satchel holds three.</strong></p></div>';
+  }
+
+  /* ---------- cache ---------- */
+  $('brickBtn').addEventListener('click',function(){ A.set('__l1_cache',1); });
+
+  /* ---------- satchel ---------- */
+  function carry(){ return (val('l1_carry')?val('l1_carry').split(','):[]).filter(Boolean); }
+  var sh=''; RECS.forEach(function(r){ sh+='<button type="button" class="satc" data-sat="'+r.n+'"><b>Record '+r.n+'</b>'+r.short+'</button>'; }); $('sat').innerHTML=sh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-sat]'); if(!b) return; var n=b.getAttribute('data-sat'), c=carry(), i=c.indexOf(n);
+    if(i>=0) c.splice(i,1); else { if(c.length>=slots()){ A.toast('The satchel is full. Take one out first.'); return; } c.push(n); } A.set('l1_carry',c.sort().join(',')); });
+
+  /* ---------- guesses and reveal ---------- */
+  var TRUTH=[
+    {real:false,title:'The ration list',body:'The crew and the list were written for this leap. The amounts were not invented: an adult man\'s regular barley ration was reckoned at about 60 liters a month, and children were listed for 10 to 30. Thousands of lists like it survive.',links:[['A real one: a record of rations for messengers, Third Dynasty of Ur (Metropolitan Museum of Art)','https://www.metmuseum.org/art/collection/search/327069']]},
+    {real:false,title:'Dada\'s delivery tablet',body:'Dada, Ur-gigir, and Lu-dingira never lived. Tablets like theirs did. A real one from Shulgi\'s reign records barley received and carries the seal of a scribe named Ur-Suen. Another, from about 2044 BCE, is still inside its clay envelope: the text was written again on the outside and a seal rolled over it, which is exactly why nobody could quietly change it.',links:[['Barley receipt with a scribe\'s seal, reign of Shulgi (Harvard Art Museums)','https://hvrd.art/o/291257'],['Grain receipt in its envelope, about 2044 BCE (Carlos Museum, Emory)','https://collections.carlos.emory.edu/objects/1229/cuneiform-tablet-in-envelope-receipt-for-amounts-of-grain']]},
+    {real:true,title:'The king\'s laws',body:'Real. This is the Code of Ur-Nammu, the oldest law code that survives, written in Sumerian. The opening and the three laws you read are in it. The copy we have is not from Ur in 2050 BCE: it is a later copy found at Nippur, now in Istanbul, made by scribes copying it the way those students were. The opening credits Ur-Nammu, and some scholars think his son Shulgi had it written. The student who muttered that was rendered. The argument is real.',links:[['Code of Ur-Nammu (Wikipedia)','https://en.wikipedia.org/wiki/Code_of_Ur-Nammu']]},
+    {real:true,title:'The cut shell from the wall',body:'Real, and it could not have been in Ur. It is an oracle bone from Shang China, from the reign of King Wu Ding, about 1250 to 1192 BCE. That is some 800 years after your leap, on the Yellow River. Diviners burned the shell until it cracked and cut the question beside the crack, as a yes and as a no. This one asks about the harvest. Wren\'s cloth and Wren\'s note were rendered. Wren put that shell in that wall.',links:[['Inscribed turtle plastron, reign of Wu Ding (Smithsonian 3D)','https://3d.si.edu/object/3d/inscribed-turtle-plastron:58be9e1e-9966-4f22-8eb8-b62a0205c697']]},
+    {real:true,title:'The flood song',body:'The old man on the levee was rendered. The story was real, and people in Ur knew it: the earliest Sumerian poems about Gilgamesh go back to this kingdom, and one of them tells of his journey to the man who survived the flood. The version you can read today is far younger. The Flood Tablet, tablet 11 of the Epic of Gilgamesh, was written in the 600s BCE at Nineveh, about 1,400 years after your leap. A story can be much older than the record that carries it.',links:[['The Flood Tablet, K.3375 (British Museum)','https://www.britishmuseum.org/collection/object/W_K-3375'],['Gilgamesh flood myth (Wikipedia)','https://en.wikipedia.org/wiki/Gilgamesh_flood_myth']]}
+  ];
+  var gh=''; RECS.forEach(function(r){ gh+='<div style="border-top:1px dashed #26385a;padding:.6rem 0"><strong>'+r.n+'. '+r.name+'</strong><div class="gbtn" data-g="'+r.n+'"><button type="button" class="lens" data-gv="real">real</button><button type="button" class="lens" data-gv="rendered">rendered</button></div></div>'; }); $('guesses').innerHTML=gh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-gv]'); if(b){ if(S.__l1_revealed){ A.toast('The reveal is open. Your calls are locked.'); return; } A.set('l1_g'+b.parentNode.getAttribute('data-g'),b.getAttribute('data-gv')); } });
+  function gscore(){ var c=0; TRUTH.forEach(function(t,i){ if(val('l1_g'+(i+1))===(t.real?'real':'rendered')) c++; }); return c; }
+
+  /* ---------- navigation ---------- */
+  var ORDER=['l0','l1','l2','l3','l4','l5','l6','l7','l8','l9'], cur='l0';
+  function missing(id){
+    var m=[];
+    if(id==='l1'){ if(scans()<5) m.push('Scan '+(5-scans())+' more points.'); }
+    if(id==='l2'){ if(!CHK.total()) m.push('The total is not right yet.'); if(!CHK.gur()) m.push('Write it in gur and sila.'); if(!tagOk(1)) m.push('Finish the field tag.'); if(val('l1_bill1').length<12) m.push('Answer the bill.'); }
+    if(id==='l3'){ if(!S.__l1_x_read) m.push('Read the tablet first.'); if(!val('l1_dispute')) m.push('Decide what to do.'); if(val('l1_dispute_why').length<15) m.push('Say why.'); if(!tagOk(2)) m.push('Finish the field tag.'); if(val('l1_bill2').length<20) m.push('Answer the bill.'); }
+    if(id==='l4'){ if(!CHK.tooth()) m.push('The tooth sum is not right yet.'); if(!CHK.mina()) m.push('The mina sum is not right yet.'); if(!tagOk(3)) m.push('Finish the field tag.'); }
+    if(id==='l5'){ if(!S.__l1_cache) m.push('Work the brick loose.'); else if(!tagOk(4)) m.push('Finish the field tag.'); }
+    if(id==='l6'){ if(!tagOk(5)) m.push('Finish the field tag.'); if(val('l1_bill3').length<20) m.push('Answer the bill.'); }
+    if(id==='l7'){ if(carry().length!==slots()) m.push('Put '+slots()+' records in the satchel.'); if(val('l1_carry_why').length<20) m.push('Say why.'); }
+    if(id==='l8'){ for(var n=1;n<=5;n++) if(!val('l1_g'+n)){ m.push('Call all five.'); break; } if(val('l1_guess_why').length<20) m.push('Say how you decided.'); }
+    if(id==='l9'){ if(val('l1_missing').length<15) m.push('Answer the last question.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='l0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='l9'&&!S.__l1_revealed){ S.__l1_revealed=1; S.__l1_done=1; S.__records=carry().map(function(n){ return 'l1_r'+n; }); A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    document.body.classList.toggle('flooding',id==='l6');
+    S.__l1_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+
+  function update(){
+    document.querySelectorAll('[data-spot]').forEach(function(h){ h.classList.toggle('done',!!S['__l1_scan_'+h.getAttribute('data-spot')]); });
+    document.querySelectorAll('[data-chk]').forEach(function(c){ var k=c.getAttribute('data-chk'), ok=CHK[k](), has=val(CK[k])&&S['__l1_set_'+k]; c.className='chip'+(ok?' ok':(has?' bad':'')); c.textContent=ok?'right':(has?'not yet':'not checked'); });
+    document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('used',!!S['__l1_x_'+b.getAttribute('data-exp')]); });
+    var fb=''; EXP.forEach(function(x){ if(S['__l1_x_'+x[0]]) fb+='<div class="found">'+x[2]+'</div>'; }); $('foundBox').innerHTML=fb;
+    document.querySelectorAll('[data-dec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-dec')===val('l1_dispute')); });
+    $('outcome').innerHTML=outcomeHtml();
+    $('cacheBox').style.display=S.__l1_cache?'':'none'; $('brickBtn').style.display=S.__l1_cache?'none':'';
+    $('floodDada').innerHTML=val('l1_dispute')?(dadaWins()?'<p>Dada is there with his own basket, two places down the line from you. He does not know your name. He nods anyway.</p>':'<p>Two places down the line is a boy of about twelve with a temple gang mark chalked on his shoulder. Someone says he is Dada\'s son, working off his father\'s two gur.</p>'):'';
+    var c=carry(), sl=slots(); if(c.length>sl){ c=c.slice(0,sl); S.l1_carry=c.join(','); A.save(); }
+    document.querySelectorAll('[data-sat]').forEach(function(b){ b.classList.toggle('sel',c.indexOf(b.getAttribute('data-sat'))>=0); });
+    $('satCount').textContent='In the satchel: '+c.length+' of '+sl+'.';
+    $('satSay').textContent=sl===3?'"Three. Choose for the Chair, since the Chair is you. Think about what the next agent in Ur will need you to know."':'"Two. The overseer\'s men are at the door and you will not get a quiet moment for a third. That is what speaking up cost. Choose for the Chair."';
+    document.querySelectorAll('[data-g]').forEach(function(g){ var v=val('l1_g'+g.getAttribute('data-g')); g.querySelectorAll('[data-gv]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-gv')===v); }); });
+    var rh=''; TRUTH.forEach(function(t,i){ var n=i+1, g=val('l1_g'+n), ok=g===(t.real?'real':'rendered'), took=c.indexOf(String(n))>=0;
+      rh+='<div class="rev"><p><span class="stamp2 '+(t.real?'real':'rend')+'">'+(t.real?'real':'rendered')+'</span><strong>'+n+'. '+t.title+'</strong></p><p class="you">You called it '+(g||'nothing')+': '+(ok?'correct':'not this time')+'. '+(took?'In your satchel.':'Left in Ur.')+'</p><p>'+t.body+'</p><ul>'+t.links.map(function(l){ return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'; }).join('')+'</ul></div>'; });
+    $('reveals').innerHTML=rh; $('revScore').textContent=gscore();
+    $('revSay').textContent='"Look at which ones fooled you. The two plainest things in Ur, a ration list and a receipt, were the ones we made up. The strangest three were real. Plain does not mean true, and strange does not mean false. A Chair has to check."';
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 1:</b> no clearance.'; var n=notice(), d=val('l1_dispute'); return '<b>Leap 1 · Ur · agent.</b> Records tagged: '+[1,2,3,4,5].filter(tagOk).length+' of 5. Notice: '+(d?(n>=2?'high':(n===1?'low':'nil')):'nil')+'. Satchel: '+slots()+'.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; }, DN={aloud:'Read the tablet out loud in front of everyone',chief:'Handed everything to the chief scribe',agree:'Let the overseer\'s word stand'};
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 1: Ur, agent half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n';
+    o+='## Arrival\nScanner points read: '+scans()+' of 7\n\n';
+    o+='## The ration list\n**Total sila for the crew:** '+b('l1_calc_total')+'\n**In gur and sila:** '+b('l1_calc_gur')+'\n**The bill: who filled the storehouse?**\n'+b('l1_bill1')+'\n\n';
+    o+='## The tablet and the overseer\n**Looked into:** '+(EXP.filter(function(x){ return S['__l1_x_'+x[0]]; }).map(function(x){ return x[1]; }).join('; ')||'nothing')+'\n**Decision:** '+(DN[val('l1_dispute')]||'(none)')+'\n**Why:**\n'+b('l1_dispute_why')+'\n**Outcome:** '+(val('l1_dispute')?(dadaWins()?'the tablet was believed; Dada owes nothing':'the overseer was believed; Dada\'s son works off the debt'):'(none)')+'\n**The bill:**\n'+b('l1_bill2')+'\n\n';
+    o+='## The king\'s laws\n**Two shekel fine, in months of barley:** '+b('l1_law_tooth')+'\n**One mina fine, in months of barley:** '+b('l1_law_mina')+'\n\n';
+    o+='## The flood\n**The bill: who held the levee?**\n'+b('l1_bill3')+'\n\n';
+    o+='## Field tags\n\n'; RECS.forEach(function(r){ o+='### Record '+r.n+': '+r.name+'\n**What kind of thing:** '+b('l1_r'+r.n+'_what')+'\n**Who made it, and why:**\n'+b('l1_r'+r.n+'_who')+'\n**What it leaves out, or who is missing:**\n'+b('l1_r'+r.n+'_out')+'\n\n'; });
+    o+='## The satchel\n**Carried home:** '+(carry().map(function(n){ return RECS[n-1].name; }).join('; ')||'(nothing)')+'\n**Left in Ur:** '+(RECS.filter(function(r){ return carry().indexOf(String(r.n))<0; }).map(function(r){ return r.name; }).join('; '))+'\n**Why:**\n'+b('l1_carry_why')+'\n\n';
+    o+='## Real or rendered\n'; RECS.forEach(function(r,i){ o+='- '+r.name+': called '+b('l1_g'+r.n)+(S.__l1_revealed?' (it was '+(TRUTH[i].real?'real':'rendered')+')':'')+'\n'; });
+    o+='\n**How I decided:**\n'+b('l1_guess_why')+'\n\n**What the Chair will be missing:**\n'+b('l1_missing')+'\n\n';
+    o+='## What the console checked\n- Sums right: '+Object.keys(CHK).filter(function(k){ return CHK[k](); }).length+' of 4 (wrong tries: '+A.count('__l1_miss')+')\n- Notice at the end: '+(notice()>=2?'high':(notice()===1?'low':'nil'))+'\n- Real or rendered calls correct: '+(S.__l1_revealed?gscore()+' of 5':'not revealed yet')+'\n';
+    return {text:o,name:'archive_leap1_agent'};
+  });
+
+  A.bind(); A.onChange(update);
+  if(A.checksDone()<4&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l1_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='l0'; show(st); }
+});
+</script>
 </body>
 </html>

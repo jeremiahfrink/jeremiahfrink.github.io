@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive</title>
-<!-- The Archive · console and briefing · v4 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<!-- The Archive · console and briefing · v6 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
 <link rel="stylesheet" href="archive.css">
 </head>
 <body>
@@ -184,6 +184,15 @@
 
     <div class="beat" data-scene="stamped" data-cap="The Archive · inducted"><p>"Agent <strong data-callname>agent</strong>, you are inducted."</p><p>"Today is your briefing. You learn the ground you will be working: four rivers on Terra, four civilizations, and the seven things every one of them built. You learn what the Chair has to know about any record before trusting it. And you open your Archive, which holds one record, because you have not gone yet."</p></div>
 
+    <div class="beat" data-scene="stamped" data-cap="The Archive · your First Chair" data-chairbeat="1"><p>"Every new agent is trained by a First Chair: a senior Chair who has made the leaps and carries the scars. Yours asked for you by name. You know them."</p>
+      <label for="chair_name">Who is your First Chair? Use the name you would call them.</label>
+      <input type="text" id="chair_name" data-key="chair_name" maxlength="30" autocomplete="off" style="max-width:22rem">
+      <label for="chair_known">How do you know them? One line.</label>
+      <input type="text" id="chair_known" data-key="chair_known" maxlength="140" autocomplete="off">
+      <label>What do they look like across the desk? Pick one.</label>
+      <div class="looks" id="looks"></div>
+      <p>"Anything you want to know, in any room of the Archive, ask them. Their button is at the top of the console."</p></div>
+
     <div class="beat" data-scene="city" data-dim="1" data-cap="Out of the story for a minute"><p><strong>What this is, in plain words.</strong> Unit 1 ended with a pile of grain and somebody guarding it. Unit 2 is what happens when the pile gets enormous. Along four rivers, between about 3500 and 1000 BCE, villages became cities of tens of thousands of people, and those people invented the things you live inside: writing, law, taxes, schools, kings, armies, calendars, and the idea that a stranger will keep a promise because it is written down.</p><p>The unit's question is <strong>What does every civilization need, and what does it cost?</strong> The cost part is the part people skip. You will not.</p></div>
 
     <div class="beat" data-scene="city" data-dim="1" data-cap="Out of the story for a minute"><p><strong>What you will make over the unit.</strong></p>
@@ -253,26 +262,27 @@
 
 <!-- CHECK 2 -->
 <section class="screen" id="b2">
-  <div class="eyebrow">Clearance · Check 2 of 4 · about 30 minutes</div>
-  <h2>Field scanner: the seven features</h2>
-  <div class="now"><strong>What to do now:</strong> the scanner is pointed at a river city. Click on the parts of the picture where you think something important is going on. There are seven things to find. Each time you find one, write it up underneath: what it means in your own words, one real example from any of the four civilizations (open Reference), and who paid for it.</div>
+  <div class="eyebrow">Clearance · Check 2 of 4 · about 40 minutes</div>
+  <h2>Train your scanner: the seven features</h2>
+  <div class="now"><strong>What to do now:</strong> your scanner is blank. The training floor is showing it a river city. In Built mode, click on the picture to find the seven things every early civilization built. Then switch to Carried mode and find who is carrying each one. Write up each feature underneath as you find it.</div>
 
+  <p>A field scanner only knows what its agent has taught it, in the agent's own words. Nobody else's scanner will work for you. What you load here is what it will say back to you in Ur.</p>
   <p>Historians in New York use a list of seven things that every early civilization had. It is a checklist, like the one you used in The Dig for what a settled village leaves behind. The list is worth knowing because you will meet it again on the Grade 10 exam, but it is worth more than that: it is what the Chair looks for when an agent describes a place. If an agent reports a city with all seven, the Chair knows what kind of place it is before reading a single record.</p>
-  <p>The third box is the one that matters most and the one most people leave blank. Every feature on this list cost somebody something: labor, grain, freedom, or a lifetime at a grindstone. Name them.</p>
+  <p>The weight reading is the one that matters most, and it is the one every scanner before ours left blank. Every feature on this list cost somebody something: labor, grain, freedom, or a lifetime at a grindstone. Name them.</p>
 
-  <div class="scanbar"><span id="scanCount"></span><span><button class="btn ghost" id="pingBtn" type="button">Ping (shows where to look, costs 3 points)</button></span></div>
+  <div class="scanbar"><span class="modes"><button class="lens" id="modeBuilt" type="button">Built mode</button><button class="lens" id="modeCarried" type="button">Carried mode</button></span><span id="scanCount"></span><button class="btn ghost" id="pingBtn" type="button">Ping (costs 3 points)</button></div>
   <div class="scene" id="scene"></div>
-  <div class="readout" id="readout" aria-live="polite"><span class="sig">Scanner ready</span><p>This city is drawn for training. It is no one real place. Click on it.</p></div>
+  <div class="readout" id="readout" aria-live="polite"><span class="sig">Scanner blank · Built mode</span><p>This city is a simulation on the training floor. It is no one real place. Click on it.</p></div>
 
   <div class="panel teal">
-    <h3 style="margin-top:0">A worked example, from Unit 1</h3>
-    <p><strong>Feature: Social classes.</strong> <strong>In my words:</strong> some people are above others and it stays that way; the ones on top decide, eat first, and do not haul stone. <strong>Example:</strong> Uruk, around 3200 BCE: the temple's priests handed out grain in ration bowls to the workers who brought it in, so one group decided and another group carried. <strong>Who paid:</strong> the carriers, who filled the storehouse and got a bowl back.</p>
+    <h3 style="margin-top:0">A loaded signature, from Unit 1</h3>
+    <p><strong>Feature: Social classes.</strong> <strong>Signature key, in my words:</strong> some people are above others and it stays that way; the ones on top decide, eat first, and do not haul stone. <strong>Reference sample:</strong> Uruk, around 3200 BCE: the temple's priests handed out grain in ration bowls to the workers who brought it in, so one group decided and another group carried. <strong>Weight reading:</strong> the carriers, who filled the storehouse and got a bowl back.</p>
   </div>
 
   <div id="features"></div>
 
   <div class="panel">
-    <label for="feat_who">Look at your seven "who paid" answers. Is it the same group every time, or different groups? One sentence.</label>
+    <label for="feat_who">Look at your seven weight readings. Is it the same group every time, or different groups? One sentence.</label>
     <textarea class="short" id="feat_who" data-key="feat_who"></textarea>
   </div>
 
@@ -281,15 +291,16 @@
 
 <!-- CHECK 3 -->
 <section class="screen" id="b3">
-  <div class="eyebrow">Clearance · Check 3 of 4 · about 20 minutes</div>
-  <h2>The Chair's desk: six questions</h2>
-  <div class="now"><strong>What to do now:</strong> one record is on the desk. Pick up each of the six lenses in turn. Read what the lens asks and why it matters, then answer it for this record. A lens turns green when it has an answer.</div>
+  <div class="eyebrow">Clearance · Check 3 of 4 · about 25 minutes</div>
+  <h2>The Chair's desk: seal Record 001</h2>
+  <div class="now"><strong>What to do now:</strong> Record 001 is on the desk, unsealed. Look it over first: turn it, and open the drawer. Then set the six seals one at a time. Each seal asks one question about the record. When all six are green, take it to the vault.</div>
 
-  <p>When an agent brings a record back, the Chair does not start by asking "is this true." The Chair starts by asking six things about the record itself. Together they are called <strong>sourcing</strong>, and they are the same six questions you will be asked about every document on the Grade 10 exam. You will answer them so many times this year that by June you will ask them without noticing.</p>
-  <p>An earlier agent brought back one record from Uruk. You know it. It is the first lines of <em>Gilgamesh</em>, which you read in English. Answer from what you remember and what Reference says about the poem. "Unknown" is allowed if you say why.</p>
+  <p>The vault will not take a record until six seals are set. When an agent brings a record back, the Chair does not start by asking "is this true." The Chair starts by asking six things about the record itself. Together they are called <strong>sourcing</strong>, and they are the same six questions you will be asked about every document on the Grade 10 exam. You will answer them so many times this year that by June you will ask them without noticing.</p>
+  <p>Agent Wren brought this record home from Uruk and never sealed it. You know it. It is the first lines of <em>Gilgamesh</em>, which you read in English. Answer from what you remember and what Reference says about the poem. "Unknown" is allowed if you say why.</p>
 
   <div class="desk">
-    <div class="obj"><div id="deskTablet" class="tablet" style="width:100%;max-width:none"></div><div class="cap">RECORD 001 · Gilgamesh, first lines · from Uruk</div></div>
+    <div class="obj"><div id="deskTablet" class="tablet" style="width:100%;max-width:none"></div><div class="cap">RECORD 001 · Gilgamesh, first lines · from Uruk</div>
+      <div class="btns" style="justify-content:center;margin:.7rem 0 0"><button class="btn ghost" id="flipBtn" type="button">Turn it over</button><button class="btn ghost" id="drawerBtn" type="button">Open the drawer</button></div></div>
     <div>
       <div class="lenses" id="lenses"></div>
       <div id="lensbodies">
@@ -300,11 +311,18 @@
         <div class="lensbody"><div class="q"><strong>5. Why was it made?</strong> To count, to command, to praise, to remember, to persuade. Most records that survive were made by people who wanted to be seen a certain way.</div><label for="g_why">5. Why was it made?</label><input type="text" id="g_why" data-key="g_why"></div>
         <div class="lensbody"><div class="q"><strong>6. What does the maker want me to believe, and what do they leave out?</strong> Hammurabi's code opens by saying the king protects the weak. Then the laws price a nobleman's injury higher than a commoner's. Both are on the stone. The Chair reads both.</div><label for="g_believe">6. What does the maker want me to believe about Uruk and its king, and what do the first lines leave out?</label><textarea class="short" id="g_believe" data-key="g_believe"></textarea></div>
       </div>
-      <div class="btns" style="margin-top:.8rem"><button class="btn ghost" id="lensNext" type="button">Next lens</button></div>
+      <div class="btns" style="margin-top:.8rem"><button class="btn ghost" id="lensNext" type="button">Next seal</button></div>
     </div>
   </div>
 
-  <div class="btns"><button class="btn ghost" data-go="b2" type="button">Back</button><button class="btn" data-go="b4" data-needs="3" type="button">Next: open your Archive</button><span class="need" data-need="3"></span></div>
+  <div class="panel amber" id="wrenBox" style="display:none">
+    <h3 style="margin-top:0">In the drawer: Agent Wren's field notes</h3>
+    <p class="small">These are one agent's guesses, written in a hurry. They are not records. Check each one against Reference before you trust it, and mark what you find.</p>
+    <div id="wrenNotes"></div>
+    <p class="small">Under the notes there is a scrap of something much older. <button class="btn ghost" data-frag="3" type="button">Pick it up</button></p>
+  </div>
+
+  <div class="btns"><button class="btn ghost" data-go="b2" type="button">Back</button><button class="btn" data-go="b4" data-needs="3" type="button">Seal it and go to the vault</button><span class="need" data-need="3"></span></div>
 </section>
 
 <!-- CHECK 4 -->
@@ -313,7 +331,7 @@
   <h2>Open your Archive</h2>
   <div class="now"><strong>What to do now:</strong> read the standing orders. Make the Archive doc. Put Record 001 in it. Paste the link, answer the last question, and request clearance.</div>
 
-  <p>This is the vault. One record is held. Every other slot is empty until an agent fills it, and the agent is you.</p>
+  <p>This is the vault. One record is held, and you have just sealed it. Every other slot is empty until an agent fills it, and the agent is you.</p>
   <div class="vault" id="vault"></div>
 
   <p>Your Archive also lives in a Google Doc called <strong>The Archive</strong>. Every record you bring back as an agent goes in it, and the Chair works only from it. One record, one entry, this shape:</p>
@@ -356,10 +374,10 @@
     <div class="score"><span id="scoreNum">0</span></div>
     <div class="small mono">clearance score, out of 100</div>
     <div class="tally" id="tally"></div>
-    <p class="small" style="max-width:34rem;margin:0 auto">The score counts only what the console can check: the rivers, the dial, and the pings. Dad reads everything you wrote.</p>
+    <p class="small" style="max-width:34rem;margin:0 auto">The score counts only what the console can check: the rivers, the dial, the pings, and the hints. Dad reads everything you wrote.</p>
     <div class="now" style="text-align:left;max-width:34rem;margin:1.2rem auto"><strong>What to do now:</strong> press File report. It downloads today's file. Put it where your Global History work goes.</div>
     <div class="btns" style="justify-content:center"><button class="btn amber" id="clReport" type="button">File report</button><button class="btn ghost" data-go="board" type="button">Leap board</button></div>
-    <p style="margin-top:1.4rem"><strong>Next time:</strong> Leap 1. Ur, about 2050 BCE. You are the agent.</p>
+    <p style="margin-top:1.4rem"><strong>Next:</strong> Leap 1. Ur, about 2050 BCE. You go in as the agent. It is open on the leap board.</p>
   </div>
 </section>
 
@@ -387,6 +405,12 @@
   <p>The Two Towns reveal (Uruk) and your Jericho table are both sources for the seven features and for "who paid." Use them.</p>
 </aside>
 
+<aside class="drawer left" id="ask" aria-label="Ask your First Chair">
+  <button class="btn ghost x" data-drawer-close type="button">Close</button>
+  <div id="askBody"></div>
+</aside>
+<div class="fragbox" id="fragBox" role="dialog" aria-label="A fragment"><div class="eyebrow">Fragment · old Terra · found by you</div><p id="fragText"></p><p class="small" id="fragCount"></p><button class="btn ghost" id="fragClose" type="button">Keep it</button></div>
+
 <div class="footer">The Archive · Global History and Geography I, Unit 2 · Your answers save in this browser only. File a report at the end of each day.</div>
 
 <script src="archive.js"></script>
@@ -398,6 +422,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
   /* ---------- drawings ---------- */
+  function glint(n,x,y){ return '<g class="glint" data-frag="'+n+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="Something small is here"><circle r="13" fill="transparent"/><path d="M0 -7L1.6 -1.6L7 0L1.6 1.6L0 7L-1.6 1.6L-7 0L-1.6 -1.6Z"/></g>'; }
   function rnd(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
   function tablet(broken){
     var r=rnd(broken?7:11), w='', x, y, t, cls;
@@ -414,7 +439,6 @@ document.addEventListener('DOMContentLoaded',function(){
     return '<svg viewBox="0 0 280 276" role="img" aria-label="A clay tablet covered in wedge shaped marks"><defs><linearGradient id="clay'+(broken?1:2)+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e6a3e"/><stop offset="1" stop-color="#5a4025"/></linearGradient></defs><path d="'+shape+'" fill="url(#clay'+(broken?1:2)+')" stroke="#c9a56b" stroke-width="1.5"/>'+w+'</svg>';
   }
   $('titleTablet').innerHTML=tablet(true);
-  $('deskTablet').innerHTML=tablet(false);
 
   var RIV={1:['tigris','euph'],2:['nile'],3:['indus'],4:['yellow']};
   function mapSvg(pre){
@@ -426,7 +450,7 @@ document.addEventListener('DOMContentLoaded',function(){
     for(var i=1;i<=4;i++){ var p=MAP.pins[i];
       s+='<text class="pin-label" data-plabel="'+i+'" x="'+(p[0]+(i===4?-20:20))+'" y="'+(p[1]+(i===2?26:-16))+'"'+(i===4?' text-anchor="end"':'')+'></text>';
       s+='<g class="pin" data-pin="'+i+'" tabindex="0" role="button" aria-label="Pin '+i+'" transform="translate('+p[0]+' '+p[1]+')"><circle class="halo" r="14"/><circle class="dot" r="13"/><text>'+i+'</text></g>'; }
-    return s+'</svg>';
+    return s+glint(1,432,296)+'</svg>';
   }
   $('boardMap').innerHTML=mapSvg(); $('calMap').innerHTML=mapSvg();
 
@@ -439,96 +463,117 @@ document.addEventListener('DOMContentLoaded',function(){
     s+='<circle class="leap" cx="'+x(2050)+'" cy="56" r="6"/><text class="leapt" x="'+x(2050)+'" y="20" text-anchor="end">LEAP 1 · UR</text><line class="tick" x1="'+x(2050)+'" y1="26" x2="'+x(2050)+'" y2="50"/>';
     s+='<circle class="leap" cx="'+x(1750)+'" cy="56" r="6"/><text class="leapt" x="'+x(1750)+'" y="36" text-anchor="start">LEAP 2 · BABYLON</text><line class="tick" x1="'+x(1750)+'" y1="40" x2="'+x(1750)+'" y2="50"/>';
     s+='<text x="60" y="20">earlier</text><text x="880" y="36" text-anchor="end">later</text>';
-    $('rail').innerHTML=s+'</svg>';
+    $('rail').innerHTML=s+glint(5,26,56)+'</svg>';
   })();
 
   /* ---------- the river city (Check 2) ---------- */
   var FEATURES=[
-    {id:'cities',name:'Cities',what:'Large numbers of people living together permanently, most of them not farming.',x:826,y:285,see:'Hundreds of roofs packed inside one wall. Most of the people under them do not farm.'},
-    {id:'gov',name:'Organized government',what:'Someone, or some group, with the power to make rules and make people follow them.',x:700,y:352,see:'A man stands at the gate with a staff and a measuring jar. He takes a share of every load that comes in, and nobody argues.'},
-    {id:'religion',name:'Organized religion',what:'Shared beliefs with priests, temples, and ceremonies, often tied to who rules.',x:560,y:215,see:'The tallest thing in the city is a temple on a stepped platform, with priests on the stairs.'},
-    {id:'jobs',name:'Job specialization',what:'People who do one thing for a living: scribe, potter, soldier, priest, merchant.',x:441,y:250,see:'A row of workshops: a potter, a weaver, a metalworker. Each one does one thing all day.'},
-    {id:'classes',name:'Social classes',what:'Some people above others, and it stays that way.',x:867,y:222,see:'One large house with a courtyard, a tree, and a servant at the door. Around it, rows of one room houses.'},
-    {id:'writing',name:'Writing',what:'A system of marks that records speech or counts, so a record can outlast a memory.',x:690,y:285,see:'A scribe sits by the storehouse pressing marks into wet clay while the sacks are counted.'},
-    {id:'tech',name:'Technology and public works',what:'Tools, metals, wheels, irrigation channels, walls, monuments.',x:290,y:366,see:'A straight channel cut from the river to the fields, with a gate to let the water through. Nobody digs that alone.'}
+    {id:'cities',name:'Cities',what:'Large numbers of people living together permanently, most of them not farming.',x:826,y:285,see:'Hundreds of roofs packed inside one wall. Most of the people under them do not farm.',c:[[372,424],[540,424]],who:'the farmers in the fields',carry:'They carry the city. Everyone inside the wall eats what these few grow.'},
+    {id:'gov',name:'Organized government',what:'Someone, or some group, with the power to make rules and make people follow them.',x:700,y:352,see:'A man stands at the gate with a staff and a measuring jar. He takes a share of every load that comes in, and nobody argues.',c:[[660,406]],who:'the carriers on the road',carry:'They carry the government. A share of every load they bring stays at the gate.'},
+    {id:'religion',name:'Organized religion',what:'Shared beliefs with priests, temples, and ceremonies, often tied to who rules.',x:560,y:215,see:'The tallest thing in the city is a temple on a stepped platform, with priests on the stairs.',c:[[620,240]],who:'the haulers on the temple',carry:'They carry the temple. Every brick of the tallest thing in the city went up on somebody\'s back.'},
+    {id:'jobs',name:'Job specialization',what:'People who do one thing for a living: scribe, potter, soldier, priest, merchant.',x:441,y:250,see:'A row of workshops: a potter, a weaver, a metalworker. Each one does one thing all day.',c:[[425,300]],who:'the child at the bellows',carry:'He carries the workshop. The metalworker does one thing all day because someone else pumps the air, hauls the fuel, and grows his food.'},
+    {id:'classes',name:'Social classes',what:'Some people above others, and it stays that way.',x:867,y:222,see:'One large house with a courtyard and a tree. Around it, rows of one room houses.',c:[[900,258]],who:'the servant at the door',carry:'She carries the big house. It is big because someone else keeps it.'},
+    {id:'writing',name:'Writing',what:'A system of marks that records speech or counts, so a record can outlast a memory.',x:690,y:285,see:'A scribe sits by the storehouse pressing marks into wet clay while the sacks are counted.',c:[[648,298]],who:'the man whose sack is being counted',carry:'He carries the tablet. Once what he owes is pressed into clay, the clay remembers it longer than he can argue.'},
+    {id:'tech',name:'Technology and public works',what:'Tools, metals, wheels, irrigation channels, walls, monuments.',x:290,y:366,see:'A straight channel cut from the river to the fields, with a gate to let the water through. Nobody digs that alone.',c:[[452,390]],who:'the diggers in the channel',carry:'They carry the channel. The water runs straight because they dug it straight, by hand.'}
   ];
-  function fig(x,y,h){ h=h||14; return '<circle class="ln" cx="'+x+'" cy="'+(y-h)+'" r="2.6"/><path class="ln" d="M'+x+' '+(y-h+3)+'V'+(y-5)+'M'+x+' '+(y-5)+'l-3 5M'+x+' '+(y-5)+'l3 5M'+(x-4)+' '+(y-h+7)+'h8"/>'; }
+  var DECOYS=[[700,350,'He is not carrying. He takes the share. Look for who gives it.'],[560,226,'They are not carrying. They climb stairs someone else built.'],[706,294,'He is not carrying. He holds the tablet. Look for whose debt is on it.'],[460,218,'A skilled hand. Look for who keeps that hand free to do one thing.'],[460,258,'A skilled hand. Look for who keeps that hand free to do one thing.']];
+  function fig(x,y,h){ h=h||14; return '<g class="person"><circle class="ln" cx="'+x+'" cy="'+(y-h)+'" r="2.6"/><path class="ln" d="M'+x+' '+(y-h+3)+'V'+(y-5)+'M'+x+' '+(y-5)+'l-3 5M'+x+' '+(y-5)+'l3 5M'+(x-4)+' '+(y-h+7)+'h8"/></g>'; }
   function sceneSvg(){
-    var s='<svg viewBox="0 0 960 440" role="img" aria-label="Line drawing of a walled river city with fields, a canal, a stepped temple, workshops, a storehouse, a gate, and houses"><rect width="960" height="440" fill="#060d18"/>';
+    var s='<svg viewBox="0 0 960 440" role="img" aria-label="Line drawing of a walled river city with fields, a canal, a stepped temple, workshops, a storehouse, a gate, houses, and people at work"><rect width="960" height="440" fill="#060d18"/>';
     s+='<path class="ln2" d="M0 118Q120 84 240 112T480 98T720 108T960 90"/><path class="ln2" d="M0 140H960"/>';
-    /* river */
     s+='<path class="water" d="M40 140C92 212 60 282 150 342S242 420 252 440"/><path class="water" d="M112 140C160 204 142 270 218 326S312 410 322 440"/>';
-    [[90,180],[104,230],[150,300],[214,372],[268,420],[120,262],[240,398]].forEach(function(p){ s+='<path class="water" style="opacity:.5" d="M'+p[0]+' '+p[1]+'q8 -5 16 0t16 0"/>'; });
-    /* canal and sluice */
+    [[90,180],[104,230],[150,300],[214,372],[268,420],[240,398]].forEach(function(p){ s+='<path class="water" style="opacity:.5" d="M'+p[0]+' '+p[1]+'q8 -5 16 0t16 0"/>'; });
     s+='<path class="water" d="M226 334L332 384H604"/><path class="water" d="M218 346L328 396H604"/>';
     s+='<path class="ln hi" d="M236 328v22M250 334v22M233 330h20"/><rect class="fillw" x="239" y="338" width="8" height="12"/>';
-    /* fields */
-    for(var fx=340;fx<600;fx+=66){ s+='<rect class="ln2" x="'+fx+'" y="350" width="58" height="28"/><rect class="ln2" x="'+fx+'" y="402" width="58" height="30"/>';
-      for(var h=6;h<58;h+=8){ s+='<path class="ln2" d="M'+(fx+h)+' 354v20M'+(fx+h)+' 406v22"/>'; } }
-    s+=fig(372,398,12)+fig(520,398,12);
-    /* wall */
+    for(var fx=340;fx<600;fx+=66){ s+='<rect class="ln2" x="'+fx+'" y="350" width="58" height="28"/><rect class="ln2" x="'+fx+'" y="402" width="58" height="34"/>';
+      for(var h=6;h<58;h+=8){ s+='<path class="ln2" d="M'+(fx+h)+' 354v20"/>'; } }
+    s+=fig(372,430,12)+'<path class="ln person" d="M378 420l8 8"/>'+fig(540,430,12)+'<path class="ln person" d="M546 420l8 8"/>';
+    s+=fig(442,395,11)+'<path class="ln person" d="M446 386l9 -9m-3 -2l5 5"/>'+fig(464,395,11)+'<path class="ln person" d="M468 386l9 -9m-3 -2l5 5"/>';
     s+='<path class="ln" d="M400 320V176H930V320"/><rect class="fillw" x="392" y="318" width="546" height="22"/>';
     for(var cx=396;cx<934;cx+=18){ if(cx>636&&cx<684) continue; s+='<rect class="fillw" x="'+cx+'" y="310" width="10" height="8"/>'; }
     s+='<rect class="fillw" x="384" y="300" width="22" height="44"/><rect class="fillw" x="924" y="300" width="22" height="44"/>';
     s+='<path d="M642 340V322Q660 304 678 322V340Z" fill="#060d18" stroke="#3d7fa6" stroke-width="1.4"/>';
     s+='<path class="ln2" d="M646 340L628 440M674 340L700 440"/>';
-    /* gate official and a carrier */
     s+=fig(700,362,16)+'<path class="ln hi" d="M708 340V364"/><ellipse class="ln hi" cx="690" cy="360" rx="4" ry="5"/>';
-    s+=fig(668,392,14)+'<ellipse class="ln" cx="668" cy="372" rx="7" ry="4"/>'+fig(652,420,14)+'<ellipse class="ln" cx="652" cy="400" rx="7" ry="4"/>';
+    s+=fig(668,392,14)+'<ellipse class="ln person" cx="668" cy="372" rx="7" ry="4"/>'+fig(652,420,14)+'<ellipse class="ln person" cx="652" cy="400" rx="7" ry="4"/>';
     for(var qy=186;qy<246;qy+=16){ for(var qx=484;qx<640;qx+=19){ s+='<rect class="ln2" x="'+qx+'" y="'+qy+'" width="14" height="10"/>'; } }
-    /* ziggurat */
     s+='<path class="fillw" d="M480 300V250H640V300Z"/><path class="fillw" d="M505 250V205H615V250Z"/><path class="fillw" d="M530 205V165H590V205Z"/><path class="fillw hi" d="M548 165V142H572V165Z"/>';
     s+='<path class="ln" d="M552 300V165M568 300V165"/>'; for(var sy=172;sy<300;sy+=9) s+='<path class="ln2" d="M552 '+sy+'h16"/>';
-    s+='<circle class="ln hi" cx="560" cy="188" r="2.4"/><circle class="ln hi" cx="560" cy="226" r="2.4"/><circle class="ln hi" cx="560" cy="268" r="2.4"/>';
-    /* workshops */
+    s+='<circle class="ln hi person" cx="560" cy="188" r="2.4"/><circle class="ln hi person" cx="560" cy="226" r="2.4"/><circle class="ln hi person" cx="560" cy="268" r="2.4"/>';
+    s+=fig(612,250,11)+'<rect class="ln person" x="608" y="230" width="8" height="5"/>'+fig(628,250,11)+'<rect class="ln person" x="624" y="230" width="8" height="5"/>';
     [195,235,275].forEach(function(y,i){ s+='<path class="fillw" d="M412 '+(y+30)+'V'+y+'H470V'+(y+30)+'"/><path class="ln" d="M408 '+y+'H474"/>';
       if(i===0) s+='<path class="ln hi" d="M434 '+(y+24)+'q-8 -8 0 -14h14q8 6 0 14z"/>';
       if(i===1) s+='<path class="ln hi" d="M430 '+(y+8)+'h22v18h-22zM436 '+(y+8)+'v18M441 '+(y+8)+'v18M446 '+(y+8)+'v18"/>';
-      if(i===2) s+='<path class="ln hi" d="M441 '+(y+24)+'q-9 -8 0 -18q9 10 0 18zM430 '+(y+26)+'h22"/>';
+      if(i===2) s+='<path class="ln hi" d="M446 '+(y+22)+'q-8 -7 0 -16q8 9 0 16z"/>';
       s+=fig(460,y+30,11); });
-    /* small houses */
+    s+=fig(424,304,8)+'<path class="ln person" d="M428 299l9 3l-9 3z"/>';
     var r=rnd(5), hx, hy;
     for(hy=186;hy<250;hy+=16){ for(hx=656;hx<806;hx+=19){ if(r()<.08) continue; s+='<rect class="ln2" x="'+(hx+r()*3)+'" y="'+(hy+r()*2)+'" width="14" height="10"/>'; } }
-    for(hy=264;hy<306;hy+=15){ for(hx=738;hx<912;hx+=19){ if(r()<.08) continue; s+='<rect class="ln2" x="'+(hx+r()*3)+'" y="'+(hy+r()*2)+'" width="14" height="10"/>'; } }
-    /* big house */
-    s+='<rect class="fillw hi" x="822" y="190" width="92" height="62"/><rect class="ln" x="842" y="204" width="46" height="34"/><circle class="ln hi" cx="865" cy="218" r="6"/><path class="ln hi" d="M865 224v10"/>'+fig(900,264,11);
-    /* storehouse and scribe */
+    for(hy=264;hy<306;hy+=15){ for(hx=738;hx<890;hx+=19){ if(r()<.08) continue; s+='<rect class="ln2" x="'+(hx+r()*3)+'" y="'+(hy+r()*2)+'" width="14" height="10"/>'; } }
+    s+='<rect class="fillw hi" x="822" y="190" width="92" height="62"/><rect class="ln" x="842" y="204" width="46" height="34"/><circle class="ln hi" cx="865" cy="218" r="6"/><path class="ln hi" d="M865 224v10"/>'+fig(900,266,11);
     s+='<path class="fillw" d="M660 306V280Q674 262 688 280V306Z"/><path class="fillw" d="M692 306V280Q706 262 720 280V306Z"/>';
     s+='<ellipse class="ln" cx="668" cy="300" rx="5" ry="6"/><ellipse class="ln" cx="680" cy="301" rx="5" ry="6"/>';
-    s+='<circle class="ln hi" cx="704" cy="292" r="2.6"/><path class="ln hi" d="M704 295v8l8 2M704 298l7 0"/><rect class="ln hi" x="710" y="294" width="6" height="7"/>';
-    s+='<g id="marks"></g><circle class="ret" id="ret" r="18" cx="-50" cy="-50"/></svg>';
+    s+='<circle class="ln hi person" cx="704" cy="292" r="2.6"/><path class="ln hi person" d="M704 295v8l8 2M704 298l7 0"/><rect class="ln hi" x="710" y="294" width="6" height="7"/>';
+    s+=fig(648,307,12)+'<ellipse class="ln person" cx="648" cy="290" rx="6" ry="4"/>';
+    s+=glint(2,112,250)+'<g id="marks"></g><circle class="ret" id="ret" r="18" cx="-50" cy="-50"/></svg>';
     return s;
   }
   $('scene').innerHTML=sceneSvg();
   var fhtml='';
   FEATURES.forEach(function(f,i){
     fhtml+='<div class="panel feat hidden-f" data-feat="'+f.id+'" id="card_'+f.id+'"><h3><span data-fname></span></h3>'+
-      '<div class="lockmsg">Not found yet. Scan the city.</div><div class="body"><p class="small">'+f.what+'</p>'+
-      '<label for="f_'+f.id+'_words">In my words</label><textarea class="short" id="f_'+f.id+'_words" data-key="f_'+f.id+'_words"></textarea>'+
-      '<label for="f_'+f.id+'_ex">One real example, from one of the four civilizations. Name the place and the thing.</label><textarea class="short" id="f_'+f.id+'_ex" data-key="f_'+f.id+'_ex"></textarea>'+
-      '<label for="f_'+f.id+'_paid">Who paid for it, in that example?</label><textarea class="short" id="f_'+f.id+'_paid" data-key="f_'+f.id+'_paid"></textarea></div></div>';
+      '<div class="lockmsg">Not loaded. Find it in the city first.</div><div class="body"><p class="small">'+f.what+'</p>'+
+      '<label for="f_'+f.id+'_words">Signature key: what this is, in my words</label><textarea class="short" id="f_'+f.id+'_words" data-key="f_'+f.id+'_words"></textarea>'+
+      '<label for="f_'+f.id+'_ex">Reference sample: one real example from one of the four civilizations on Terra. Name the place and the thing.</label><textarea class="short" id="f_'+f.id+'_ex" data-key="f_'+f.id+'_ex"></textarea>'+
+      '<p class="small mono" data-cline></p>'+
+      '<label for="f_'+f.id+'_paid">Weight reading: who paid for it, in your real example?</label><textarea class="short" id="f_'+f.id+'_paid" data-key="f_'+f.id+'_paid"></textarea></div></div>';
   });
   $('features').innerHTML=fhtml;
+  var mode='built';
+  function chairName(){ return val('chair_name')||'Your First Chair'; }
   function found(f){ return !!S['__found_'+f.id]||!!(val('f_'+f.id+'_words')||val('f_'+f.id+'_ex')||val('f_'+f.id+'_paid')); }
+  function carried(f){ return !!S['__carried_'+f.id]; }
   function foundCount(){ return FEATURES.filter(found).length; }
+  function carriedCount(){ return FEATURES.filter(carried).length; }
+  function byId(id){ return FEATURES.filter(function(q){ return q.id===id; })[0]; }
+  function say(sig,html){ $('readout').innerHTML='<span class="sig">'+sig+'</span>'+html; }
   function showFind(f,fresh){
-    $('readout').innerHTML='<span class="sig">Signature '+(fresh?'found':'on file')+' · '+foundCount()+' of 7</span><p>'+f.see+'</p><p>Historians call this <span class="term">'+f.name+'</span>. '+f.what+'</p><p><button class="btn ghost" type="button" data-card="'+f.id+'">Write it up</button></p>';
+    var extra=(fresh&&foundCount()===7)?'<p><strong>'+esc(chairName())+':</strong> "You found everything that was built. That is where every scanner before ours stopped looking. Switch to Carried mode."</p>':'';
+    say('Signature '+(fresh?'found':'on file')+' · built '+foundCount()+' of 7','<p>'+f.see+'</p><p>Historians call this <span class="term">'+f.name+'</span>. '+f.what+'</p>'+extra+'<p><button class="btn ghost" type="button" data-card="'+f.id+'">Write it up</button></p>');
   }
+  function showCarry(f,fresh){
+    say('Weight reading '+(fresh?'found':'on file')+' · carried '+carriedCount()+' of 7','<p>You found '+f.who+'. '+f.carry+'</p><p>That is the weight under <span class="term">'+f.name+'</span> in this drawing. Now name who paid in your real example.</p><p><button class="btn ghost" type="button" data-card="'+f.id+'">Write it up</button></p>');
+  }
+  function setMode(m){
+    if(m==='carried'&&foundCount()<7&&!A.unlocked){ A.toast('Carried mode opens when all seven are found in Built mode.'); return; }
+    mode=m; say('Scanner · '+(m==='built'?'Built':'Carried')+' mode', m==='built'?'<p>Click where something was built, or where people are doing something that only happens in a city.</p>':'<p>The buildings have dimmed. The people are lit. Find who is carrying each of the seven. Some people in this picture carry nothing.</p>'); update();
+  }
+  $('modeBuilt').addEventListener('click',function(){ setMode('built'); });
+  $('modeCarried').addEventListener('click',function(){ setMode('carried'); });
   var sceneSvgEl=$('scene').querySelector('svg');
   sceneSvgEl.addEventListener('click',function(e){
-    var mk=e.target.closest('[data-mark]'), f;
-    if(mk){ f=FEATURES.filter(function(q){ return q.id===mk.getAttribute('data-mark'); })[0]; showFind(f,false); return; }
+    if(e.target.closest('[data-frag]')) return;
+    var mk=e.target.closest('[data-mark]');
+    if(mk){ var mf=byId(mk.getAttribute('data-mark')); if(mode==='built') showFind(mf,false); else showCarry(mf,false); return; }
     var pt=sceneSvgEl.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; pt=pt.matrixTransform(sceneSvgEl.getScreenCTM().inverse());
     var ret=$('ret'); ret.setAttribute('cx',pt.x); ret.setAttribute('cy',pt.y);
-    var best=null, bd=1e9; FEATURES.forEach(function(q){ var d=Math.hypot(q.x-pt.x,q.y-pt.y); if(d<bd){ bd=d; best=q; } });
-    if(bd<=36){ var fresh=!found(best); if(fresh){ A.set('__found_'+best.id,1); } showFind(best,fresh); update(); }
-    else $('readout').innerHTML='<span class="sig">Nothing on the list here</span><p>Look for where people are doing something, or where something big was built.</p>';
+    var best=null, bd=1e9, fresh;
+    if(mode==='built'){
+      FEATURES.forEach(function(q){ var d=Math.hypot(q.x-pt.x,q.y-pt.y); if(d<bd){ bd=d; best=q; } });
+      if(bd<=36){ fresh=!found(best); if(fresh) A.set('__found_'+best.id,1); showFind(best,fresh); update(); }
+      else say('Nothing on the list here','<p>Look for where something big was built, or where people are doing something that only happens in a city.</p>');
+    } else {
+      FEATURES.forEach(function(q){ q.c.forEach(function(c){ var d=Math.hypot(c[0]-pt.x,c[1]-pt.y); if(d<bd){ bd=d; best=q; } }); });
+      if(bd<=30){ fresh=!carried(best); if(fresh) A.set('__carried_'+best.id,1); showCarry(best,fresh); update(); return; }
+      var dec=null; DECOYS.forEach(function(d){ if(Math.hypot(d[0]-pt.x,d[1]-pt.y)<=24) dec=d; });
+      if(dec) say('No weight here',' <p>'+dec[2]+'</p>'); else say('Nobody here','<p>Carried mode reads people. Click on a person.</p>');
+    }
   });
   $('pingBtn').addEventListener('click',function(){
-    var left=FEATURES.filter(function(q){ return !found(q); }); if(!left.length){ A.toast('All seven are found.'); return; }
-    A.bump('__pings'); var f=left[0]; var g=$('marks'); var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('class','ping'); c.setAttribute('cx',f.x); c.setAttribute('cy',f.y); c.setAttribute('r',30); g.appendChild(c); setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },3400);
-    $('readout').innerHTML='<span class="sig">Ping sent</span><p>Something is there. Click on it.</p>'; update();
+    var left=FEATURES.filter(function(q){ return mode==='built'?!found(q):!carried(q); }); if(!left.length){ A.toast('All seven are found in this mode.'); return; }
+    A.bump('__pings'); var f=left[0], px=mode==='built'?f.x:f.c[0][0], py=mode==='built'?f.y:f.c[0][1]; var g=$('marks'); var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','ping'); c.setAttribute('cx',px); c.setAttribute('cy',py); c.setAttribute('r',30); g.appendChild(c); setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c); },3400);
+    say('Ping sent','<p>Something is there. Click on it.</p>'); update();
   });
   document.addEventListener('click',function(e){ var b=e.target.closest('[data-card]'); if(b){ var c=$('card_'+b.getAttribute('data-card')); c.scrollIntoView({behavior:'smooth',block:'center'}); var t=c.querySelector('textarea'); if(t) setTimeout(function(){ t.focus({preventScroll:true}); },400); } });
 
@@ -556,20 +601,81 @@ document.addEventListener('DOMContentLoaded',function(){
     $('d'+n).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.target.blur(); } });
   })(i);
 
-  /* ---------- Check 3: lenses ---------- */
+  /* ---------- Check 3: seals, the tablet, Wren's notes ---------- */
   var LNAMES=['What is it','Who made it','When and where','Who was it for','Why was it made','Believe, and left out'], selLens=0, lh='';
-  LNAMES.forEach(function(n,ix){ lh+='<button type="button" class="lens" data-lens="'+ix+'">'+(ix+1)+' · '+n+'</button>'; });
+  LNAMES.forEach(function(n,ix){ lh+='<button type="button" class="lens" data-lens="'+ix+'">Seal '+(ix+1)+' · '+n+'</button>'; });
   $('lenses').innerHTML=lh;
   document.addEventListener('click',function(e){ var l=e.target.closest('[data-lens]'); if(l){ selLens=+l.getAttribute('data-lens'); update(); } });
   $('lensNext').addEventListener('click',function(){ selLens=(selLens+1)%6; update(); var f=document.querySelectorAll('.lensbody')[selLens].querySelector('[data-key]'); if(f) f.focus({preventScroll:true}); });
+  var tabBack=false;
+  function tabletBack(){
+    var n=A.LENS.filter(A.lensOk).length;
+    return '<svg viewBox="0 0 280 276" role="img" aria-label="The back of the tablet, with an Archive tag scratched into it"><path d="M22 14H258Q270 14 270 26V250Q270 262 258 262H22Q10 262 10 250V26Q10 14 22 14Z" fill="#5a4025" stroke="#c9a56b" stroke-width="1.5"/><rect x="34" y="60" width="212" height="150" fill="#1b140b" stroke="#e9c98a" stroke-width="1"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#e9c98a"><text x="48" y="88">REC 001 · URUK</text><text x="48" y="114">BROUGHT HOME BY</text><text x="48" y="134">AGENT WREN</text><text x="48" y="164" fill="'+(n===6?'#57d38f':'#ec6a5e')+'">SEALS SET: '+n+' OF 6</text><text x="48" y="192" font-size="10" fill="#b9a67f">no leap logged after this one</text></g></svg>';
+  }
+  function drawTablet(){ $('deskTablet').innerHTML=tabBack?tabletBack():tablet(false); $('flipBtn').textContent=tabBack?'Turn it back':'Turn it over'; }
+  $('flipBtn').addEventListener('click',function(){ tabBack=!tabBack; drawTablet(); });
+  $('drawerBtn').addEventListener('click',function(){ A.set('__drawer',S.__drawer?0:1); if(S.__drawer) $('wrenBox').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+  var WREN=['I think the king wrote it himself. Who else would talk about a king like that?','It feels as old as the city it describes. My guess is it was written down while he was still on the throne.','Somebody wanted this copied. It reads like a thing students were made to learn.','It spends its lines on the king and his city. I keep wondering who is missing from them.'];
+  var wh='';
+  WREN.forEach(function(t,ix){ var n=ix+1; wh+='<div class="note"><p>"'+t+'"</p><div class="verd" data-wren="'+n+'"><span class="small">Wren\'s guess:</span> <button type="button" class="lens" data-v="holds">holds up</button><button type="button" class="lens" data-v="not">does not hold up</button><button type="button" class="lens" data-v="unsure">cannot tell</button></div></div>'; });
+  $('wrenNotes').innerHTML=wh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-v]'); if(b){ A.set('wren_'+b.parentNode.getAttribute('data-wren'),b.getAttribute('data-v')); } });
 
   /* ---------- Check 4: vault and entry ---------- */
-  var vh='<div class="slot held"><span>Record 001</span><b>Gilgamesh, first lines</b><span>Uruk · real</span></div>';
-  for(i=2;i<=12;i++) vh+='<div class="slot">empty</div>';
+  var vh='<div class="slot held"><span>Record 001</span><b>Gilgamesh, first lines</b><span>Uruk · real</span><span id="slotSeal"></span></div>';
+  for(i=2;i<=12;i++) vh+='<button type="button" class="slot" '+(i===8?'data-frag="4"':'data-empty="1"')+'>empty</button>';
   $('vault').innerHTML=vh;
+  document.addEventListener('click',function(e){ if(e.target.closest('[data-empty]')) A.toast('Empty. Nothing has come home to fill it yet.'); });
   var ENTRY=[['What is it','g_what'],['Who made it','g_who'],['When and where','g_when'],['Who was it for','g_for'],['Why was it made','g_why'],['What the maker wants me to believe, and what is left out','g_believe']];
-  function entryText(){ var t='Record: Gilgamesh, first lines\nBrought back from: Uruk, by an earlier agent\n'; ENTRY.forEach(function(r){ t+=r[0]+': '+(val(r[1])||'')+'\n'; }); return t+'What it can tell the Chair: '; }
+  function entryText(){ var t='Record: Gilgamesh, first lines\nBrought back from: Uruk, by Agent Wren\n'; ENTRY.forEach(function(r){ t+=r[0]+': '+(val(r[1])||'')+'\n'; }); return t+'What it can tell the Chair: '; }
   $('copyEntry').addEventListener('click',function(){ A.copyText(entryText(),'Entry copied. Paste it into your Archive doc.'); });
+
+  /* ---------- fragments ---------- */
+  var FRAGS=['...we counted the jars that came down the river. We did not count the backs that loaded them...','...the channel was finished in the year of the good flood. The names of the diggers were not kept...','...he could not read what the tablet said he owed. He pressed his thumb into it anyway...','...the wall is praised in every song. I have not found the song for the brickmakers...','...the sky was blue that day. I mention it only because nobody thought it needed writing down...'];
+  function fragCount(){ var c=0; for(var n=1;n<=5;n++) if(S['__frag_'+n]) c++; return c; }
+  function openFrag(n){ A.set('__frag_'+n,1); $('fragText').textContent=FRAGS[n-1]; $('fragCount').textContent='Fragments held: '+fragCount()+' of 5. '+(fragCount()<5?'There are more, in other rooms.':'That is all of them.'); $('fragBox').classList.add('open'); $('fragClose').focus(); update(); }
+  document.addEventListener('click',function(e){ var f=e.target.closest('[data-frag]'); if(f){ e.stopPropagation(); openFrag(+f.getAttribute('data-frag')); } });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('g[data-frag]')){ e.preventDefault(); openFrag(+e.target.closest('g[data-frag]').getAttribute('data-frag')); } if(e.key==='Escape') $('fragBox').classList.remove('open'); });
+  $('fragClose').addEventListener('click',function(){ $('fragBox').classList.remove('open'); });
+
+  /* ---------- the First Chair ---------- */
+  function bust(n,size){
+    var hair=['<path d="M22 30Q40 6 58 30Q56 16 40 14Q24 16 22 30Z"/>','<path d="M20 34Q20 8 40 8Q60 8 60 34V58H54V30Q40 18 26 30V58H20Z"/>','<path d="M14 66Q14 6 40 6Q66 6 66 66H58Q60 20 40 18Q20 20 22 66Z"/>','<path d="M28 44Q40 60 52 44V52Q40 66 28 52Z"/>'][n];
+    return '<svg viewBox="0 0 80 80" width="'+(size||64)+'" height="'+(size||64)+'" aria-hidden="true"><rect width="80" height="80" fill="#0c1626"/><path d="M8 80Q10 56 40 56Q70 56 72 80Z" fill="#26385a"/><circle cx="40" cy="34" r="16" fill="#35507c"/><g fill="#f2b431">'+hair+'</g></svg>';
+  }
+  var lk=''; for(i=0;i<4;i++) lk+='<button type="button" class="look" data-look="'+i+'" aria-label="Look '+(i+1)+'">'+bust(i,64)+'</button>';
+  $('looks').innerHTML=lk;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-look]'); if(b) A.set('chair_look',b.getAttribute('data-look')); });
+  var ASK={
+    board:{why:['Why four checks before I can leap?','Because the drive, the scanner, the desk, and the vault are the four things that bring an agent home with something worth having. I do not send anyone through with one of them untested.'],stuck:['Start with the check marked "start here." They open in order.']},
+    b1:{why:['Why do I have to name rivers?','The drive finds a place by its river. Name it wrong and it drops you in open desert, or in the wrong thousand years. I have seen both. And the dates matter just as much: you cannot guide another agent to 1750 BCE if you think it comes before 2050.'],stuck:['Pin 1 sits between two rivers. The drive wants at least one of them by name.','Open Reference. Each of the four pages names its river in the first paragraph.','For "how long ago," add the BCE date to this year. For the gap between two BCE dates, subtract the smaller from the larger.']},
+    b2:{why:['Why train a scanner at all?','A scanner comes blank. It learns from its agent, in the agent\'s own words, so what you load here is what it says back to you in Ur. Load it thin and it will be thin when you need it. And the weight reading is the whole reason we exist. Every scanner before ours read only what was built. That is how the rot went unseen.'],stuck:['In Built mode, look for the tallest thing, the gate, and the water that runs too straight to be natural.','Still in Built mode: one house is not like the others, and someone near the storehouse is not carrying anything.','In Carried mode, ignore anyone standing still with a staff or a tablet. Look for bent backs and loads.']},
+    b3:{why:['Why six seals on one record?','An unsealed record is a rumor. Each seal answers one thing a Chair must know before staking an agent on it. Wren never sealed this one. Wren trusted it because it was beautiful, which is the oldest mistake there is.'],stuck:['Turn the tablet over and open the drawer before you seal anything.','Open Reference and go to Gilgamesh, the history section. "Who made it" and "when" are both near the top.','"Unknown" is a real answer for seal 2. Say why it is unknown.']},
+    b4:{why:['Why does the vault need a doc as well?','The vault holds the record. The doc holds what you know about it. A Chair in the middle of a leap has no time to work that out again, so it gets written down once, properly.'],stuck:['Make a new Google Doc and title it The Archive. Use "Copy this entry" and paste.','Some slots in the vault are emptier than others. Try them.']},
+    cleared:{why:['What does the score mean?','It means the console can count. It counted your misses on the rivers and the dial, your pings, and how often you asked me for help. It cannot read. I can, and I will.'],stuck:[]}
+  };
+  var LORE=[
+    [0,'Tell me about Orrath.','You grew up under this sky, so you stopped seeing it. I am old enough to remember when the green only showed at dusk.'],
+    [0,'Tell me about your scars.','Every leap I made is a place I can never stand in again. You get used to guiding someone else through streets you know by heart. Mostly.'],
+    [1,'Why does the Archive care who carried it?','Because that is the part nobody wrote down. The kings wrote about the walls. Nobody wrote about the backs. The rot grew in that gap.'],
+    [2,'Who was Agent Wren?','The best finder we had before you. Wren brought Record 001 home from Uruk and never sealed it. Wren read what people built and believed what they said about themselves. Look in the desk drawer when you get there.'],
+    [3,'What happened to Wren?','There is no leap logged after Uruk. That is all the console will tell either of us. Ask me again when you have been through the drive yourself.'],
+    [4,'What happens if we fail?','Then the sky keeps greening, and one morning nobody has a word for it.']
+  ];
+  function renderAsk(){
+    var a=ASK[cur]||ASK.board, h='<div class="askhead">'+bust(+val('chair_look')||0,72)+'<div><div class="eyebrow">Your First Chair</div><h2>'+esc(chairName())+'</h2>'+(val('chair_known')?'<p class="small">'+esc(val('chair_known'))+'</p>':'')+'</div></div>';
+    h+='<h3>Why am I doing this?</h3><details class="qa" open><summary>'+a.why[0]+'</summary><p>"'+a.why[1]+'"</p></details>';
+    var shown=A.count('__hint_'+cur);
+    h+='<h3>I am stuck</h3>';
+    for(var i2=0;i2<Math.min(shown,a.stuck.length);i2++) h+='<p class="hint">"'+a.stuck[i2]+'"</p>';
+    if(shown<a.stuck.length) h+='<button class="btn ghost" id="hintBtn" type="button">Ask for a hint (costs 2 points)</button>'; else h+='<p class="small">'+(a.stuck.length?'That is everything I will tell you about this room.':'Nothing to be stuck on here.')+'</p>';
+    h+='<h3>Tell me about...</h3>'; var done=A.checksDone();
+    LORE.forEach(function(l){ if(done>=l[0]||A.unlocked) h+='<details class="qa"><summary>'+l[1]+'</summary><p>"'+l[2]+'"</p></details>'; });
+    if(done<4&&!A.unlocked) h+='<p class="small">More questions open as you clear checks.</p>';
+    h+='<h3>Fragments you hold: '+fragCount()+' of 5</h3>'; for(var n=1;n<=5;n++) if(S['__frag_'+n]) h+='<p class="hint">'+FRAGS[n-1]+'</p>';
+    $('askBody').innerHTML=h;
+  }
+  document.addEventListener('click',function(e){ if(e.target.closest('#hudAsk')) renderAsk(); if(e.target.closest('#hintBtn')){ A.bump('__hint_'+cur); A.bump('__hints'); renderAsk(); update(); } });
 
   /* ---------- induction ---------- */
   (function stageBits(){
@@ -599,10 +705,11 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   function txTop(){ $('stage').scrollIntoView({block:'nearest'}); }
   $('txNext').addEventListener('click',function(){
-    if(beats[beatAt].hasAttribute('data-callbeat')&&val('callsign').length<2){ A.toast('Choose a callsign first. Two letters or more.'); $('callsign').focus(); return; }
+    if(!A.unlocked&&beats[beatAt].hasAttribute('data-callbeat')&&val('callsign').length<2){ A.toast('Choose a callsign first. Two letters or more.'); $('callsign').focus(); return; }
+    if(!A.unlocked&&beats[beatAt].hasAttribute('data-chairbeat')&&val('chair_name').length<2){ A.toast('Name your First Chair first.'); $('chair_name').focus(); return; }
     if(beatAt<beats.length-1){ beatAt++; drawBeats(); txTop(); if(beats[beatAt].hasAttribute('data-callbeat')) $('callsign').focus({preventScroll:true}); } });
   $('txBack').addEventListener('click',function(){ if(beatAt>0){ beatAt--; drawBeats(); txTop(); } });
-  function inducted(){ if(val('callsign').length<2){ for(var i=0;i<beats.length;i++) if(beats[i].hasAttribute('data-callbeat')) beatAt=i; drawBeats(); A.toast('Choose a callsign first.'); return; } A.set('__inducted',1); show('board'); }
+  function inducted(){ if(!A.unlocked){ var need=val('callsign').length<2?'data-callbeat':(val('chair_name').length<2?'data-chairbeat':''); if(need){ for(var i=0;i<beats.length;i++) if(beats[i].hasAttribute(need)) beatAt=i; drawBeats(); A.toast(need==='data-callbeat'?'Choose a callsign first.':'Name your First Chair first.'); return; } } A.set('__inducted',1); show('board'); }
   $('txDone').addEventListener('click',inducted); $('txSkip').addEventListener('click',inducted);
 
   /* ---------- navigation and gating ---------- */
@@ -610,7 +717,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function blocked(id){
     if(A.unlocked) return '';
     if(id==='title'||id==='b0') return '';
-    if(!S.__inducted||val('callsign').length<2) return 'Finish your induction first.';
+    if(!S.__inducted||val('callsign').length<2||val('chair_name').length<2) return 'Finish your induction first.';
     if(id==='board'||id==='b1') return '';
     if(!A.check(1)) return 'Check 1 is not finished: '+missing(1)[0];
     if(id==='b2') return '';
@@ -641,10 +748,12 @@ document.addEventListener('DOMContentLoaded',function(){
       if(val('map_flood').length<30) m.push('The flood question needs three sentences.');
       for(i=1;i<=4;i++) if(!A.dialOk(i)) m.push('Dial question '+i+' is not holding.');
     } else if(n===2){
+      if(foundCount()<7) m.push((7-foundCount())+' of 7 still to find in Built mode.');
+      if(carriedCount()<7) m.push((7-carriedCount())+' of 7 still to find in Carried mode.');
       var left=7-A.featCount(); if(left) m.push(left+' of 7 features still need all three boxes.');
       if(val('feat_who').length<12) m.push('The last question is blank.');
     } else if(n===3){
-      A.LENS.forEach(function(k,ix){ if(!A.lensOk(k)) m.push('Lens '+(ix+1)+' needs an answer.'); });
+      A.LENS.forEach(function(k,ix){ if(!A.lensOk(k)) m.push('Seal '+(ix+1)+' is not set.'); });
     } else if(n===4){
       if(!(val('archive_link').length>=8&&/\./.test(val('archive_link')))) m.push('Paste the link to your Archive doc.');
       if(val('curious').length<15) m.push('The last sentence is blank.');
@@ -652,10 +761,10 @@ document.addEventListener('DOMContentLoaded',function(){
     return m;
   }
   function sumk(p){ var t=0; for(var i=1;i<=4;i++) t+=A.count(p+i); return t; }
-  function score(){ return 100-Math.min(20,5*sumk('__miss_r'))-Math.min(20,5*sumk('__miss_d'))-Math.min(15,3*A.count('__pings')); }
+  function score(){ return 100-Math.min(20,5*sumk('__miss_r'))-Math.min(20,5*sumk('__miss_d'))-Math.min(15,3*A.count('__pings'))-Math.min(10,2*A.count('__hints')); }
 
-  var MISSIONS=[['b1','Check 1','Calibrate the leap drive','The four rivers, and how long ago'],['b2','Check 2','Field scanner','The seven features, and who paid'],['b3','Check 3','The Chair\'s desk','Six questions for any record'],['b4','Check 4','Open your Archive','The vault and its standing orders']];
-  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You are the agent','No signal yet. Opens Monday, December 7.','leap1.html'],['Leap 2','Babylon, about 1750 BCE','You are the Chair','Locked'],['Leap 3','Egypt','You are the agent','Locked'],['Leap 4','Mohenjo-daro, on the Indus','You are the Chair','Locked'],['Leap 5','Your own world','You are the Chair, with the full Archive','Locked']];
+  var MISSIONS=[['b1','Check 1','Calibrate the leap drive','The four rivers, and how long ago'],['b2','Check 2','Train your scanner','The seven features, and who carried them'],['b3','Check 3','The Chair\'s desk','Six seals for any record'],['b4','Check 4','Open your Archive','The vault and its standing orders']];
+  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You go in as the agent. Then you guide the next agent from the Chair.','No signal yet','leap1.html'],['Leap 2','Babylon, about 1750 BCE','Agent first, then the Chair','Locked'],['Leap 3','Egypt','Agent first, then the Chair','Locked'],['Leap 4','Mohenjo-daro, on the Indus','Agent first, then the Chair','Locked'],['Leap 5','Your own world','The Chair, with the full Archive','Locked']];
 
   function update(){
     var i, n;
@@ -673,18 +782,29 @@ document.addEventListener('DOMContentLoaded',function(){
     for(i=1;i<=4;i++){ var chip=document.querySelector('[data-chip="'+i+'"]'), ok=A.dialOk(i), has=val('d'+i);
       chip.className='chip'+(ok?' ok':(has&&S['__set_d'+i]?' bad':'')); chip.textContent=ok?'dial holds':(has&&S['__set_d'+i]?'dial slips':'not set'); }
     /* scanner */
-    var fc=foundCount(); $('scanCount').textContent='Signatures found: '+fc+' of 7 · written up: '+A.featCount()+' of 7';
+    var fc=foundCount(), cc=carriedCount(); $('scanCount').textContent='Built '+fc+' of 7 · Carried '+cc+' of 7 · Written up '+A.featCount()+' of 7';
+    $('scene').classList.toggle('carried',mode==='carried');
+    $('modeBuilt').classList.toggle('sel',mode==='built'); $('modeCarried').classList.toggle('sel',mode==='carried'); $('modeCarried').classList.toggle('full',cc===7); $('modeBuilt').classList.toggle('full',fc===7);
+    $('modeCarried').style.opacity=(fc===7||A.unlocked)?1:.45;
     var marks='';
     FEATURES.forEach(function(f,ix){ var card=$('card_'+f.id), fd=found(f);
-      card.classList.toggle('hidden-f',!fd); card.classList.toggle('done',A.featOk(f.id));
+      card.classList.toggle('hidden-f',!fd); card.classList.toggle('done',A.featOk(f.id)&&carried(f));
       card.querySelector('[data-fname]').textContent=fd?f.name:'Unidentified signature';
-      if(fd) marks+='<g class="found" data-mark="'+f.id+'" transform="translate('+f.x+' '+f.y+')"><circle r="11"/><text>'+(A.featOk(f.id)?'✓':'!')+'</text></g>'; });
+      card.querySelector('[data-cline]').textContent=carried(f)?'In the simulation it was carried by '+f.who+'.':'Carried mode: not read yet.';
+      if(mode==='built'&&fd) marks+='<g class="found" data-mark="'+f.id+'" transform="translate('+f.x+' '+f.y+')"><circle r="11"/><text>'+(A.featOk(f.id)?'✓':'!')+'</text></g>';
+      if(mode==='carried'&&carried(f)) marks+='<g class="found cm" data-mark="'+f.id+'" transform="translate('+f.c[0][0]+' '+(f.c[0][1]-26)+')"><circle r="9"/><text>✓</text></g>'; });
     var mg=$('marks'), pings=[].slice.call(mg.querySelectorAll('.ping')); mg.innerHTML=marks; pings.forEach(function(p){ mg.appendChild(p); });
+    /* desk */
+    drawTablet(); $('wrenBox').style.display=S.__drawer?'':'none'; $('drawerBtn').textContent=S.__drawer?'Close the drawer':'Open the drawer';
+    document.querySelectorAll('[data-wren]').forEach(function(d){ var v=val('wren_'+d.getAttribute('data-wren')); d.querySelectorAll('[data-v]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-v')===v); }); });
+    $('slotSeal').textContent=A.check(3)?'sealed':'unsealed';
+    document.querySelectorAll('[data-frag]').forEach(function(g){ var got=!!S['__frag_'+g.getAttribute('data-frag')]; g.classList.toggle('got',got); if(g.classList.contains('slot')) g.textContent=got?'fragment':'empty'; });
+    document.querySelectorAll('[data-look]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-look')===(val('chair_look')||'')); });
     /* lenses */
     document.querySelectorAll('[data-lens]').forEach(function(l){ n=+l.getAttribute('data-lens'); l.classList.toggle('sel',n===selLens); l.classList.toggle('full',A.lensOk(A.LENS[n])); });
     document.querySelectorAll('.lensbody').forEach(function(b,ix){ b.classList.toggle('on',ix===selLens); });
     /* entry */
-    var eh='<dt>Record</dt><dd>Gilgamesh, first lines</dd><dt>Brought back from</dt><dd>Uruk, by an earlier agent</dd>';
+    var eh='<dt>Record</dt><dd>Gilgamesh, first lines</dd><dt>Brought back from</dt><dd>Uruk, by Agent Wren</dd>';
     ENTRY.forEach(function(r){ eh+='<dt>'+r[0]+'</dt><dd>'+(val(r[1])?esc(val(r[1])):'<span class="blank">blank</span>')+'</dd>'; });
     $('entry').innerHTML=eh+'<dt>What it can tell the Chair</dt><dd><span class="blank">You write this line in the doc.</span></dd>';
     /* need lines and next buttons */
@@ -698,17 +818,17 @@ document.addEventListener('DOMContentLoaded',function(){
     if(done===4) mh+='<button type="button" class="mission done" data-go="cleared"><span class="code">Result</span><span class="what"><b>Clearance granted</b><span>Your score and today\'s report</span></span><span class="st">view</span></button>';
     $('missions').innerHTML=mh;
     var lh2='';
-    LEAPS.forEach(function(l){ lh2+=(l[4]?'<a class="mission nosignal" href="'+l[4]+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+l[2]+'</span></span><span class="st">'+(l[4]?'no signal':'locked')+'</span>'+(l[4]?'</a>':'</div>'); });
+    LEAPS.forEach(function(l){ var rdy=l[4]&&(done===4||A.unlocked), fin=l[4]&&S.__l1_done; lh2+=(l[4]?'<a class="mission '+(fin?'done':(rdy?'open':'nosignal'))+'" href="'+l[4]+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+l[2]+'</span></span><span class="st">'+(l[4]?(fin?'agent half done':(rdy?'drive ready':'needs clearance')):'locked')+'</span>'+(l[4]?'</a>':'</div>'); });
     $('leaps').innerHTML=lh2;
-    $('boardNow').textContent=done===4?'you are cleared. File your report if you have not. Leap 1 opens Monday, December 7.':'you need clearance before your first leap. Start with the check marked "start here."';
+    $('boardNow').textContent=done===4?'you are cleared. File your report if you have not. Leap 1 is open: Ur, about 2050 BCE.':'you need clearance before your first leap. Start with the check marked "start here."';
     /* reveal */
     $('scoreNum').textContent=score();
-    $('tally').innerHTML='<div><span>Rivers locked on</span><b>4 of 4 · '+sumk('__miss_r')+' missed locks</b></div><div><span>Leap dial set</span><b>4 of 4 · '+sumk('__miss_d')+' slips</b></div><div><span>Features found and written up</span><b>'+A.featCount()+' of 7 · '+A.count('__pings')+' pings</b></div><div><span>Lenses answered</span><b>6 of 6</b></div><div><span>Records held</span><b>'+A.records()+'</b></div>';
+    $('tally').innerHTML='<div><span>Rivers locked on</span><b>4 of 4 · '+sumk('__miss_r')+' missed locks</b></div><div><span>Leap dial set</span><b>4 of 4 · '+sumk('__miss_d')+' slips</b></div><div><span>Scanner: built, carried, written up</span><b>'+foundCount()+' · '+carriedCount()+' · '+A.featCount()+' of 7 · '+A.count('__pings')+' pings</b></div><div><span>Seals set on Record 001</span><b>6 of 6</b></div><div><span>Hints asked for</span><b>'+A.count('__hints')+'</b></div><div><span>Fragments found</span><b>'+fragCount()+' of 5</b></div><div><span>Records held</span><b>'+A.records()+'</b></div>';
     A.hud();
   }
 
   A.setStatus(function(){
-    if(!S.__inducted||val('callsign').length<2) return '<b>Now:</b> '+(cur==='title'?'press Begin.':'finish your induction.');
+    if(!A.unlocked&&(!S.__inducted||val('callsign').length<2||val('chair_name').length<2)) return '<b>Now:</b> '+(cur==='title'?'press Begin.':'finish your induction.');
     for(var n=1;n<=4;n++){ var m=missing(n); if(m.length) return '<b>Check '+n+':</b> '+m[0]+(m.length>1?' ('+(m.length-1)+' more after that)':''); }
     return '<b>Briefing complete.</b> File your report.';
   });
@@ -721,17 +841,18 @@ document.addEventListener('DOMContentLoaded',function(){
   A.setReport(function(){
     var b=function(k){ return val(k)||'(blank)'; }, i;
     var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-    var o='# The Archive, Briefing\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n';
+    var o='# The Archive, Briefing\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n**First Chair:** '+b('chair_name')+'\n**How I know them:** '+b('chair_known')+'\n\n';
     o+='## Check 1: The four rivers\n\n';
     for(i=1;i<=4;i++) o+='**Pin '+i+'**\n- River (or rivers): '+b('r'+i+'_river')+'\n- Civilization: '+b('r'+i+'_civ')+'\n- Modern country: '+b('r'+i+'_country')+'\n- Roughly when it began: '+b('r'+i+'_when')+'\n\n';
     o+='**What do all four places have in common besides a river?**\n'+b('map_common')+'\n\n**The gift, the threat, and what a village has to do about the threat**\n'+b('map_flood')+'\n\n';
     o+='**How long ago is this?**\n- 3200 BCE is how many years ago: '+b('d1')+'\n- Years between 3200 BCE and 1750 BCE: '+b('d2')+'\n- Years between 8000 BCE and 1400 BCE: '+b('d3')+'\n- Which is older, 2050 BCE or 1750 BCE, and by how much: '+b('d4')+'\n\n';
     o+='## Check 2: The seven features\n\n';
-    FEATURES.forEach(function(f){ o+='### '+f.name+'\n**In my words**\n'+b('f_'+f.id+'_words')+'\n\n**Example**\n'+b('f_'+f.id+'_ex')+'\n\n**Who paid**\n'+b('f_'+f.id+'_paid')+'\n\n'; });
+    FEATURES.forEach(function(f){ o+='### '+f.name+'\n**In my words**\n'+b('f_'+f.id+'_words')+'\n\n**Example**\n'+b('f_'+f.id+'_ex')+'\n\n**Who paid**\n'+b('f_'+f.id+'_paid')+'\n\n*Carried mode: '+(carried(f)?'found '+f.who:'not found')+'*\n\n'; });
     o+='**Same group every time, or different groups?**\n'+b('feat_who')+'\n\n';
     o+='## Check 3: The six questions, on Gilgamesh\n\n'; ENTRY.forEach(function(r,ix){ o+='**'+(ix+1)+'. '+r[0]+'**\n'+b(r[1])+'\n\n'; });
+    var VW={holds:'holds up',not:'does not hold up',unsure:'cannot tell'}; o+='**Agent Wren\'s guesses, and my verdicts**\n'; WREN.forEach(function(t,ix){ o+='- "'+t+'" My verdict: '+(VW[val('wren_'+(ix+1))]||'(not marked)')+'\n'; }); o+='\n';
     o+='## Check 4: Your Archive\n\n**Link to the Archive doc**\n'+b('archive_link')+'\n\n**Most curious to be dropped into, and why**\n'+b('curious')+'\n\n';
-    o+='## What the console checked\n\n- Checks passed: '+A.checksDone()+' of 4\n- Rivers locked on: '+[1,2,3,4].filter(A.riverOk).length+' of 4 (missed locks: '+sumk('__miss_r')+')\n- Dial questions holding: '+[1,2,3,4].filter(A.dialOk).length+' of 4 (slips: '+sumk('__miss_d')+')\n- Features found: '+foundCount()+' of 7, written up: '+A.featCount()+' of 7 (pings used: '+A.count('__pings')+')\n- Clearance score: '+(A.checksDone()===4?score()+' of 100':'not cleared yet')+'\n';
+    o+='## What the console checked\n\n- Checks passed: '+A.checksDone()+' of 4\n- Rivers locked on: '+[1,2,3,4].filter(A.riverOk).length+' of 4 (missed locks: '+sumk('__miss_r')+')\n- Dial questions holding: '+[1,2,3,4].filter(A.dialOk).length+' of 4 (slips: '+sumk('__miss_d')+')\n- Features found in Built mode: '+foundCount()+' of 7, in Carried mode: '+carriedCount()+' of 7, written up: '+A.featCount()+' of 7 (pings used: '+A.count('__pings')+')\n- Hints asked for: '+A.count('__hints')+'\n- Fragments found: '+fragCount()+' of 5\n- Clearance score: '+(A.checksDone()===4?score()+' of 100':'not cleared yet')+'\n';
     return {text:o,name:'archive_briefing'};
   });
 

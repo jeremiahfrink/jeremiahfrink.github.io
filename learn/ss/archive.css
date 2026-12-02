@@ -1,4 +1,4 @@
-/* The Archive · shared style · v4 (Dec 1, 2026)
+/* The Archive · shared style · v5 (Dec 1, 2026)
    Two skins. Default is the console (the Archive, Chair mode).
    Add class="field" to <body> for the field skin (inside a leap, Agent mode). */
 :root{
@@ -258,3 +258,27 @@ body.field .btn.ghost{color:var(--ink)}
 
 .footer{max-width:920px;margin:0 auto;padding:1rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);font-family:var(--mono)}
 @media print{.hud,.btns,.toast,.drawer{display:none}.screen{display:block}body{background:#fff;color:#000}}
+
+/* v5: scanner modes, First Chair, Wren's notes, fragments */
+.modes{display:flex;gap:.4rem}
+.scene.carried .ln,.scene.carried .ln2,.scene.carried .fillw,.scene.carried .water{opacity:.28}
+.scene.carried .person .ln,.scene.carried .ln.person{opacity:1;stroke:#f2b431;stroke-width:1.8}
+.scene .found.cm circle{stroke:#f2b431;fill:#2b2010}.scene .found.cm text{fill:#f2b431;font-size:11px}
+.glint{cursor:pointer}.glint path{fill:#eaf8c2;opacity:.5;animation:glow 2.4s ease-in-out infinite alternate}
+.glint.got path{fill:#57d38f;opacity:.45;animation:none}
+.note{border-top:1px dashed var(--line);padding:.5rem 0}.note p{font-family:var(--serif);font-style:italic;font-size:1.05rem;margin:.2rem 0 .4rem}
+.verd{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.drawer.left{right:auto;left:0;border-left:0;border-right:1px solid #35507c;transform:translateX(-102%)}
+.drawer.left.open{transform:none;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+.askhead{display:flex;gap:.8rem;align-items:center;margin-top:.4rem}.askhead h2{margin:0}.askhead svg{border:1px solid #f2b431;border-radius:4px;flex:none}
+.qa{border:1px solid #26385a;border-radius:4px;padding:.5rem .7rem;margin:.4rem 0;background:#101b2d}
+.qa summary{cursor:pointer;font-weight:600;color:#dfe7f2}.qa p{margin:.5rem 0 .2rem}
+.hint{border-left:3px solid #f2b431;padding:.3rem .7rem;margin:.4rem 0;background:#101b2d}
+.looks{display:flex;gap:.5rem;flex-wrap:wrap}
+.look{background:transparent;border:2px solid var(--line2);border-radius:5px;padding:2px;cursor:pointer;line-height:0}
+.look.sel{border-color:var(--amber);box-shadow:0 0 12px rgba(242,180,49,.4)}
+.fragbox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(30rem,92vw);background:#151008;border:1px solid #c9a56b;border-radius:6px;padding:1.1rem 1.2rem;z-index:70;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 20px 80px rgba(0,0,0,.7);color:#f0e2c4}
+.fragbox.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.fragbox #fragText{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.5}
+button.slot{background:transparent;cursor:pointer;font-family:var(--mono)}
+button.slot.got{border:1px solid #c9a56b;color:#f0e2c4;background:#151008}
