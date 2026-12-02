@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive</title>
-<!-- The Archive · console and briefing · v2 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<!-- The Archive · console and briefing · v4 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
 <link rel="stylesheet" href="archive.css">
 </head>
 <body>
@@ -17,40 +17,188 @@
   <div class="title-wrap">
     <div id="titleTablet" class="tablet"></div>
     <h1>THE ARCHIVE</h1>
-    <div class="tag">Records are being lost. Some can still be brought back.</div>
-    <div class="callbox">
-      <label for="callsign" class="mono" style="text-align:center">Agent, enter a callsign</label>
-      <input type="text" id="callsign" data-key="callsign" maxlength="24" autocomplete="off" spellcheck="false">
-    </div>
+    <div class="tag">Orrath · Turn 61 of the Ninth Count</div>
+    <div class="tag" style="margin-top:.5rem">Something went wrong a long time ago. The records can show where.</div>
     <div class="btns"><button class="btn amber" id="beginBtn" type="button">Begin</button></div>
     <div class="title-foot">Global History I · Unit 2 · The First Civilizations</div>
   </div>
 </section>
 
-<!-- TRANSMISSION -->
+<!-- INDUCTION -->
 <section class="screen" id="b0">
-  <div class="eyebrow">Briefing · Transmission · about 10 minutes</div>
-  <h2>A message, waiting for you</h2>
-  <div class="now"><strong>What to do now:</strong> read each part of the message. Click Next to bring up the next part. At the end, open the leap board.</div>
+  <div class="eyebrow">Induction · about 10 minutes</div>
+  <div class="now"><strong>What to do now:</strong> read each part, then click Next. Partway through you choose your callsign. At the end, open the leap board.</div>
+
+  <div class="stage" id="stage" data-scene="city">
+    <svg viewBox="0 0 960 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pictures that go with the induction story">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071c18"/><stop offset=".5" stop-color="#236a49"/><stop offset="1" stop-color="#b9da8c"/></linearGradient>
+        <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f58a3"/><stop offset=".7" stop-color="#8cc4ee"/><stop offset="1" stop-color="#f6ebc8"/></linearGradient>
+        <radialGradient id="glowA" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3a2a10"/><stop offset="1" stop-color="#070d17"/></radialGradient>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#132238" stroke-width="1"/></pattern>
+        <g id="mark"><path d="M8 6H40L46 16L41 26L48 36L42 48L46 56H8Q4 56 4 52V10Q4 6 8 6Z" fill="#2b2010" stroke="#f2b431" stroke-width="2" stroke-linejoin="round"/><path d="M12 18h10m-10 -3v6l4 -3zM28 16v9m-3 -9h6l-3 4zM12 32h10m-10 -3v6l4 -3zM28 30l7 6m-9 -6l5 -1l-2 5zM12 46h10m-10 -3v6l4 -3zM28 44v8m-3 -8h6l-3 4z" fill="none" stroke="#f2b431" stroke-width="1.6" stroke-linecap="round"/></g>
+        <g id="driveBase">
+          <rect width="960" height="320" fill="#070d17"/><rect width="960" height="320" fill="url(#grid)"/>
+          <g class="ring r1"><circle cx="150" cy="150" r="62" fill="none" stroke="#3cc6cc" stroke-width="2" stroke-dasharray="14 10"/></g>
+          <g class="ring r2"><circle cx="150" cy="150" r="46" fill="none" stroke="#f2b431" stroke-width="2" stroke-dasharray="4 8"/></g>
+          <g class="ring r3"><circle cx="150" cy="150" r="30" fill="none" stroke="#3cc6cc" stroke-width="3" stroke-dasharray="40 12"/></g>
+          <circle cx="150" cy="150" r="8" fill="#f2b431"/>
+          <text x="150" y="246" class="st-lab" text-anchor="middle">ORRATH · NOW</text>
+          <path d="M330 262H910" stroke="#35507c" stroke-width="2"/><g id="driveTicks"></g>
+          <text x="910" y="292" class="st-lab" text-anchor="end">TERRA · THE EARLY TIMES</text>
+        </g>
+      </defs>
+
+      <!-- 1 Orrath -->
+      <g class="sc sc-city">
+        <rect width="960" height="320" fill="url(#skyG)"/>
+        <g id="stars"></g>
+        <circle cx="700" cy="168" r="54" fill="#eaf8c2" opacity=".9"/>
+        <ellipse cx="700" cy="168" rx="104" ry="15" fill="none" stroke="#eaf8c2" stroke-width="2.5" opacity=".7" transform="rotate(-8 700 168)"/>
+        <circle cx="228" cy="66" r="13" fill="#d7f0c8" opacity=".85"/><circle cx="272" cy="94" r="6" fill="#d7f0c8" opacity=".7"/>
+        <g class="haze"><ellipse cx="300" cy="206" rx="340" ry="13" fill="#d9f3b8" opacity=".2"/><ellipse cx="760" cy="226" rx="260" ry="10" fill="#d9f3b8" opacity=".16"/></g>
+        <path fill="#1c573d" d="M0 320V236H40Q70 198 100 236H150V212H172V236H240Q300 166 360 236H470V150L476 108L482 150V236H560Q590 208 620 236H700V218H762V236H820Q860 188 900 236H960V320Z"/>
+        <g class="haze h2"><ellipse cx="520" cy="250" rx="420" ry="10" fill="#d9f3b8" opacity=".16"/></g>
+        <path fill="#06120e" d="M0 320V264H30Q80 204 130 264H200V240H238V264H300Q330 236 360 264H410V122L420 58L430 122V264H520Q580 188 640 264H720V246H792V264H840Q880 226 920 264H960V320Z"/>
+        <path d="M806 264V176" stroke="#06120e" stroke-width="5"/><ellipse cx="806" cy="196" rx="16" ry="4" fill="none" stroke="#06120e" stroke-width="3"/><ellipse cx="806" cy="216" rx="11" ry="3" fill="none" stroke="#06120e" stroke-width="3"/>
+        <rect class="glow" x="416" y="136" width="8" height="13" fill="#f2b431"/>
+        <g fill="#f2b431" opacity=".75"><rect x="70" y="246" width="4" height="5"/><rect x="92" y="250" width="4" height="5"/><rect x="566" y="236" width="4" height="5"/><rect x="590" y="244" width="4" height="5"/><rect x="742" y="252" width="4" height="5"/><rect x="872" y="250" width="4" height="5"/><rect x="214" y="248" width="4" height="5"/></g>
+      </g>
+
+      <!-- 2 Things stop matching -->
+      <g class="sc sc-maps">
+        <rect width="960" height="320" fill="#070d17"/><rect width="960" height="320" fill="url(#grid)"/>
+        <path d="M0 96C90 80 150 120 210 150S330 140 380 196S520 236 590 190S740 120 830 176S930 200 960 190V320H0Z" fill="#10233a" stroke="#3cc6cc" stroke-width="2.5"/>
+        <g class="misreg"><path d="M0 96C90 80 150 120 210 150S330 140 380 196S520 236 590 190S740 120 830 176S930 200 960 190" fill="none" stroke="#f2b431" stroke-width="2.5" stroke-dasharray="10 6"/></g>
+        <text x="24" y="34" class="st-lab" fill="#3cc6cc">COAST CHART · EIGHTH COUNT</text><text x="24" y="54" class="st-lab" fill="#f2b431">COAST CHART · NINTH COUNT</text>
+        <path d="M470 262l16 -30l16 30z" fill="none" stroke="#dfe7f2" stroke-width="2"/>
+        <text x="510" y="252" class="st-lab nm n1">HARROW HILL</text><text x="510" y="252" class="st-lab nm n2">THE TOOTH</text><text x="510" y="252" class="st-lab nm n3">OLD ANSEL</text>
+        <g transform="translate(700 232)"><rect width="230" height="66" fill="#0c1626" stroke="#35507c"/><text x="14" y="24" class="st-lab">TIDE TABLE · HIGH WATER</text><text x="14" y="50" class="st-big" fill="#8b9bb6" text-decoration="line-through">06:10</text><text x="110" y="50" class="st-big blink" fill="#ec6a5e">07:42</text></g>
+      </g>
+
+      <!-- 3 The summons -->
+      <g class="sc sc-msg">
+        <rect width="960" height="320" fill="#070d17"/>
+        <g id="digGrid"></g>
+        <g class="reticle"><circle r="20" fill="none" stroke="#3cc6cc" stroke-width="2"/><path d="M-30 0h20M10 0h20M0 -30v20M0 10v20" stroke="#3cc6cc" stroke-width="2"/></g>
+        <text x="40" y="34" class="st-lab" fill="#3cc6cc">THE DIG · TRIAL RUN · OBSERVED</text>
+        <g class="card">
+          <rect x="560" y="44" width="350" height="236" rx="4" fill="#111c2e" stroke="#f2b431" stroke-width="1.5"/>
+          <use href="#mark" transform="translate(586 62) scale(1.15)"/>
+          <text x="668" y="92" class="st-lab" fill="#8b9bb6">NO STAMP · NO SENDER</text>
+          <g fill="#dfe7f2" opacity=".8"><rect class="tl t1" x="586" y="150" width="296" height="6"/><rect class="tl t2" x="586" y="172" width="270" height="6"/><rect class="tl t3" x="586" y="194" width="290" height="6"/><rect class="tl t4" x="586" y="216" width="240" height="6"/><rect class="tl t5" x="586" y="238" width="180" height="6"/></g>
+        </g>
+      </g>
+
+      <!-- 4 Terra -->
+      <g class="sc sc-terra">
+        <rect width="960" height="320" fill="url(#skyB)"/>
+        <circle cx="720" cy="76" r="34" fill="#fff3c4"/>
+        <g class="birds" fill="none" stroke="#24406a" stroke-width="2" stroke-linecap="round"><path d="M200 70q8 -8 16 0q8 -8 16 0"/><path d="M250 92q6 -6 12 0q6 -6 12 0"/><path d="M168 98q6 -6 12 0q6 -6 12 0"/></g>
+        <path d="M0 214Q160 188 330 206T640 196T960 208V320H0Z" fill="#c9a86a"/>
+        <path fill="#6b4d2b" d="M330 206V184H560V206ZM366 184V160H524V184ZM402 160V138H488V160ZM430 138V122H460V138Z"/>
+        <path fill="#5a4025" d="M250 210V196H284V210ZM292 210V190H320V210ZM574 204V188H606V204ZM614 204V192H650V204ZM660 204V184H686V204Z"/>
+        <path d="M0 250Q200 222 420 246T960 232V282Q700 300 430 286T0 300Z" fill="#3d86c6"/>
+        <path d="M60 262q30 -8 60 0M300 256q30 -8 60 0M560 268q30 -8 60 0M800 256q30 -8 60 0" fill="none" stroke="#bfe0f7" stroke-width="2" stroke-linecap="round" class="ripple"/>
+        <path d="M0 300Q240 282 480 292T960 284V320H0Z" fill="#7fae4e"/>
+        <g stroke="#2f5d2a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120 296V250M120 250q-18 -8 -26 6M120 250q18 -8 26 6M120 250q-8 -18 -22 -12M120 250q8 -18 22 -12"/><path d="M850 292V240M850 240q-18 -8 -26 6M850 240q18 -8 26 6M850 240q-8 -18 -22 -12M850 240q8 -18 22 -12"/></g>
+        <rect class="greenout" width="960" height="320" fill="url(#skyG)"/>
+      </g>
+
+      <!-- 5 The rot -->
+      <g class="sc sc-rot">
+        <rect width="960" height="320" fill="url(#skyB)"/>
+        <rect class="tint" width="960" height="320" fill="url(#skyG)"/>
+        <path d="M0 296H960V320H0Z" fill="#3a2a17"/>
+        <g class="grow"><path fill="#4b3620" d="M250 206V150H330V206ZM340 206V96H420V206ZM356 96V60H404V96ZM430 206V120H470V206ZM480 206V40L500 12L520 40V206ZM530 206V130H600V206ZM610 206V86H650V206ZM660 206V160H720V206Z"/></g>
+        <rect x="200" y="206" width="570" height="14" fill="#6b4d2b"/>
+        <g id="carriers" class="carriers"></g>
+        <path class="crack" pathLength="1" d="M470 320L482 284L466 262L488 232L474 206L492 170L478 130L496 90" fill="none" stroke="#d9f3b8" stroke-width="2.5"/>
+        <text x="800" y="150" class="st-big ask" text-anchor="middle" fill="#fff" style="font-size:17px;letter-spacing:.1em">WHO WAS CARRYING IT?</text>
+      </g>
+
+      <!-- 6 The leap drive -->
+      <g class="sc sc-drive">
+        <use href="#driveBase"/>
+        <path class="arc" pathLength="1" d="M150 88Q420 -70 660 262" fill="none" stroke="#3cc6cc" stroke-width="2.5"/>
+        <circle class="land" cx="660" cy="262" r="10" fill="none" stroke="#3cc6cc" stroke-width="2.5"/>
+        <g class="carry"><use href="#mark" transform="translate(-14 -17) scale(.5)"/></g>
+        <text x="676" y="246" class="st-lab" fill="#3cc6cc">AGENT IN THE FIELD</text>
+        <text x="300" y="60" class="st-lab back" fill="#f2b431">RECORD COMING HOME</text>
+      </g>
+
+      <!-- 7 The scar -->
+      <g class="sc sc-scar">
+        <use href="#driveBase"/>
+        <path d="M150 88Q420 -70 660 262" fill="none" stroke="#35507c" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <path d="M660 240l6 14l15 -6l-8 14l14 8l-16 3l3 16l-14 -9l-9 13l-3 -16l-16 2l11 -11l-12 -11l16 0z" fill="#3a1512" stroke="#ec6a5e" stroke-width="2" stroke-linejoin="round"/>
+        <text x="684" y="244" class="st-lab" fill="#ec6a5e">SCAR · YOU WERE HERE</text>
+        <path class="try" pathLength="1" d="M150 88Q400 -50 590 170" fill="none" stroke="#ec6a5e" stroke-width="2.5"/>
+        <text x="604" y="166" class="st-lab noret" fill="#ec6a5e">NO RETURN</text>
+        <path class="second" pathLength="1" d="M212 150Q470 60 648 250" fill="none" stroke="#3cc6cc" stroke-width="2.5"/>
+        <text x="400" y="200" class="st-lab other" fill="#3cc6cc">ANOTHER AGENT GOES</text>
+        <g class="chair"><circle cx="150" cy="150" r="74" fill="none" stroke="#f2b431" stroke-width="2"/><text x="150" y="278" class="st-lab" text-anchor="middle" fill="#f2b431">YOU · IN THE CHAIR</text></g>
+      </g>
+
+      <!-- 8 Swearing in -->
+      <g class="sc sc-oath">
+        <rect width="960" height="320" fill="url(#glowA)"/>
+        <use href="#mark" transform="translate(90 40) scale(4)"/>
+        <g class="vow v1"><rect x="400" y="62" width="22" height="22" fill="none" stroke="#f2b431" stroke-width="2"/><path d="M404 73l6 7l10 -13" fill="none" stroke="#57d38f" stroke-width="3"/><text x="438" y="80" class="st-vow">BRING BACK WHAT YOU FIND</text></g>
+        <g class="vow v2"><rect x="400" y="112" width="22" height="22" fill="none" stroke="#f2b431" stroke-width="2"/><path d="M404 123l6 7l10 -13" fill="none" stroke="#57d38f" stroke-width="3"/><text x="438" y="130" class="st-vow">READ WHAT YOU CARRY</text></g>
+        <g class="vow v3"><rect x="400" y="162" width="22" height="22" fill="none" stroke="#f2b431" stroke-width="2"/><path d="M404 173l6 7l10 -13" fill="none" stroke="#57d38f" stroke-width="3"/><text x="438" y="180" class="st-vow">ALWAYS ASK WHO PAID</text></g>
+        <path d="M400 236H860" stroke="#35507c" stroke-width="1.5"/>
+        <text x="400" y="228" class="st-name" id="oathName">AGENT</text>
+        <text x="400" y="258" class="st-lab" fill="#8b9bb6">NAME THE ARCHIVE WILL KNOW YOU BY</text>
+        <g class="stamp"><g transform="rotate(-10 856 118)"><rect x="774" y="90" width="164" height="56" rx="6" fill="#0c1a14" stroke="#57d38f" stroke-width="4"/><text x="856" y="127" text-anchor="middle" class="st-stamp" style="font-size:23px">INDUCTED</text></g></g>
+      </g>
+    </svg>
+    <div class="skycap" id="skycap"></div>
+  </div>
 
   <div class="tx">
-    <div class="tx-head"><span>Incoming · The Archive · to <span id="txCall">agent</span></span><span id="txCount"></span></div>
-    <div class="beat"><p>Records get lost. Tablets crumble, papyrus rots, cities burn, and the people who could read a script die without teaching anyone. Most of what the first cities wrote down is gone. The Archive exists to get some of it back before it goes.</p></div>
-    <div class="beat"><p>We do this with agents. An agent goes into a place and a time, lives in it, and brings records out. That is dangerous work, and agents do not go alone. Behind every agent there is a Chair: someone who sits with the Archive open, reads what earlier agents brought back, and tells the agent in the field what the records say and what to do.</p></div>
-    <div class="beat"><p>You are going to be both. In some places you are the agent on the ground, and your job is to find the records and get them home. In the next place you are the Chair, and the only records you have are the ones you, as the agent, brought back. If you came home with nothing, the Chair has nothing. That is the rule, and it is why agents read what they are carrying.</p></div>
-    <div class="beat"><p>Today is your briefing. You learn the ground you will be working: four rivers, four civilizations, and the seven things every one of them built. You learn what the Chair has to know about any record before trusting it. And you open your Archive, which is almost empty, because nobody has gone yet.</p></div>
-    <div class="beat"><p><strong>The unit, in plain words.</strong> Unit 1 ended with a pile of grain and somebody guarding it. Unit 2 is what happens when the pile gets enormous. Along four rivers, between about 3500 and 1000 BCE, villages became cities of tens of thousands of people, and those people invented the things you live inside: writing, law, taxes, schools, kings, armies, calendars, and the idea that a stranger will keep a promise because it is written down.</p><p>The unit's question is <strong>What does every civilization need, and what does it cost?</strong> The cost part is the part people skip. You will not.</p></div>
-    <div class="beat"><p><strong>What you will make over the unit.</strong></p>
+    <div class="tx-head"><span id="txHead">Orrath</span><span id="txCount"></span></div>
+
+    <div class="beat" data-scene="city" data-cap="Orrath · Turn 61 of the Ninth Count"><p>It is Turn 61 of the Ninth Count. The world is called Orrath.</p><p>The sky over the city was green again this morning. It was a little greener than last year. People have stopped saying so out loud.</p></div>
+
+    <div class="beat" data-scene="maps" data-cap="Orrath · things stop matching"><p>Other things are slipping too. The tide comes in at a different hour than the old tables say. Two maps of the same coast, drawn a lifetime apart, do not agree on where the coast is. Ask three grandmothers the name of the same hill and you get three names.</p><p>Nothing breaks. Things stop matching.</p></div>
+
+    <div class="beat" data-scene="msg" data-cap="A message with no sender"><p>A message comes for you. It has no stamp and no sender. It has only a mark: a clay tablet, broken down one side.</p><p>"You have been watched for some time. The Dig was ours. It was a trial run. You did not know you were being tested, which is how we prefer it."</p></div>
+
+    <div class="beat" data-scene="msg" data-cap="A message with no sender"><p>"We are the Archive. We watched how you read that ground: what you noticed, what you named, and what you could tell about people from the things they left behind. You noticed more than anyone we have tested."</p></div>
+
+    <div class="beat" data-scene="terra" data-cap="Terra · the early times"><p>"Here is what we know. This world was not always like this. Our oldest fragments describe a sky with a color we no longer have a use for. The word is <strong>blue</strong>."</p><p>"The same fragments have another name for the ball we stand on. They call it <strong>Terra</strong>."</p></div>
+
+    <div class="beat" data-scene="rot" data-cap="Terra · where the rot began"><p>"Somewhere between that world and this one, something went wrong, and it went wrong early. We call it the rot."</p><p>"The first cities changed everything: how people ate, worked, ruled, and remembered. Every change had a weight, and somebody carried it. Nobody looked at who. Nobody asked what it would cost later. The distortion started small, and it grew because no one was paying attention to it."</p></div>
+
+    <div class="beat" data-scene="drive" data-cap="The Archive · the leap drive"><p>"So we go back and pay attention. An agent leaps into a place and a time on Terra, lives in it, finds the records that show what was built and who carried it, and brings them home before they are lost."</p><p>"Every record we bring home and read with care is attention paid at last. Where it is paid, the world stops bending."</p></div>
+
+    <div class="beat" data-scene="msg" data-cap="The Archive · why you"><p>"That is why we watched you in The Dig. You see what people built. An agent also has to see who carried it. We will train that."</p><p>"We are asking you because you are the best finder we have seen."</p></div>
+
+    <div class="beat" data-scene="scar" data-cap="The Archive · the one rule"><p>"There is one rule the leap drive will not let us break. A leap leaves a scar. Once you have stood in a place and a time, you can never be sent back there."</p><p>"So the agent who finds the records is never the one who goes back to use them. Someone else goes. You sit in the Chair with the Archive open, and you guide them with what you brought home. If you came home with nothing, the Chair has nothing. That is the rule, and it is why agents read what they are carrying."</p></div>
+
+    <div class="beat" data-scene="oath" data-cap="The Archive · swearing in" data-callbeat="1"><p>"Agents do not use their own names in the field. Choose the name the Archive will know you by."</p>
+      <label for="callsign" class="mono">Your callsign</label>
+      <input type="text" id="callsign" data-key="callsign" maxlength="24" autocomplete="off" spellcheck="false" style="max-width:22rem;font-family:var(--mono);letter-spacing:.08em">
+      <p>"By entering it you agree to three things. Bring back what you find. Read what you carry. Always ask who paid."</p></div>
+
+    <div class="beat" data-scene="stamped" data-cap="The Archive · inducted"><p>"Agent <strong data-callname>agent</strong>, you are inducted."</p><p>"Today is your briefing. You learn the ground you will be working: four rivers on Terra, four civilizations, and the seven things every one of them built. You learn what the Chair has to know about any record before trusting it. And you open your Archive, which holds one record, because you have not gone yet."</p></div>
+
+    <div class="beat" data-scene="city" data-dim="1" data-cap="Out of the story for a minute"><p><strong>What this is, in plain words.</strong> Unit 1 ended with a pile of grain and somebody guarding it. Unit 2 is what happens when the pile gets enormous. Along four rivers, between about 3500 and 1000 BCE, villages became cities of tens of thousands of people, and those people invented the things you live inside: writing, law, taxes, schools, kings, armies, calendars, and the idea that a stranger will keep a promise because it is written down.</p><p>The unit's question is <strong>What does every civilization need, and what does it cost?</strong> The cost part is the part people skip. You will not.</p></div>
+
+    <div class="beat" data-scene="city" data-dim="1" data-cap="Out of the story for a minute"><p><strong>What you will make over the unit.</strong></p>
       <ul>
         <li>Today: the map, the seven features, and your Archive with its rules.</li>
-        <li>Five leaps, one each sitting: Ur, Babylon, Egypt, the Indus, and your own world. Agent in one, Chair in the next.</li>
+        <li>Five leaps: Ur, Babylon, Egypt, the Indus, and your own world. You go in as the agent, and you sit in the Chair.</li>
         <li>An Archive full of records you brought back, each one with its bookmark filled in.</li>
         <li>Your Technology Ledger's first entry, on writing, and Crisis Card 2 for your world.</li>
       </ul></div>
-    <div class="beat"><p><strong>How this console works.</strong> Everything you type saves in this browser. The bar at the top shows your clearance, the features you have found, and the records you hold. Agent trust is dark because no agent is in the field yet.</p><p>Reference opens the stacks, where you look things up. At the end of every day, press <strong>File report</strong>. It downloads a file with all of your answers. Put that file where your Global History work goes.</p><p>You need clearance before your first leap. Clearance is four checks. They are on the leap board.</p></div>
+
+    <div class="beat" data-scene="city" data-dim="1" data-cap="Out of the story for a minute"><p><strong>How this console works.</strong> Everything you type saves in this browser. The bar at the top shows your clearance, the features you have found, and the records you hold. Agent trust is dark because no agent is in the field yet.</p><p>Reference opens the stacks, where you look things up. At the end of every day, press <strong>File report</strong>. It downloads a file with all of your answers. Put that file where your Global History work goes.</p><p>You need clearance before your first leap. Clearance is four checks. They are on the leap board.</p></div>
+
     <div class="pips" id="pips"></div>
   </div>
-  <div class="btns"><button class="btn" id="txNext" type="button">Next</button><button class="btn amber" id="txDone" type="button" style="display:none">Open the leap board</button></div>
+  <div class="btns"><button class="btn ghost" id="txBack" type="button">Back</button><button class="btn" id="txNext" type="button">Next</button><button class="btn amber" id="txDone" type="button" style="display:none">Open the leap board</button><button class="btn ghost" id="txSkip" type="button" style="display:none">Skip to the leap board</button></div>
 </section>
 
 <!-- LEAP BOARD -->
@@ -61,12 +209,13 @@
 
   <div class="mapbox" id="boardMap"></div>
   <div class="mapbox" style="margin-top:.5rem" id="rail"></div>
-  <p class="small">The map fills in as you calibrate it. The line under it is time. BCE years count down, so left is earlier.</p>
+  <p class="small">This is Terra, the old world. The map fills in as you calibrate it. The line under it is time. BCE years count down, so left is earlier.</p>
 
   <h3>Clearance</h3>
   <div class="missions" id="missions"></div>
   <h3>Leaps</h3>
   <div class="missions" id="leaps"></div>
+  <div class="btns"><button class="btn ghost" data-go="b0" type="button">Replay the induction</button></div>
 </section>
 
 <!-- CHECK 1 -->
@@ -75,7 +224,7 @@
   <h2>Calibrate the leap drive: the four rivers</h2>
   <div class="now"><strong>What to do now:</strong> click a pin on the map. Name its river, the civilization that grew along it, the modern country it is in today, and roughly when it began. Try from memory first, then open Reference to check. A pin locks on when the river is right. Do all four pins. Then answer the two questions and set the leap dial.</div>
 
-  <p>The leap drive cannot drop an agent near a river it cannot name. Every one of the first civilizations grew along a river that floods. Not a river that is nice to look at: one that comes up over its banks every year and leaves mud behind. That mud is the richest soil on earth, and it is also the reason these places needed organizing. A flood that feeds your field this year can drown your village next year, and the only way to control it is thousands of people digging channels on somebody's orders.</p>
+  <p>The leap drive cannot drop an agent near a river it cannot name, and all four of these rivers are on Terra. Every one of the first civilizations grew along a river that floods. Not a river that is nice to look at: one that comes up over its banks every year and leaves mud behind. That mud is the richest soil on earth, and it is also the reason these places needed organizing. A flood that feeds your field this year can drown your village next year, and the only way to control it is thousands of people digging channels on somebody's orders.</p>
 
   <div class="mapbox" id="calMap"></div>
   <div class="panel" style="margin-top:.5rem">
@@ -422,27 +571,46 @@ document.addEventListener('DOMContentLoaded',function(){
   function entryText(){ var t='Record: Gilgamesh, first lines\nBrought back from: Uruk, by an earlier agent\n'; ENTRY.forEach(function(r){ t+=r[0]+': '+(val(r[1])||'')+'\n'; }); return t+'What it can tell the Chair: '; }
   $('copyEntry').addEventListener('click',function(){ A.copyText(entryText(),'Entry copied. Paste it into your Archive doc.'); });
 
-  /* ---------- transmission ---------- */
+  /* ---------- induction ---------- */
+  (function stageBits(){
+    var r=rnd(3), h='', i, x, y;
+    for(i=0;i<40;i++) h+='<circle cx="'+Math.round(r()*960)+'" cy="'+Math.round(r()*120)+'" r="'+(r()<.2?1.6:1)+'" fill="#eaf8c2" opacity="'+(.25+r()*.4).toFixed(2)+'"/>';
+    $('stars').innerHTML=h; h='';
+    for(y=0;y<4;y++) for(x=0;x<8;x++){ var gx=40+x*60, gy=56+y*60; h+='<rect x="'+gx+'" y="'+gy+'" width="60" height="60" fill="none" stroke="#1d3352" stroke-width="1.5"/>';
+      var k=r(); if(k<.25) h+='<circle cx="'+(gx+18+r()*24)+'" cy="'+(gy+18+r()*24)+'" r="6" fill="none" stroke="#2f5d86" stroke-width="2"/>';
+      else if(k<.45) h+='<path d="M'+(gx+16)+' '+(gy+40)+'l12 -22l10 18z" fill="none" stroke="#2f5d86" stroke-width="2"/>';
+      else if(k<.6) h+='<path d="M'+(gx+14)+' '+(gy+30)+'h30m-22 -8v16" fill="none" stroke="#2f5d86" stroke-width="2"/>'; }
+    $('digGrid').innerHTML=h; h='';
+    for(i=0;i<19;i++){ x=214+i*30; h+='<g class="cr" style="animation-delay:'+(1+r()*5).toFixed(1)+'s"><circle cx="'+x+'" cy="244" r="5" fill="#2b1d10"/><path d="M'+x+' 249V276M'+x+' 276l-6 20M'+x+' 276l6 20M'+x+' 254l-8 -30M'+x+' 254l8 -30" stroke="#2b1d10" stroke-width="3" fill="none" stroke-linecap="round"/></g>'; }
+    $('carriers').innerHTML=h; h='';
+    for(i=0;i<=10;i++) h+='<path d="M'+(330+i*58)+' 254v16" stroke="#35507c" stroke-width="2"/>';
+    $('driveTicks').innerHTML=h;
+  })();
   var beats=[].slice.call(document.querySelectorAll('#b0 .beat')), beatAt=0;
   function drawBeats(){
-    var all=!!S.__intro;
-    beats.forEach(function(b,ix){ b.classList.toggle('on',all||ix===beatAt); });
-    $('pips').innerHTML=beats.map(function(b,ix){ return '<i class="'+((all||ix<=beatAt)?'on':'')+'"></i>'; }).join('');
-    $('txCount').textContent=all?'complete':'part '+(beatAt+1)+' of '+beats.length;
-    var last=all||beatAt===beats.length-1;
+    beats.forEach(function(b,ix){ b.classList.toggle('on',ix===beatAt); });
+    var b=beats[beatAt];
+    $('stage').setAttribute('data-scene',b.getAttribute('data-scene')); $('stage').classList.toggle('dim',b.hasAttribute('data-dim')); $('skycap').textContent=b.getAttribute('data-cap'); $('txHead').textContent=b.getAttribute('data-cap');
+    $('pips').innerHTML=beats.map(function(x,ix){ return '<i class="'+(ix<=beatAt?'on':'')+'"></i>'; }).join('');
+    $('txCount').textContent='part '+(beatAt+1)+' of '+beats.length;
+    var last=beatAt===beats.length-1;
     $('txNext').style.display=last?'none':''; $('txDone').style.display=last?'':'none';
+    $('txBack').style.display=beatAt?'':'none'; $('txSkip').style.display=(S.__inducted&&!last)?'':'none';
   }
-  $('txNext').addEventListener('click',function(){ if(beatAt<beats.length-1){ beatAt++; drawBeats(); document.querySelector('#b0 .tx').scrollIntoView({block:'nearest'}); } });
-  $('txDone').addEventListener('click',function(){ A.set('__intro',1); show('board'); });
+  function txTop(){ $('stage').scrollIntoView({block:'nearest'}); }
+  $('txNext').addEventListener('click',function(){
+    if(beats[beatAt].hasAttribute('data-callbeat')&&val('callsign').length<2){ A.toast('Choose a callsign first. Two letters or more.'); $('callsign').focus(); return; }
+    if(beatAt<beats.length-1){ beatAt++; drawBeats(); txTop(); if(beats[beatAt].hasAttribute('data-callbeat')) $('callsign').focus({preventScroll:true}); } });
+  $('txBack').addEventListener('click',function(){ if(beatAt>0){ beatAt--; drawBeats(); txTop(); } });
+  function inducted(){ if(val('callsign').length<2){ for(var i=0;i<beats.length;i++) if(beats[i].hasAttribute('data-callbeat')) beatAt=i; drawBeats(); A.toast('Choose a callsign first.'); return; } A.set('__inducted',1); show('board'); }
+  $('txDone').addEventListener('click',inducted); $('txSkip').addEventListener('click',inducted);
 
   /* ---------- navigation and gating ---------- */
   var ORDER=['title','b0','board','b1','b2','b3','b4','cleared'], cur='title';
   function blocked(id){
     if(A.unlocked) return '';
-    if(id==='title') return '';
-    if(val('callsign').length<2) return 'Enter a callsign first.';
-    if(id==='b0') return '';
-    if(!S.__intro) return 'Read the transmission first.';
+    if(id==='title'||id==='b0') return '';
+    if(!S.__inducted||val('callsign').length<2) return 'Finish your induction first.';
     if(id==='board'||id==='b1') return '';
     if(!A.check(1)) return 'Check 1 is not finished: '+missing(1)[0];
     if(id==='b2') return '';
@@ -461,8 +629,8 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
   $('hud').addEventListener('click',function(e){ if(e.target.closest('#hudBrand')){ e.preventDefault(); show(blocked('board')?'title':'board'); } });
-  $('beginBtn').addEventListener('click',function(){ if(val('callsign').length<2){ A.toast('Enter a callsign first. Two letters or more.'); $('callsign').focus(); return; } show(S.__intro?'board':'b0'); });
-  $('callsign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('beginBtn').click(); });
+  $('beginBtn').addEventListener('click',function(){ show(blocked('board')?'b0':'board'); });
+  $('callsign').addEventListener('keydown',function(e){ if(e.key==='Enter') $('txNext').click(); });
   $('clReport').addEventListener('click',function(){ A.fileReport(); });
 
   function missing(n){
@@ -491,8 +659,9 @@ document.addEventListener('DOMContentLoaded',function(){
 
   function update(){
     var i, n;
-    $('txCall').textContent=val('callsign')||'agent'; $('clCall').textContent=val('callsign')||'agent';
-    $('beginBtn').textContent=S.__intro?'Continue':'Begin';
+    $('clCall').textContent=val('callsign')||'agent'; document.querySelectorAll('[data-callname]').forEach(function(e){ e.textContent=val('callsign')||'agent'; });
+    $('beginBtn').textContent=blocked('board')?'Begin':'Continue';
+    $('oathName').textContent='AGENT '+(val('callsign')||'').toUpperCase();
     /* maps */
     document.querySelectorAll('[data-pin]').forEach(function(p){ n=+p.getAttribute('data-pin'); p.classList.toggle('locked',A.riverOk(n)); p.classList.toggle('sel',cur==='b1'&&n===selPin&&!!p.closest('#calMap')); });
     document.querySelectorAll('[data-river]').forEach(function(r){ var k=r.getAttribute('data-river'), ok=false; for(var j=1;j<=4;j++) if(RIV[j].indexOf(k)>=0&&A.riverOk(j)) ok=true; r.classList.toggle('locked',ok); });
@@ -539,8 +708,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 
   A.setStatus(function(){
-    if(val('callsign').length<2) return '<b>Now:</b> enter a callsign.';
-    if(!S.__intro) return '<b>Now:</b> read the transmission.';
+    if(!S.__inducted||val('callsign').length<2) return '<b>Now:</b> '+(cur==='title'?'press Begin.':'finish your induction.');
     for(var n=1;n<=4;n++){ var m=missing(n); if(m.length) return '<b>Check '+n+':</b> '+m[0]+(m.length>1?' ('+(m.length-1)+' more after that)':''); }
     return '<b>Briefing complete.</b> File your report.';
   });
@@ -569,7 +737,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   A.bind(); A.onChange(update);
   var start=S.__screen; if(start==='research'||start==='l1') start='board';
-  if(val('callsign').length<2||!start||ORDER.indexOf(start)<0||blocked(start)) start=val('callsign').length>=2&&!blocked('board')?'board':'title';
+  if(!start||start==='b0'||ORDER.indexOf(start)<0||blocked(start)) start=blocked('board')?'title':'board';
   show(start);
 });
 </script>

@@ -1,4 +1,4 @@
-/* The Archive · shared style · v2 (Dec 1, 2026)
+/* The Archive · shared style · v4 (Dec 1, 2026)
    Two skins. Default is the console (the Archive, Chair mode).
    Add class="field" to <body> for the field skin (inside a leap, Agent mode). */
 :root{
@@ -100,6 +100,64 @@ body.field .btn.ghost{color:var(--ink)}
 @keyframes lost{0%,100%{opacity:.9}50%{opacity:.05}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* Induction stage: eight pictures, one shown at a time. Base styles are the end state, so reduced motion still reads. */
+.stage{position:relative;border:1px solid var(--line2);border-bottom:0;border-radius:6px 6px 0 0;overflow:hidden;aspect-ratio:3/1;background:#070d17}
+.stage svg{display:block;width:100%;height:100%}
+.stage + .tx{border-radius:0 0 6px 6px}
+.skycap{position:absolute;left:.8rem;bottom:.55rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+.sc{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.stage[data-scene=city] .sc-city,.stage[data-scene=maps] .sc-maps,.stage[data-scene=msg] .sc-msg,.stage[data-scene=terra] .sc-terra,.stage[data-scene=rot] .sc-rot,.stage[data-scene=drive] .sc-drive,.stage[data-scene=scar] .sc-scar,.stage[data-scene=oath] .sc-oath,.stage[data-scene=stamped] .sc-oath{opacity:1;visibility:visible;transition:opacity .9s ease}
+.stage.dim .sc-city{opacity:.3}
+.st-lab{font-family:var(--mono);font-size:12px;letter-spacing:.12em;fill:#8b9bb6}
+.st-big{font-family:var(--mono);font-size:22px;font-weight:700}
+.st-vow{font-family:var(--mono);font-size:17px;letter-spacing:.1em;fill:#dfe7f2}
+.st-name{font-family:var(--mono);font-size:26px;letter-spacing:.14em;fill:#f2b431;font-weight:700}
+.st-stamp{font-family:var(--mono);font-size:30px;letter-spacing:.14em;fill:#57d38f;font-weight:700}
+.haze,.misreg,.reticle,.card,.tl,.birds,.ripple,.grow,.ring,.land,.stamp{transform-box:fill-box}
+.haze{animation:drift 16s ease-in-out infinite alternate}.haze.h2{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}@keyframes glow{from{opacity:.45}to{opacity:1}}
+.misreg{transform-origin:center;animation:misreg 5s ease-in-out infinite alternate}
+@keyframes misreg{from{transform:translate(0,0)}to{transform:translate(18px,12px) rotate(1.4deg)}}
+.nm{fill:#dfe7f2;opacity:0;animation:nm 9s linear infinite}.nm.n2{animation-delay:3s}.nm.n3{animation-delay:6s}
+@keyframes nm{0%{opacity:0}4%,29%{opacity:1}33%,100%{opacity:0}}
+.blink{animation:glow 1.2s steps(2) infinite alternate}
+.reticle{transform-box:view-box;animation:reticle 11s ease-in-out infinite}
+@keyframes reticle{0%{transform:translate(70px,86px)}25%{transform:translate(310px,206px)}50%{transform:translate(430px,86px)}75%{transform:translate(190px,266px)}100%{transform:translate(70px,86px)}}
+.stage[data-scene=msg] .card{animation:slideup .9s ease-out both}
+@keyframes slideup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.tl{transform-origin:left center}
+.stage[data-scene=msg] .tl{animation:typeline .7s ease-out both}
+.stage[data-scene=msg] .t1{animation-delay:.9s}.stage[data-scene=msg] .t2{animation-delay:1.4s}.stage[data-scene=msg] .t3{animation-delay:1.9s}.stage[data-scene=msg] .t4{animation-delay:2.4s}.stage[data-scene=msg] .t5{animation-delay:2.9s}
+@keyframes typeline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.greenout{opacity:0}
+.stage[data-scene=terra] .greenout{animation:greenout 3.2s ease-in-out both}
+@keyframes greenout{from{opacity:1}to{opacity:0}}
+.birds{animation:drift 20s linear infinite alternate}.ripple{animation:drift 7s ease-in-out infinite alternate}
+.tint{opacity:.8}.stage[data-scene=rot] .tint{animation:tint 9s ease-in both}@keyframes tint{from{opacity:0}to{opacity:.8}}
+.grow{transform-origin:center bottom}.stage[data-scene=rot] .grow{animation:grow 9s ease-out both}@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.cr{opacity:.1}.stage[data-scene=rot] .cr{animation:vanish 3s ease-in both}@keyframes vanish{from{opacity:1}to{opacity:.1}}
+.crack{stroke-dasharray:1;stroke-dashoffset:0}.stage[data-scene=rot] .crack{animation:draw 3s ease-in 6s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.stage[data-scene=rot] .ask{animation:fadein 1.5s ease 8s both}@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ring{transform-origin:center;animation:spin 18s linear infinite}.ring.r2{animation-duration:9s;animation-direction:reverse}.ring.r3{animation-duration:5s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arc,.try,.second{stroke-dasharray:1;stroke-dashoffset:0}
+.stage[data-scene=drive] .arc{animation:draw 2.2s ease-in-out .4s both}
+.land{transform-origin:center}.stage[data-scene=drive] .land{animation:fadein .4s ease 2.6s both,halo 1.6s ease-out 2.6s infinite}
+.carry{offset-path:path('M660 262Q420 -70 150 88');offset-rotate:0deg;offset-distance:100%}
+.stage[data-scene=drive] .carry{animation:carry 3s ease-in-out 3.4s both}@keyframes carry{from{offset-distance:0%}to{offset-distance:100%}}
+.stage[data-scene=drive] .back{animation:fadein .6s ease 3.4s both}
+.stage[data-scene=scar] .try{animation:draw 1.8s ease-in .5s both}
+.stage[data-scene=scar] .noret{animation:fadein .3s ease 2.3s both,glow .5s steps(2) 2.3s 6 alternate}
+.stage[data-scene=scar] .second{animation:draw 2s ease-in-out 4.2s both}
+.stage[data-scene=scar] .other{animation:fadein .5s ease 4.6s both}
+.stage[data-scene=scar] .chair{animation:fadein .8s ease 6.2s both}
+.stage[data-scene=oath] .vow{animation:fadein .6s ease both}.stage[data-scene=oath] .v1{animation-delay:.5s}.stage[data-scene=oath] .v2{animation-delay:1.4s}.stage[data-scene=oath] .v3{animation-delay:2.3s}
+.stamp{opacity:0;transform-origin:center}
+.stage[data-scene=stamped] .stamp{opacity:1;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) .3s both}
+@keyframes stamp{from{opacity:0;transform:scale(2.6)}to{opacity:1;transform:scale(1)}}
+@media(max-width:680px){.stage{aspect-ratio:2/1}}
 /* Transmission */
 .tx{border:1px solid var(--line2);border-radius:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:1.1rem 1.2rem;min-height:15rem}
 .tx-head{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line2);padding-bottom:.5rem;margin-bottom:.7rem}
