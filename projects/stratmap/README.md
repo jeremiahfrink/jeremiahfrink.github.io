@@ -1,44 +1,46 @@
-# Territory Coverage Planner (T / J / TnJ)
+# Territory Coverage Dashboard: Client Manager Routing v7 · Standard Scenario
 
-Static, mobile-friendly, interactive U.S. **geographic** state map and education opportunity dashboard. Ready for GitHub Pages.
+This folder is a complete replacement GitHub Pages website. Upload the **six files** in this folder to the root of your GitHub Pages repository. Keep file names unchanged.
 
-## Publish on GitHub Pages
+## Changes in this version
 
-1. Create a GitHub repository (for example, `territory-coverage-planner`).
-2. Upload **all** files in this directory to the root of the `main` branch: `index.html`, `styles.css`, `app.js`, `education-data.json`, and `education-data.csv`. Keep the filenames unchanged.
-3. In GitHub, select **Settings → Pages**, choose **Deploy from a branch**, `main`, and `/ (root)`; save.
-4. Open the Pages URL shown in Settings after deployment.
+- Accounts are attributed to the physical location state (`dnb_state`) from the December 2026 de-identified workbook, **not** the parent-account headquarters.
+- All **12,251** account rows and **33 coded Client Managers** are retained. No manager/state group is discarded because it contains only a few accounts.
+- The Client Manager roster is included as a reference: code, sales region, explicitly stated assigned strategist, stated states, and 2027 change. Scenario attribution is calculated independently from physical account geography.
+- Scenario 1 / Scenario 2 and post-November 10, 2027 controls recalculate T/J portfolio accounts and manager counts. Manual state edits remain available per scenario.
+- Pennsylvania assigns eastern district manager groups to T and west to Shared (J-first) before November 2027; west becomes J-only after. Missouri uses the supplied client manager groups for account assignment; **5% to T** remains the provisional statewide *student and spending* allocation. New York becomes a split in 2027 using the established CM group assignments and provisional financial percentage.
+- State tiers 1 through 4 follow the user-supplied rankings; D.C. is grouped with Maryland (Tier 1) but not counted as an additional state.
+- Student population uses NCES fall 2024 / 2024–25 national enrollment, with **FY2024** Census statewide spending. PA proportions were derived from district-level FY2025 analysis. NY financial split is still a proxy.
+- The manager directory flags physical-state records outside the supplied manager's listed states; the records still count in the actual physical-state territory. Unresolved split-state routing stays in a separately disclosed review count.
 
-The website has no server-side code and does not require a build process. The geographic map uses D3, TopoJSON, and U.S. Atlas state boundary data from jsDelivr CDN, so internet connectivity is needed to draw the map. It uses a real state-boundary SVG map, with Alaska/Hawaii moved into traditional insets.
+## Important interpretation
 
-## Coverage categories
+**Account totals** are exact aggregates of all 12,251 rows in the supplied manager-account workbook. They are not counts of unique parent organizations. A manager can appear in both strategist profiles when their accounts span T and J coverage; the threshold for a manager to count in a working portfolio remains 10% of their accounts.
 
-- **T**: exclusive coverage for T, shown blue.
-- **J**: exclusive coverage for J, shown orange.
-- **TnJ**: fully shared coverage, shown purple. Counted once in the national total and in its own category; appears in *both* working portfolios (do not add those portfolio totals together).
-- **Split**: percentage allocation to T and J, shown with alternating-color stripes. Percentages apply evenly to state-level enrollment and spending as a planning approximation.
-- **Review**: unassigned, shown gray. Included in the national overall totals.
+**Shared coverage** is J-first and may optionally be included in T's working opportunity. Its accounts are not duplicated in the overall source dataset. For the default scenario's PA territory, east is T and west is Shared until the 2027 change.
 
-Changing the assignment and clicking **Save state changes** updates map colors, comparisons, tables, and KPIs. The data is saved to the browser's local storage. Different devices and browsers do not sync. Use **Export plan** and **Import plan** to move changes between sessions. Exporting the plan also includes current education data.
+**Roster vs scenario:** the roster strategist is informational. The selected scenario determines each account's supported strategist through its physical state. The exceptions column indicates deviations from the manager's supplied state list. Such records should be reviewed rather than automatically discarded or moved to their parent-headquarters state.
 
-## Metrics and counting rules
+**Data security:** GitHub Pages publicly serves `manager-data.json`, which contains only de-identified manager codes and state-level counts, no school/account names or street addresses. The page password is a client-side convenience gate, not true authorization. Consider server-backed authentication for protected data.
 
-- **States covered** counts distinct states in the selected view. D.C. is excluded from the state count, but its students and spending are included.
-- **Public school students** use NCES fall 2023 enrollment.
-- **Total education spending** uses Census FY2024 total public school expenditures.
-- **Current spending per student** uses **sum(current expenditures) / sum(finance-survey enrollment)** for the selected view, *not* an average of the statewide per-student rates.
-- T and J exclusive views include their allocated portions of split states but exclude TnJ, which has its own category.
-- T and J working portfolio views include the shared states at full value and therefore overlap.
-- A split state's **state count** counts the state in each affected view, but its students and dollars are allocated. State counts across categories should not be added together.
+## Changing the plan
 
-## Data refresh
+You can edit states and tiers directly on the site, save in the local browser, export JSON, and import later. State edits are scoped to the selected scenario / next-year combination, and do not overwrite the original source dataset.
 
-Upload a replacement CSV through **Replace education data (CSV)** using the existing columns: `code,name,type,students,totalSpending,perStudent,financeEnrollment,currentSpending`. Per-student calculations are recomputed from `currentSpending/financeEnrollment`. The interface also offers a data CSV download and restoration to the packaged baseline. Refreshes are **manual**, not automatic: newer government datasets can be incorporated in a later version or with GitHub Actions.
+## Validation
 
-References:
-- [NCES Digest, Table 203.20](https://nces.ed.gov/programs/digest/d25/tables/dt25_203.20.asp)
-- [U.S. Census Bureau, FY2024 Public Education Finance](https://www.census.gov/data/tables/2024/econ/school-finances/secondary-education-finance.html)
+All 51 jurisdictions are available, including D.C.; the source manager file has 159 manager/physical-state groups totaling 12,251 records and 33 rostered managers. The underlying scenario calculation was checked for all eight scenario/Georgia/year configurations during development. This version exposes four standard scenario/year configurations with Georgia assigned to J by default; manual edits remain available.
 
-## Limitations
+## Updated standard configuration (v7)
 
-Starting T/J territory assignments are an **approximate** interpretation of the original supplied image, not verified ownership boundaries. NY and PA are initially configured as 50/50 split *planning placeholders*, and can be reclassified as shared. Percent splits use statewide proportional estimates; detailed local school district mapping would need a different geographic and data model. Data are a historical snapshot. Map geometry and JavaScript visualization libraries require internet connectivity; the rest of the application is static.
+- Default on first open: Scenario 1, **Georgia assigned to J**, **before November 10, 2027**. Select **Standard scenario** to return to this combination without deleting manual state edits.
+- Current shared territory remains **ME, MA, RI, CT, NH, VT, WV**, plus **western Pennsylvania**. The map renders shared coverage orange with blue dots; eastern PA is T blue.
+- User-facing strategist labels are **T** and **J**, including profile and manager-directory labels. No strategist names appear in the dashboard.
+- This release uses a new browser storage key so a prior locally saved scenario does not override the new default. Export a prior plan before replacing the files if its manual edits are needed; the JSON import feature remains available.
+- State-level manager/account data, tiers, and financial datasets were not changed by this default-selection update.
+
+## Complete December 2026 deployment package
+
+This ZIP contains all six current website files: `index.html`, `app.js`, `styles.css`, `education-data.json`, `manager-data.json`, and this `README.md`. It combines the latest scenario-based client manager routing, all four tiers, corrected physical-location account aggregates, shared map patterns, the Georgia-with-J standard setting, and the removal of the Georgia quick toggle. Upload all files into the same GitHub Pages root folder.
+
+**Only the Next year toggle appears alongside Scenario 1/2 controls.** Georgia remains with J in the standard plan, but can be changed through the state editor. The on-page password is a convenience gate, not secure access control.
