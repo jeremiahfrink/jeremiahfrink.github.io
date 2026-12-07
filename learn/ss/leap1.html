@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive · Leap 1 · Ur</title>
-<!-- The Archive · Leap 1, agent half · v1 (Dec 1, 2026). Needs archive.css and archive.js in the same folder.
+<!-- The Archive · Leap 1, agent half · v2 (Dec 1, 2026). Needs archive.css and archive.js in the same folder.
      Save key archive_v1. Every field on this page starts with l1_ . Field names must never change once used. -->
 <link rel="stylesheet" href="archive.css">
 <style>
@@ -56,6 +56,14 @@
   .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
   .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
   .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  /* the dark Archive panels sit inside the field skin, so they need their own light text */
+  body.field .dark strong{color:#fff}
+  body.field .dark .now strong{color:#f2b431}
+  body.field .dark .btn.ghost{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens.sel{color:#f2b431;border-color:#f2b431}
+  body.field .dark .need{color:#f2b431}
+  body.field .dark a{color:#3cc6cc}
   .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
 </style>
 </head>

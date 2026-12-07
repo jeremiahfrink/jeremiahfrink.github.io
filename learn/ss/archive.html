@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive</title>
-<!-- The Archive · console and briefing · v6 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<!-- The Archive · console and briefing · v7 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
 <link rel="stylesheet" href="archive.css">
 </head>
 <body>
@@ -818,7 +818,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(done===4) mh+='<button type="button" class="mission done" data-go="cleared"><span class="code">Result</span><span class="what"><b>Clearance granted</b><span>Your score and today\'s report</span></span><span class="st">view</span></button>';
     $('missions').innerHTML=mh;
     var lh2='';
-    LEAPS.forEach(function(l){ var rdy=l[4]&&(done===4||A.unlocked), fin=l[4]&&S.__l1_done; lh2+=(l[4]?'<a class="mission '+(fin?'done':(rdy?'open':'nosignal'))+'" href="'+l[4]+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+l[2]+'</span></span><span class="st">'+(l[4]?(fin?'agent half done':(rdy?'drive ready':'needs clearance')):'locked')+'</span>'+(l[4]?'</a>':'</div>'); });
+    LEAPS.forEach(function(l){ var rdy=l[4]&&(done===4||A.unlocked), fin=l[4]&&S.__l1_done, all=l[4]&&S.__l1c_done, href=fin?'leap1chair.html':l[4]; lh2+=(l[4]?'<a class="mission '+(all?'done':(rdy?'open':'nosignal'))+'" href="'+href+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+(l[4]&&fin&&!all?'You have been to Ur. Now you guide the next agent from the Chair.':l[2])+'</span></span><span class="st">'+(l[4]?(all?'complete':(fin?'take the Chair':(rdy?'drive ready':'needs clearance'))):'locked')+'</span>'+(l[4]?'</a>':'</div>'); });
     $('leaps').innerHTML=lh2;
     $('boardNow').textContent=done===4?'you are cleared. File your report if you have not. Leap 1 is open: Ur, about 2050 BCE.':'you need clearance before your first leap. Start with the check marked "start here."';
     /* reveal */
