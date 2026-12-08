@@ -1,24 +1,14 @@
-# Family Kitchen v1.1
+# Family Kitchen 1.3
+Static GitHub Pages application. Back up your existing data via More → Import, export & backup before replacing index.html, app.js, style.css and README.md in the same location. The storage key remains `family-kitchen-v1`; same origin and browser are required. No API, login or shared sync yet.
 
-Static, mobile-friendly household meal management application. No API calls, external dependencies, accounts or server needed. Data persists in browser localStorage. Anonymous household dietary and planning defaults are included in the source; they contain no names or identifying assignments.
+## Everyday use
+Home shows today's meals and prep in the selected week. Menu gives the complete week, with print and direct recipe access. Shop has List review and In the store modes, category sections, search, jump buttons, undo, and optional quantities/notes. All items restores hidden Have/Purchased entries. The week selector applies across views.
 
-## Deploy to GitHub Pages
-1. Create a repository (or a folder in an existing Pages repository).
-2. Upload `index.html`, `style.css`, and `app.js` together in the same directory. README is optional.
-3. For a separate repository, go to Settings → Pages, select Deploy from a branch, main, / (root), then Save. If your existing site uses another publishing workflow, place the three files in its published folder instead.
-4. Open the Pages URL. For a subfolder, open its URL ending in `/family-kitchen/`. On mobile you can bookmark or add the page to your home screen.
+## Grocery imports
+Add multiple groceries using a multiline text area or semicolons (e.g. `Ramen; Tomatoes; Cottage cheese`). Optional fields use `name | amount | category`. JSON arrays of objects with name, amount and category also work. Preview before adding. Existing exact manual duplicates are skipped; possible overlaps with recipe ingredients are flagged, not merged. Categorization is heuristic, not AI.
 
-## First use
-- Household: review the prefilled shared rules, add any individual preferences and pantry notes. Existing browser data is retained; on first load the new defaults are added once, preserving existing custom rules. The anonymous defaults are publicly visible if the site is public.
-- Week: choose the starting date; record who needs dinner, timing, cook, time available and agenda notes. Choose Export for AI.
-- Upload the exported PlanningContext JSON to ChatGPT. Ask it to discuss the proposed menu first, then return the final meal plan as a downloadable JSON matching the included output example.
-- Import the final plan on the website, review it and activate it. Review all dietary restrictions, ingredient labels and cross-contact before cooking. The application is not an allergy validator.
-- Shopping: quantities from identical ingredient names and units are consolidated. Mark Have / Check / Buy / Bought and add extra items. No conversion between different units or automatic pantry deductions.
-- Prep: check off dated tasks. Recipes: expand components, save favorites, and record feedback. Feedback is included in the next context export.
-- Files: demo, current plan export, full backup/restore. Transfer backups manually to other devices. Imports replace a week and reset its grocery/prep statuses (manual grocery items are retained).
+## Recipe library
+Recipes → AI recipe template downloads the exact JSON contract and AI instructions. Give it and a recipe URL to an external AI. Import the resulting version 1 recipe-library JSON; recipes are saved separately from weekly plans. Manual create/edit, source links, favorites, recipe search, and adding to a selected week are supported. Directions open immediately; ingredients can be collapsed for standalone recipes. Scheduled recipes scale ingredient amounts, but original directions must be reviewed for embedded quantities. No automatic dietary clearance. Existing weekly meal history remains available. Meals we'd like (More) is exported with the AI planning context.
 
-## Privacy & limitations
-User-entered data is local to the browser and origin; it is not shared or synced. Anyone with access to the browser profile can access it. Clearing site data deletes it. Back up frequently. Never commit planning exports, backups, private household information or API keys to GitHub. GitHub Pages site itself may be publicly accessible. If using an existing domain, other scripts on the same origin may have access to localStorage; a separate origin is preferable for privacy. No Google login, Drive integration, embedded AI or cloud database yet. Nutrition is supplied by external AI and may be inaccurate. Meal schedule is dinner-oriented; imported plans can contain other meal types. Recipe editing is via external AI and reimport, not an in-app editor. Do not assume that keyword warnings cover all allergens.
-
-## v1.2 local testing update
-Replace all four files together. Existing local storage uses the same key; back up first. Global date selector applies to all weekly views. Shopping defaults to active items; Have and Purchased hide items, All ingredients lets you undo. Adjust amount and notes are optional. Standard items are user-defined and reusable. Bulk import accepts one item per line (optional `| amount`) or JSON array with `name`, `amount`, `category` fields. Use the AI photo prompt with your fridge-list photo; import the resulting file under Shopping. Extra guest profiles and anonymous guest counts are supported. Existing meal-plan JSON remains valid; new AI exports include optional groceryAvailability. No shared login or synchronization yet. Data is browser-local. Existing public source includes anonymous dietary defaults; do not upload private plans or backups to GitHub.
+## Limitations
+Data is local per browser/device. No authentication, backend, API, or Drive synchronization. Existing v1 meal-plan JSON remains compatible. Grocery unit conversion is not automatic. Recipe ingredients and source URLs need verification; the template does not fetch websites itself. Use backup to transfer data. Do not publish private backups or meal plans to GitHub. 
