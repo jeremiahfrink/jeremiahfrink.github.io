@@ -1,3 +1,16 @@
+# December 8, 2026 regional-boundary update (v8)
+
+This complete bundle includes all dashboard website files from the December 7 EdTech version, plus the supplied exported `territory-plan.json`.
+
+* Dark outline around four supplied sales regions, above territory fills and patterns.
+* West, Central, Northeast, Southeast regions also appear in the state editor, state table, and CSV export.
+* **Confirmed regional assignments:** Michigan is Central and Indiana is Northeast, as explicitly approved December 8, 2026.
+* The exported plan has Scenario 1, Georgia assigned to J, next-year off, plus Michigan reassigned to J for that view. This Michigan change is seeded as the initial default. The exported plan is included verbatim, and can be imported using the website's Import plan control.
+* Existing Google/GitHub content is not changed automatically. Replace all seven website files in your GitHub Pages repository. The extra territory-plan.json is a portable backup and not needed to run the site.
+* A new local-device save key is used so old browser state will not override the exported current plan. Export any old unsaved customizations you need before replacing the site.
+* Regional boundaries are based on state borders. Pennsylvania's east/west support split remains a territory split within the Northeast region; shared dots remain visible.
+
+---
 # Territory Coverage Dashboard: Client Manager Routing v7 · Standard Scenario
 
 This folder is a complete replacement GitHub Pages website. Upload the **six files** in this folder to the root of your GitHub Pages repository. Keep file names unchanged.
@@ -44,3 +57,14 @@ All 51 jurisdictions are available, including D.C.; the source manager file has 
 This ZIP contains all six current website files: `index.html`, `app.js`, `styles.css`, `education-data.json`, `manager-data.json`, and this `README.md`. It combines the latest scenario-based client manager routing, all four tiers, corrected physical-location account aggregates, shared map patterns, the Georgia-with-J standard setting, and the removal of the Georgia quick toggle. Upload all files into the same GitHub Pages root folder.
 
 **Only the Next year toggle appears alongside Scenario 1/2 controls.** Georgia remains with J in the standard plan, but can be changed through the state editor. The on-page password is a convenience gate, not secure access control.
+
+
+## FY2024 EdTech spending intelligence (December 7, 2026)
+
+An additional **edtech-data.json** provides 51 state/D.C. planning estimates from `K12_EdTech_FY2024_Reviewed.xlsx`. These estimates cover F-33 technology supplies and purchased services (V02) plus capitalized technology equipment (K14), excluding internal payroll and private schools. The metric is **separate from overall K–12 education expenditure**.
+
+The dashboard adds EdTech estimates and estimated dollars per F-33 finance student to territory totals and state views, exposes the state's evidence confidence and modeled dollars share, and exports the state estimates. T/J splits apply the existing *student enrollment allocation* to EdTech purchases as a planning proxy, not independently measured technology spend by region. Shared states count once nationally, with shared included in J's working portfolio and optionally in T's. The dashboard preserves the NY unverified caveat.
+
+Total estimated FY2024 technology purchases: **$20,316,884,462** across 50 states plus D.C.; 60.2% from usable federal finance values and 39.8% added by modeling (peer, prior-year or partial methods). The peer model's reported median absolute percent error was 25.8% in a held-out state test; accuracy in missing-data states remains unknown. New York's statewide model is flagged as unverified. Confidence is about this technology-proxy estimate, not about the overall school spending series.
+
+**Deploy all seven files**, including the new `edtech-data.json`. The original site password mechanism is unchanged; all JSON files on GitHub Pages are public.

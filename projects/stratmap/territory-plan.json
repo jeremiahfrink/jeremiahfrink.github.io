@@ -1,0 +1,19 @@
+{
+  "version": 4,
+  "scenario": 1,
+  "nextYear": false,
+  "gaToJ": true,
+  "includeSharedT": false,
+  "scenarioOverrides": {
+    "1|today|gaJ": {
+      "MI": {
+        "type": "j",
+        "tShare": 50,
+        "note": ""
+      }
+    }
+  },
+  "tierOverrides": {
+    "MI": "2"
+  }
+}
