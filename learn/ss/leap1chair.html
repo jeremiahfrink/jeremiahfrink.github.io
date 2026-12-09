@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive · Leap 1 · The Chair</title>
-<!-- The Archive · Leap 1, Chair half · v1 (Dec 7, 2026). Needs archive.css and archive.js in the same folder.
+<!-- The Archive · Leap 1, Chair half · v2 (Dec 9, 2026). Needs archive.css and archive.js in the same folder.
      Save key archive_v1. Every field on this page starts with l1c_ . Field names must never change once used. -->
 <link rel="stylesheet" href="archive.css">
 <style>
@@ -35,6 +35,8 @@
   .shelf details{border-top:1px dashed var(--line);padding:.4rem 0}.shelf summary{cursor:pointer;font-weight:600;color:var(--ink)}
   .two{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
   @media(max-width:900px){.two{grid-template-columns:1fr}.shelf{position:static;max-height:none}}
+  details.temple{border:1px dashed var(--line2);border-radius:6px;padding:.5rem .8rem;margin:.7rem 0;background:#0b1422}
+  details.temple summary{cursor:pointer;color:var(--amber);font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
   .ending{border:1px solid var(--amber-d);border-radius:6px;background:#151008;padding:1rem 1.1rem;margin:1rem 0}
   .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber);line-height:1}
   pre.packet{white-space:pre-wrap;background:#070d17;border:1px solid var(--line);border-radius:6px;padding:.8rem;font-size:.82rem;max-height:14rem;overflow:auto;color:var(--muted)}
@@ -63,6 +65,7 @@
     <p>"<strong>Then you take the line.</strong> Tamsin will bring you four problems. For each one you choose a record from your Archive, and you send her three things: what you found, who made it and why, and what to do."</p>
     <p>"<strong>She only acts on advice that has a record behind it.</strong> If you tell her something you cannot show her, she will ask where it comes from. If you send it anyway, she stops trusting the line. If her trust runs out, the leap ends badly."</p>
     <p>"You left records in Ur. You are about to find out which ones you needed."</p>
+    <p>"<strong>If you do not have what you need, there is one other place to look.</strong> Under the Archive is the Sunken Temple. It is older than we are. Chairs before you left copies and notes down there, and the water has had most of them. You can go down and search. What you find will be worn and partial, and you will have to say so when you use it. Searching also takes time, and Tamsin is standing in Ur waiting for you while you do it."</p>
   </div>
   <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="c1" type="button">Unpack the satchel</button></div>
 </section>
@@ -100,7 +103,7 @@
 
   <h3>What was real behind Tamsin's four problems</h3>
   <div class="panel">
-    <p>Tamsin, the mud crew, the broken arm, and the trader on the quay were all rendered. They were written to give you a reason to use your records. What your records said was real.</p>
+    <p>Tamsin, the mud crew, the broken arm, the trader on the quay, and the Sunken Temple were all rendered. They were written to give you a reason to use your records. What your records said was real.</p>
     <ul>
       <li><strong>The short ration.</strong> Storehouses in Ur did list barley by the person: about 60 liters a month for a working man, less for women, and 10 to 30 for children. A list like that is the only way a crew could ever show it had been shorted.</li>
       <li><strong>The closed envelope.</strong> Scribes in Ur did seal receipts inside clay envelopes with the text written again on the outside. The whole point was that nobody had to break it open to know what it said.</li>
@@ -170,6 +173,7 @@ document.addEventListener('DOMContentLoaded',function(){
         '<div class="mine"><b>Your field tag from Ur.</b> Kind of thing: '+esc(val('l1_r'+n+'_what')||'(blank)')+'. Who made it, and why: '+esc(val('l1_r'+n+'_who')||'(blank)')+' What it leaves out: '+esc(val('l1_r'+n+'_out')||'(blank)')+'</div>'+
         '<div class="facts"><span class="sig">What the Archive found out</span>'+REC[n].facts+'</div>';
       SEALS.forEach(function(s){ h+='<label for="l1c_r'+n+'_'+s[0]+'">'+s[1]+'</label><textarea class="short" id="l1c_r'+n+'_'+s[0]+'" data-key="l1c_r'+n+'_'+s[0]+'"></textarea>'; });
+      h+='<label for="l1c_out'+n+'">What does it leave out, or who is missing from it? Your answer from Ur is in the box. Make it better now that you know more about this record.</label><textarea class="short" id="l1c_out'+n+'" data-key="l1_r'+n+'_out"></textarea>';
       h+='<div class="btns" style="margin:.8rem 0 0"><button class="btn ghost" type="button" data-copy="'+n+'">Copy this entry for your Archive doc</button></div></div>';
     });
     $('unpack').innerHTML=h;
@@ -204,6 +208,16 @@ document.addEventListener('DOMContentLoaded',function(){
      rep:['I bought them. The tablet is still damp, Chair. Somebody pressed it this week. You had the record that would have told me, and you said buy.','I asked him who made them. He said the flood hero and the old priests. I asked who told him that. He said his cousin. I wrote down the claim and the cousin, and my barley is still in my belt. Coming home.','I am not a thief. Fine. I took them, and he saw me, and I am running. If the line goes quiet you will know why.'],
      own:'I bought them. The tablet is still damp. Somebody pressed it this week, and the shell smells of a cooking fire. A whole month\'s barley. I do not think either of us knew what we were looking at.'}
   ];
+  var HALLS=['The drowned hall','The stair of lamps','The sealed niche'];
+  var EMPTY=['Shelves of clay gone soft as bread. Whatever was written here, the water has it now.','Lamp brackets all the way down, and nothing on the ledges but silt and one broken stylus.','The seal on the niche is whole. Inside is an empty basket and a tag with a name you cannot read.'];
+  var TEMPLE={
+    1:{at:2,name:'Temple fragment: a storehouse list',text:'Part of a ration list from another storehouse in Ur, copied by a Chair long before you. Two lines can still be read: each man 60 sila of barley a month, each woman 30 sila. The line below them is broken off.'},
+    2:{at:0,name:'Temple fragment: a cracked envelope',text:'Half of a clay envelope with part of a seal still on it, and an old Chair\'s note scratched beside it: "The outside says the same as the inside. Leave it closed. A closed envelope is its own proof. Opened, it is only a tablet."'},
+    3:{at:1,name:'Temple fragment: a student\'s copy',text:'A scribe student\'s practice copy of the king\'s laws of Ur. The opening is missing. Two laws can be read: a knocked out tooth costs two shekels of silver, and a limb smashed with a club costs one mina of silver.'},
+    4:{at:2,name:'Temple fragment: a Chair\'s warning',text:'A note left by a Chair whose name is worn away: "No tablet in the flood survivor\'s own hand has ever come home. The story was sung long before anyone wrote it. The cracked question shells come from a far river, many lifetimes after Ur. If someone in Ur is selling either one, ask who made it."'}
+  };
+  function digs(t){ var c=0; for(var k=0;k<3;k++) if(S['__l1c_t'+t.n+'_dig'+k]) c++; return c; }
+  function templeFound(t){ return !!S['__l1c_t'+t.n+'_dig'+TEMPLE[t.n].at]; }
   var REFUSE='Wait. What is that from? I cannot stake my cover on "I think." Give me a record, or tell me to go ahead without one.';
   var WRONG='I looked at what you sent. That record does not say anything about this, Chair. I went with my own plan.';
   function sent(t){ return !!S['__l1c_t'+t.n+'_sent']; }
@@ -216,14 +230,15 @@ document.addEventListener('DOMContentLoaded',function(){
     if(r===''||r==='none'){
       if(!force){ S['__l1c_t'+t.n+'_asked']=1; A.save(); update(); return; }
       d=-15; kind='none';
-    } else if(t.fits.indexOf(+r)>=0){ d=t.pts[a]; kind='fit'; }
+    } else if(r==='temple'){ d=t.pts[a]>0?10:t.pts[a]; kind='temple'; }
+    else if(t.fits.indexOf(+r)>=0){ d=t.pts[a]; kind='fit'; }
     else if(t.half&&t.half.indexOf(+r)>=0){ d=Math.round(t.pts[a]/3); kind='half'; }
     else { d=-10; kind='wrong'; }
-    S['__l1c_t'+t.n+'_delta']=d; S['__l1c_t'+t.n+'_kind']=kind; S['__l1c_t'+t.n+'_sent']=1; S.__trust=trust(); S['__l1c_t'+t.n+'_after']=trust(); A.save(); A.changed();
+    d-=3*digs(t); S['__l1c_t'+t.n+'_delta']=d; S['__l1c_t'+t.n+'_kind']=kind; S['__l1c_t'+t.n+'_sent']=1; S.__trust=trust(); S['__l1c_t'+t.n+'_after']=trust(); A.save(); A.changed();
   }
   function replyHtml(t){
     var k=S['__l1c_t'+t.n+'_kind'], a=+val('l1c_t'+t.n+'_act'), d=+S['__l1c_t'+t.n+'_delta']||0, txt;
-    if(k==='fit') txt=t.rep[a]; else if(k==='half') txt='That record is not about this, but it pointed the right way. '+t.rep[a]; else if(k==='wrong') txt=WRONG+' '+t.own; else txt='You sent it with nothing behind it, so I trusted my own eyes instead. '+t.own;
+    if(k==='fit') txt=t.rep[a]; else if(k==='temple') txt='You were gone a while. I had to look busy. '+t.rep[a]; else if(k==='half') txt='That record is not about this, but it pointed the right way. '+t.rep[a]; else if(k==='wrong') txt=WRONG+' '+t.own; else txt='You sent it with nothing behind it, so I trusted my own eyes instead. '+t.own;
     return '<div class="msg reply"><span class="who">Tamsin · Ur</span><p>"'+txt+'"</p></div><div class="delta '+(d>0?'up':(d<0?'down':'flat'))+'">Trust in the line '+(d>0?'up '+d:(d<0?'down '+(-d):'unchanged'))+'. Now '+(S['__l1c_t'+t.n+'_after']!=null?S['__l1c_t'+t.n+'_after']:trust())+' of 100.</div>';
   }
   function buildTurns(){
@@ -231,11 +246,13 @@ document.addEventListener('DOMContentLoaded',function(){
     TURNS.forEach(function(t){
       var p='l1c_t'+t.n, picks='';
       held().forEach(function(n){ picks+='<button type="button" class="lens" data-rec="'+n+'" data-t="'+t.n+'">'+REC[n].short+'</button>'; });
+      picks+='<button type="button" class="lens" data-rec="temple" data-t="'+t.n+'" data-templepick="'+t.n+'" style="display:none">Temple fragment</button>';
       picks+='<button type="button" class="lens" data-rec="none" data-t="'+t.n+'">No record</button>';
       var acts=''; t.acts.forEach(function(a,ix){ acts+='<button type="button" class="opt" data-act="'+ix+'" data-t="'+t.n+'">'+a+'</button>'; });
       h+='<div class="turn" id="turn'+t.n+'"><div class="turn-head"><span>Problem '+t.n+' of 4 · '+t.title+'</span><span data-tstat="'+t.n+'"></span></div><div class="turn-body">'+
         '<div class="msg"><span class="who">Tamsin · Ur</span>'+t.msg.map(function(m){ return '<p>"'+m+'"</p>'; }).join('')+'</div>'+
         '<label>Which record in your Archive are you relying on?</label><div class="pick">'+picks+'</div>'+
+        '<details class="temple" data-temple="'+t.n+'"><summary>I do not have what I need. Search the Sunken Temple.</summary><p class="small">Each hall you search costs time. Tamsin is waiting in Ur, and her trust drops by 3 for every hall. One hall holds something useful for this problem.</p><div class="pick">'+HALLS.map(function(hn,k){ return '<button type="button" class="lens" data-dig="'+k+'" data-t="'+t.n+'">'+hn+'</button>'; }).join('')+'</div><div data-dug="'+t.n+'"></div></details>'+
         '<label for="'+p+'_found">1. What I found. Say what the record says that matters here.</label><textarea class="short" id="'+p+'_found" data-key="'+p+'_found"></textarea>'+
         '<label for="'+p+'_who">2. Who made it, and why. This is what tells her how far to trust it.</label><textarea class="short" id="'+p+'_who" data-key="'+p+'_who"></textarea>'+
         '<label for="'+p+'_do">3. What to do. Tell her in your own words.</label><textarea class="short" id="'+p+'_do" data-key="'+p+'_do"></textarea>'+
@@ -249,6 +266,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function tOf(n){ return TURNS[n-1]; }
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-rec]'); if(b){ var t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; S['__l1c_t'+t.n+'_asked']=0; A.set('l1c_t'+t.n+'_rec',b.getAttribute('data-rec')); return; }
+    b=e.target.closest('[data-dig]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('__l1c_t'+t.n+'_dig'+b.getAttribute('data-dig'),1); return; }
     b=e.target.closest('[data-act]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('l1c_t'+t.n+'_act',b.getAttribute('data-act')); return; }
     b=e.target.closest('[data-send]'); if(b){ send(tOf(+b.getAttribute('data-send')),false); return; }
     b=e.target.closest('[data-force]'); if(b){ send(tOf(+b.getAttribute('data-force')),true); return; }
@@ -258,6 +276,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function buildShelf(){
     var h='<h3>Your Archive</h3><p class="small">This is everything the Chair has. Open a record to read it.</p>';
     held().forEach(function(n){ h+='<details><summary>'+REC[n].short+'</summary><p>'+REC[n].facts+'</p>'+(n?'<p class="small">Your seals: '+esc(val('l1_r'+n+'_who')||'')+' '+esc(val('l1c_r'+n+'_use')||'')+'</p>':'<p class="small">Your seals: '+esc(val('g_who')||'')+'. '+esc(val('g_believe')||'')+'</p>')+'</details>'; });
+    TURNS.forEach(function(t){ if(templeFound(t)) h+='<details><summary>'+TEMPLE[t.n].name+'</summary><p>'+TEMPLE[t.n].text+'</p><p class="small">Found in the Sunken Temple. A worn copy, maker unknown.</p></details>'; });
     var left=[1,2,3,4,5].filter(function(n){ return carry().indexOf(n)<0; });
     h+='<details><summary>Left in Ur</summary><p class="small">'+(left.length?left.map(function(n){ return REC[n].short; }).join(', ')+'. The Chair does not have these.':'Nothing.')+'</p></details>';
     $('shelf').innerHTML=h;
@@ -311,6 +330,10 @@ document.addEventListener('DOMContentLoaded',function(){
       box.querySelectorAll('[data-rec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-rec')===val(p+'_rec')); });
       box.querySelectorAll('[data-act]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-act')===val(p+'_act')); });
       box.querySelectorAll('textarea').forEach(function(x){ x.readOnly=s; });
+      box.querySelector('[data-templepick]').style.display=templeFound(t)?'':'none';
+      box.querySelectorAll('[data-dig]').forEach(function(b){ b.classList.toggle('full',!!S['__l1c_t'+t.n+'_dig'+b.getAttribute('data-dig')]); });
+      var dg=''; for(var k=0;k<3;k++) if(S['__l1c_t'+t.n+'_dig'+k]) dg+=(k===TEMPLE[t.n].at?'<div class="facts"><span class="sig">'+HALLS[k]+' · '+TEMPLE[t.n].name+'</span>'+TEMPLE[t.n].text+' <em>It is now in your Archive for this problem. Choose "Temple fragment" above to rely on it, and say in your advice that it is a worn copy.</em></div>':'<p class="small"><strong>'+HALLS[k]+'.</strong> '+EMPTY[k]+'</p>');
+      box.querySelector('[data-dug]').innerHTML=dg;
       box.querySelector('[data-tstat]').textContent=s?'sent':'open';
       box.querySelector('[data-sendrow]').style.display=s?'none':'';
       box.querySelector('[data-ask]').innerHTML=(!s&&S['__l1c_t'+t.n+'_asked'])?'<div class="msg reply"><span class="who">Tamsin · Ur</span><p>"'+REFUSE+'"</p></div><p class="small">Choose a record above and send again, or <button class="btn ghost" type="button" data-force="'+t.n+'">send it anyway, with no record</button></p>':'';
@@ -318,7 +341,7 @@ document.addEventListener('DOMContentLoaded',function(){
     });
     buildShelf();
     $('endTrust').textContent=trust(); $('ending').innerHTML=endingHtml();
-    var th=''; TURNS.forEach(function(t){ var k=S['__l1c_t'+t.n+'_kind'], d=+S['__l1c_t'+t.n+'_delta']||0; th+='<div><span>'+t.n+'. '+t.title+'</span><b>'+(sent(t)?(k==='fit'?'sourced':(k==='half'?'partly sourced':(k==='wrong'?'wrong record':'no record')))+' · '+(d>0?'+':'')+d:'not sent')+'</b></div>'; });
+    var th=''; TURNS.forEach(function(t){ var k=S['__l1c_t'+t.n+'_kind'], d=+S['__l1c_t'+t.n+'_delta']||0; th+='<div><span>'+t.n+'. '+t.title+'</span><b>'+(sent(t)?(k==='fit'?'sourced':(k==='temple'?'sourced from the Sunken Temple':(k==='half'?'partly sourced':(k==='wrong'?'wrong record':'no record'))))+' · '+(d>0?'+':'')+d:'not sent')+'</b></div>'; });
     $('tally').innerHTML=th; $('packet').textContent=packet();
     document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
     if(TURNS.some(sent)) S.__trust=trust();
@@ -328,12 +351,12 @@ document.addEventListener('DOMContentLoaded',function(){
   A.setBar(function(){ return Math.round(100*(carry().filter(recOk).length+TURNS.filter(sent).length)/(carry().length+4)); });
 
   A.setReport(function(){
-    var b=function(k){ return val(k)||'(blank)'; }, KN={fit:'sourced',half:'partly sourced',wrong:'wrong record',none:'no record'};
+    var b=function(k){ return val(k)||'(blank)'; }, KN={fit:'sourced',temple:'sourced from the Sunken Temple',half:'partly sourced',wrong:'wrong record',none:'no record'};
     var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
     var o='# The Archive, Leap 1: Ur, Chair half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## The satchel, unpacked\n\n';
     carry().forEach(function(n){ o+='### '+REC[n].name+'\n**What kind of thing:** '+b('l1_r'+n+'_what')+'\n**Who made it, and why:**\n'+b('l1_r'+n+'_who')+'\n**When and where:**\n'+b('l1c_r'+n+'_when')+'\n**Who it was for:**\n'+b('l1c_r'+n+'_for')+'\n**What the maker wants me to believe:**\n'+b('l1c_r'+n+'_believe')+'\n**What it leaves out:**\n'+b('l1_r'+n+'_out')+'\n**What it can tell the Chair, and what it is useless for:**\n'+b('l1c_r'+n+'_use')+'\n\n'; });
     o+='## The line to Tamsin\n\n';
-    TURNS.forEach(function(t){ var p='l1c_t'+t.n, r=val(p+'_rec'); o+='### Problem '+t.n+': '+t.title+'\n**Record relied on:** '+(r===''||r==='none'?'none':REC[+r].short)+'\n**1. What I found:**\n'+b(p+'_found')+'\n**2. Who made it, and why:**\n'+b(p+'_who')+'\n**3. What to do:**\n'+b(p+'_do')+'\n**Closest choice:** '+(val(p+'_act')!==''?t.acts[+val(p+'_act')]:'(none)')+'\n**Result:** '+(sent(t)?KN[S['__l1c_t'+t.n+'_kind']]+', trust '+((+S['__l1c_t'+t.n+'_delta']>0?'+':'')+(+S['__l1c_t'+t.n+'_delta']||0)):'not sent')+'\n\n'; });
+    TURNS.forEach(function(t){ var p='l1c_t'+t.n, r=val(p+'_rec'); o+='### Problem '+t.n+': '+t.title+'\n**Record relied on:** '+(r===''||r==='none'?'none':(r==='temple'?TEMPLE[t.n].name:REC[+r].short))+'\n**Halls of the Sunken Temple searched:** '+digs(t)+'\n**1. What I found:**\n'+b(p+'_found')+'\n**2. Who made it, and why:**\n'+b(p+'_who')+'\n**3. What to do:**\n'+b(p+'_do')+'\n**Closest choice:** '+(val(p+'_act')!==''?t.acts[+val(p+'_act')]:'(none)')+'\n**Result:** '+(sent(t)?KN[S['__l1c_t'+t.n+'_kind']]+', trust '+((+S['__l1c_t'+t.n+'_delta']>0?'+':'')+(+S['__l1c_t'+t.n+'_delta']||0)):'not sent')+'\n\n'; });
     o+='## How it ended\n**Tamsin\'s trust in the line:** '+trust()+' of 100\n\n**What it cost, and who paid:**\n'+b('l1c_cost')+'\n\n';
     o+='## Technology Ledger, entry 1: writing\n**What problem writing solved in Ur:**\n'+b('l1c_led_solves')+'\n\n**What writing cost, and who paid:**\n'+b('l1c_led_costs')+'\n\n**Who got believed and who did not:**\n'+b('l1c_led_believed')+'\n\n';
     if(val('l1c_transcript')) o+='## Live debrief with Tamsin (Gemini)\n\n'+val('l1c_transcript')+'\n';
