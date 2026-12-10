@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 2 · Babylon</title>
+<!-- The Archive · Leap 2, agent half · v1 (Dec 10, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l2_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .scan{border-left:4px solid var(--amber);background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0;font-family:var(--mono);font-size:.92rem}
+  .scan .sig{color:#f2b431;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .scan b{color:#fff}.scan p{margin:.35rem 0;font-family:var(--sans);font-size:1rem}
+  .scan .mine{color:#9fe3e6}
+  .urbox{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#efdfc0;position:relative}
+  .urbox svg{display:block;width:100%;height:auto}
+  .ur .k{fill:none;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .ur .k2{fill:none;stroke:#8a6d48;stroke-width:1}
+  .ur .f{fill:#e2cda6;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round}
+  .ur .w{fill:#9cc3cf;stroke:#2f6f7c;stroke-width:1.4}
+  .ur .hot{cursor:pointer}.ur .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .ur .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .ur .hot.done circle.d{fill:#1f6f78}.ur .hot.done .h{display:none}
+  .ur .rise{transform-box:view-box;transform:translateY(0)}
+  .flooding .ur .rise{animation:rise2 14s ease-in forwards}
+  @keyframes rise2{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+  .obj{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start}
+  @media(max-width:640px){.obj{grid-template-columns:1fr}}
+  .obj .pic{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 30%,#4a3620,#22160c 80%);padding:.6rem;text-align:center}
+  .obj .pic svg{width:100%;height:auto;display:block}
+  .tabtext{font-family:var(--mono);font-size:.92rem;background:#2a1c10;color:#f3e7cf;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;white-space:pre-line}
+  .tag{border:1px dashed var(--line2);border-radius:6px;padding:.3rem 1rem 1rem;margin:1rem 0;background:var(--panel)}
+  .tag h3{margin-top:.9rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+  .opt{font-family:var(--serif);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.6rem .8rem;cursor:pointer;flex:1 1 15rem}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);background:#fbeecb;box-shadow:0 0 0 2px var(--amber) inset}
+  .opt.used{opacity:.7}.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+  .found{border:1px solid var(--line2);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0;background:#fbf4e3}
+  .dialrow{display:grid;grid-template-columns:1fr 9rem 7.5rem;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+  .dialrow:first-of-type{border-top:0}.dialrow label{margin:0;font-weight:500}.dialrow input{text-align:center;font-family:var(--mono)}
+  @media(max-width:640px){.dialrow{grid-template-columns:1fr 1fr}.dialrow label{grid-column:1/-1}}
+  .sat{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+  @media(max-width:700px){.sat{grid-template-columns:repeat(2,1fr)}}
+  .satc{border:2px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem;cursor:pointer;text-align:center;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+  .satc.sel{border-color:var(--teal);background:#dff0ee;box-shadow:0 0 0 2px var(--teal) inset}
+  .satc b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+  .rev{border:1px solid var(--line2);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:var(--panel)}
+  .rev .stamp2{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:4px;padding:.1rem .5rem;margin-right:.5rem}
+  .rev .real{color:#3d7a49;border-color:#3d7a49}.rev .rend{color:#a8402d;border-color:#a8402d}
+  .rev .you{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .gbtn{display:flex;gap:.4rem;margin:.3rem 0 .2rem}
+  .dark{background:#0a111d;color:#dfe7f2;border-radius:6px;padding:1.2rem 1.2rem 1.4rem;border:1px solid #26385a;font-family:var(--sans)}
+  .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
+  .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
+  .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  /* the dark Archive panels sit inside the field skin, so they need their own light text */
+  body.field .dark strong{color:#fff}
+  body.field .dark .now strong{color:#f2b431}
+  body.field .dark .btn.ghost{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens.sel{color:#f2b431;border-color:#f2b431}
+  body.field .dark .need{color:#f2b431}
+  body.field .dark a{color:#3cc6cc}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
+  .pk{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem .9rem;margin:.7rem 0}
+  .pk .qq{font-weight:bold;margin:.2rem 0 .5rem}
+  .pk .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#fbf4e3;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.45rem .7rem;margin:.3rem 0;cursor:pointer}
+  .pk .ln:hover{border-color:var(--teal)}
+  .pk .ln.right{border-color:#3d7a49;background:#e3f1e1;box-shadow:0 0 0 2px #3d7a49 inset}
+  .pk .ln.wrong{border-color:#a8402d;background:#f6e2dc;opacity:.75}
+  .pk .res{font-family:var(--mono);font-size:.8rem;margin-top:.3rem;color:var(--muted)}
+  .pk.ok .res{color:#3d7a49}
+  .stonebox{display:grid;grid-template-columns:230px 1fr;gap:1rem;align-items:start}
+  @media(max-width:700px){.stonebox{grid-template-columns:1fr}}
+  .stone{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 20%,#f7e6a8,#d9c08c 70%);padding:.5rem}
+  .stone svg{display:block;width:100%;height:auto}
+  .stone .hot{cursor:pointer}.stone .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .stone .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .stone .hot.done circle.d{fill:#1f6f78}.stone .hot.done .h{display:none}
+  .law{border-left:4px solid #3a2716;background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.4rem 0;font-family:var(--serif);font-size:1.05rem}
+  .law b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#f2b431;display:block}
+  .judge{display:grid;grid-template-columns:1fr 1fr;gap:.5rem .8rem;align-items:center}
+  @media(max-width:640px){.judge{grid-template-columns:1fr}}
+  .judge .v{font-weight:bold}
+  .kjv{border-left:4px solid var(--teal);background:#fbf4e3;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.4rem 0;font-family:var(--serif);font-size:1.05rem}
+  .kjv b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--teal-d);display:block}
+  table.three{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+  table.three th,table.three td{border:1px solid var(--line2);padding:.45rem .55rem;text-align:left;vertical-align:top}
+  table.three th{background:var(--panel2);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+  body.field .dark .pk{background:#131f33}body.field .dark .pk .ln{background:#0b1422;color:#dfe7f2;border-color:#35507c}
+  body.field .dark .pk .ln.right{background:#11301f;border-color:#57d38f;box-shadow:0 0 0 2px #57d38f inset}
+  body.field .dark .pk .ln.wrong{background:#2c1512;border-color:#ec6a5e}
+  body.field .dark .kjv{background:#131f33;color:#dfe7f2}body.field .dark .kjv b{color:#3cc6cc}
+  body.field .dark table.three th{background:#131f33;color:#dfe7f2}body.field .dark table.three td{border-color:#35507c}
+  body.field .dark .facts2{border-left:4px solid #f2b431;background:#1a1508;border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0}
+</style>
+</head>
+<body class="field">
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="dark">
+    <div class="eyebrow">Leap 2 · Babylon</div>
+    <h2>The drive is not open yet</h2>
+    <p>Babylon opens when Leap 1 is finished, both halves. Go back to the leap board and bring Tamsin home from Ur first.</p>
+    <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+  </div>
+</section>
+
+<!-- B0 the drop -->
+<section class="screen" id="b0">
+  <div class="dark">
+    <div class="eyebrow">Leap 2 · Agent half · about 50 minutes</div>
+    <h2>Babylon, about 1750 BCE: the drop</h2>
+    <div class="now"><strong>What to do now:</strong> read your orders. Then leap.</div>
+    <div class="say"><span class="who" data-chair></span>
+      <p>"Three hundred years have passed since Ur. The kingdom you walked through is gone. The great city on the river now is Babylon, and its king is Hammurabi. He is old, he has ruled for more than forty years, and he has had his laws cut into stone."</p>
+      <p>"Tamsin told you an eye for an eye was the law in Ur. You caught her. Now you are going to the place that line really comes from, and you are going to read it for yourself."</p>
+      <p>"<strong>Your cover:</strong> you carry clay for a letter writer who works in the square. People come to him to have things read and written, because most of them cannot do either."</p>
+      <p>"<strong>Your job:</strong> a widow named Iltani is about to lose her house and maybe her son. Find the records that decide it. Your satchel holds three."</p>
+      <p>"<strong>One thing changes this leap.</strong> In Ur you sometimes told me what you thought a record meant, and you were guessing. Your scanner now makes you point to the line. If you say a record says something, you will have to show where."</p>
+    </div>
+    <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="b1" type="button">Leap</button></div>
+  </div>
+</section>
+
+<!-- B1 the stone -->
+<section class="screen" id="b1">
+  <div class="eyebrow">Babylon · the temple court · morning</div>
+  <h2>The king's stone</h2>
+  <div class="now"><strong>What to do now:</strong> a black stone taller than a man stands in the court. Click the three marked points to scan it. Then answer the three questions by clicking the line that proves your answer. Then tag the record and say who pays.</div>
+  <p>You smell it before you see it: river, smoke, and more people than Ur ever held. In the court of the great temple there is a stone of black rock, polished like water. A crowd stands around it. Hardly any of them are reading. They are looking at the picture at the top.</p>
+  <div class="stonebox">
+    <div class="stone" id="stone"></div>
+    <div>
+      <div class="scan" id="stoneOut" aria-live="polite"><span class="sig">Scanner ready</span><p>Click a marked point on the stone.</p></div>
+      <p class="small">The scanner reads the first and last parts of the writing for you. These four lines are in the king's own voice.</p>
+      <div class="law"><b>Line A · the opening</b>The great gods named me, Hammurabi, to make justice appear in the land.</div>
+      <div class="law"><b>Line B · the opening</b>I was sent to destroy the wicked, so that the strong should not harm the weak.</div>
+      <div class="law"><b>Line C · the closing</b>Let any wronged man who has a case come before my image. Let him have my stone read to him, and learn what is just.</div>
+      <div class="law"><b>Line D · the closing</b>I am Hammurabi, the king of justice. My words are well chosen and my deeds have no equal.</div>
+    </div>
+  </div>
+  <div data-pk="s1"></div><div data-pk="s2"></div><div data-pk="s3"></div>
+  <div class="say"><span class="who" data-chair></span><p>"Look at Line C again. He says a wronged man should have the stone read to him. The king knows most of the people in that court cannot read it. So who does a wronged man need, before the stone is any use to him?"</p></div>
+  <div class="tag" data-tag="1"></div>
+  <div class="panel"><label for="l2_bill1">The bill. This stone is taller than a man, cut with thousands of signs, and set where everyone can see it. Who paid to have it made, and who can actually use it? Two sentences.</label><textarea class="short" id="l2_bill1" data-key="l2_bill1"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="b0" type="button">Back</button><button class="btn" data-go="b2" type="button">Read the laws</button><span class="need" data-need="b1"></span></div>
+</section>
+
+<!-- B2 the price of an eye -->
+<section class="screen" id="b2">
+  <div class="eyebrow">Babylon · the temple court · late morning</div>
+  <h2>The price of an eye</h2>
+  <div class="now"><strong>What to do now:</strong> first predict what the stone will say. Then read it. Then answer three questions by clicking the law that proves your answer, do one sum, tag the record, and say who pays.</div>
+  <p>Your scanner sorts the people in the court for you, because the stone sorts them too. It names three kinds of person.</p>
+  <div class="scan"><span class="sig">Scanner · three kinds of person</span>
+    <p><b>A man of rank.</b> A free man with property and a name that counts. The stone just calls him "a man."</p>
+    <p><b>A commoner.</b> A free man with little, who depends on the palace or a bigger man for his living.</p>
+    <p><b>A slave.</b> A person who belongs to someone else.</p></div>
+  <h3>Predict first</h3>
+  <p>A man of rank puts out somebody's eye in a fight. What do you think the stone says should happen to him? Choose for each victim before you look.</p>
+  <div class="panel"><div class="judge" id="judge"></div>
+    <div class="btns" style="margin:.8rem 0 0"><button class="btn" id="readStone" type="button">Now read the stone</button></div></div>
+  <div id="lawsBox" style="display:none">
+    <div class="law"><b>Law 196</b>If a man puts out the eye of another man of rank, his own eye shall be put out.</div>
+    <div class="law"><b>Law 198</b>If he puts out the eye of a commoner, he shall pay one mina of silver.</div>
+    <div class="law"><b>Law 199</b>If he puts out the eye of another man's slave, he shall pay half the slave's price.</div>
+    <div class="law"><b>Law 200</b>If a man knocks out the tooth of a man of his own rank, his own tooth shall be knocked out.</div>
+    <div class="law"><b>Law 201</b>If he knocks out the tooth of a commoner, he shall pay one third of a mina of silver.</div>
+    <p id="predOut" class="small"></p>
+    <div class="scan" id="urBox"></div>
+    <div data-pk="e1"></div><div data-pk="e2"></div><div data-pk="e3"></div>
+    <div class="panel"><div class="dialrow"><label for="l2_sum_tooth">A mina is still sixty shekels. How many shekels is the fine for a commoner's tooth?</label><input type="text" id="l2_sum_tooth" data-key="l2_sum_tooth" inputmode="numeric"><span class="chip" data-chk="tooth">not checked</span></div></div>
+    <div class="say"><span class="who" data-chair></span><p>"Law 199 says 'another man's slave.' Read that phrase slowly. The slave lost the eye. Ask yourself whose hand the silver goes into."</p></div>
+    <div class="tag" data-tag="2"></div>
+    <div class="panel"><label for="l2_bill2">The bill. The stone sets three different answers for the same eye. Who is better off because of that, and who pays for it? Two sentences.</label><textarea class="short" id="l2_bill2" data-key="l2_bill2"></textarea></div>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="b1" type="button">Back</button><button class="btn" data-go="b3" type="button">Find the widow</button><span class="need" data-need="b2"></span></div>
+</section>
+
+<!-- B3 Iltani -->
+<section class="screen" id="b3">
+  <div class="eyebrow">Babylon · the street of the merchants · noon</div>
+  <h2>Iltani's house</h2>
+  <div class="now"><strong>What to do now:</strong> a man is trying to take this woman's house. Look into it before you decide anything. Read what you find. Then make your decision, tag the three records, and say who pays.</div>
+  <p>The letter writer sends you to a house on the street of the merchants with a basket of fresh clay. A woman named Iltani opens the door. Her husband, Ibni-Marduk, was a merchant. He drowned on the river two months ago.</p>
+  <p>A richer merchant named Gimillum is standing in her courtyard with two of his men and a tablet. He says her husband died owing him one mina of silver. He says he will take the house, and if the house is not enough he will take her son Iddin to work the debt off. Iltani says the silver was paid back before her husband's last journey. Gimillum says he remembers no such thing.</p>
+  <h3>Look into it</h3>
+  <div class="opts" id="explore"></div>
+  <div id="foundBox"></div>
+  <div id="decideWrap" style="display:none">
+    <h3>Decide</h3>
+    <p>The tablet keeper at the gate is holding the receipt out to you. It is the only one. The Archive sent you to bring records home. Iltani goes before the judges in three days.</p>
+    <div class="opts" id="decide"></div>
+    <div class="panel"><label for="l2_receipt_why">Why that choice? One or two sentences.</label><textarea class="short" id="l2_receipt_why" data-key="l2_receipt_why"></textarea></div>
+    <div id="outcome"></div>
+  </div>
+  <div class="tag" data-tag="3"></div>
+  <div class="tag" data-tag="4"></div>
+  <div class="tag" data-tag="5"></div>
+  <div class="panel"><label for="l2_bill3">The bill. Suppose Gimillum wins. Who pays, what do they pay with, and for how long? Use what the stone says about debt. Two sentences.</label><textarea class="short" id="l2_bill3" data-key="l2_bill3"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="b2" type="button">Back</button><button class="btn" data-go="b4" type="button">Pack the satchel</button><span class="need" data-need="b3"></span></div>
+</section>
+
+<!-- B4 satchel -->
+<section class="screen" id="b4">
+  <div class="eyebrow">Babylon · the letter writer's stall · dusk</div>
+  <h2>What you carry</h2>
+  <div class="now"><strong>What to do now:</strong> the drive is pulling you home. Choose what goes in the satchel. Then go.</div>
+  <p>For the three things on the stone, you carry the copy you pressed into clay while the scanner read. The loan tablet you copied in Iltani's house.</p>
+  <div class="say"><span class="who" data-chair></span><p id="satSay"></p></div>
+  <div class="sat" id="sat"></div>
+  <p class="need" id="satCount"></p>
+  <div class="panel"><label for="l2_carry_why">Why these three? Think about what the next agent in Babylon will have to argue in front of the judges. Two sentences.</label><textarea class="short" id="l2_carry_why" data-key="l2_carry_why"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="b3" type="button">Back</button><button class="btn amber" data-go="b5" type="button">Leap home</button><span class="need" data-need="b4"></span></div>
+</section>
+
+<!-- B5 home: third code + calls -->
+<section class="screen" id="b5">
+  <div class="dark">
+    <div class="eyebrow">Orrath · the Archive · home</div>
+    <h2>A third code</h2>
+    <div class="now"><strong>What to do now:</strong> your First Chair puts a third law text beside the two you know. Read it. Answer by clicking, then write. After that, call each thing from Babylon real or rendered.</div>
+    <div class="say"><span class="who" data-chair></span><p>"You noticed Nineveh. You said you knew it from the Bible. So I pulled this from the vault. Another agent brought it home from a later time and another people. It is part of the Bible, from the book called Exodus. We treat it the way we treat every record. We ask what it claims, who made it, and who it was for. The Archive does not rule on whether a record is true."</p></div>
+    <div class="kjv"><b>Exodus 21:24 · King James Version</b>Eye for eye, tooth for tooth, hand for hand, foot for foot.</div>
+    <div class="kjv"><b>Exodus 21:26 · King James Version</b>And if a man smite the eye of his servant, or the eye of his maid, that it perish; he shall let him go free for his eye's sake.</div>
+    <div class="kjv"><b>Exodus 22:22 · King James Version</b>Ye shall not afflict any widow, or fatherless child.</div>
+    <div class="facts2"><strong>What the Archive can say about it.</strong> These laws are part of the Hebrew Bible. The text presents them as given to the people of Israel at Mount Sinai. They were written down centuries after Hammurabi, and scholars do not agree on exactly when. In old English, "servant" here means a person who is owned, the same kind of person the stone calls a slave.</div>
+    <table class="three">
+      <tr><th>The code</th><th>If you destroy an eye or a limb</th><th>If the victim is a slave</th></tr>
+      <tr><td><strong>Ur-Nammu's laws</strong>, Ur, about 2100 BCE</td><td>A limb smashed with a club costs one mina of silver.</td><td>The lines you read in Ur did not say.</td></tr>
+      <tr><td><strong>Hammurabi's stone</strong>, Babylon, about 1750 BCE</td><td>Your own eye, if he is a man of rank. One mina of silver, if he is a commoner.</td><td>Half the slave's price.</td></tr>
+      <tr><td><strong>Exodus</strong>, written down centuries later</td><td>Eye for eye.</td><td>The servant goes free.</td></tr>
+    </table>
+    <div data-pk="x1"></div><div data-pk="x2"></div>
+    <label for="l2_three" style="color:#dfe7f2">Three peoples each wrote down what an eye is worth. What is the same in all three, and what is different? Point to one line from each. Three sentences.</label>
+    <textarea id="l2_three" data-key="l2_three"></textarea>
+    <label for="l2_exodus_who" style="color:#dfe7f2">Source the Exodus text the way you would any record. Who does it say these laws came from, and who were they for? Two sentences.</label>
+    <textarea class="short" id="l2_exodus_who" data-key="l2_exodus_who"></textarea>
+
+    <h3 style="margin-top:1.6rem">Before the reveal</h3>
+    <p>Standing order three. For each thing you met in Babylon: is it a real record that exists on Terra, or was it rendered for this leap?</p>
+    <div id="guesses"></div>
+    <label for="l2_guess_why" style="color:#dfe7f2">Last time you said you could tell by the wording, and the two plainest records fooled you. What are you going by this time? Two sentences.</label>
+    <textarea class="short" id="l2_guess_why" data-key="l2_guess_why"></textarea>
+    <div class="btns"><button class="btn amber" data-go="b6" type="button">Show me</button><span class="need" data-need="b5"></span></div>
+  </div>
+</section>
+
+<!-- B6 reveal -->
+<section class="screen" id="b6">
+  <div class="eyebrow">Orrath · the Archive · the reveal</div>
+  <h2>What was real</h2>
+  <div class="now"><strong>What to do now:</strong> read each card and open the real stone. Answer the last question. Then file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="revScore">0</span> of 6</div><div class="small mono">called correctly</div></div>
+  <div id="reveals"></div>
+  <div class="say"><span class="who" data-chair></span><p id="revSay"></p></div>
+  <div class="panel">
+    <label for="l2_missing">Next sitting you take the Chair, and another agent stands beside Iltani in front of the judges. Look at what you carried and what you left. What is the strongest thing the Chair can show the judges, and what is the Chair missing? Two sentences.</label>
+    <textarea class="short" id="l2_missing" data-key="l2_missing"></textarea>
+  </div>
+  <p><strong>Next sitting:</strong> you unpack the satchel, and then Iltani's case goes before the judges with you in the Chair.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="b6"></span></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 2, agent half · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+
+  /* ---------- point to the line ---------- */
+  var SL=['Line A: The great gods named me, Hammurabi, to make justice appear in the land.','Line B: I was sent to destroy the wicked, so that the strong should not harm the weak.','Line C: Let any wronged man who has a case come before my image. Let him have my stone read to him.','Line D: I am Hammurabi, the king of justice. My words are well chosen and my deeds have no equal.'];
+  var EL=['Law 196: a man of rank\'s eye is paid for with an eye.','Law 198: a commoner\'s eye costs one mina of silver.','Law 199: a slave\'s eye costs half the slave\'s price.','Law 201: a commoner\'s tooth costs one third of a mina.'];
+  var PK={
+    s1:{q:'Which line says where the king\'s power comes from?',lines:SL,right:[0]},
+    s2:{q:'Which line is the king\'s promise to people who have little power?',lines:SL,right:[1]},
+    s3:{q:'Which line shows the king expects ordinary people to use this stone?',lines:SL,right:[2]},
+    e1:{q:'People say "an eye for an eye." Which law is that?',lines:EL,right:[0]},
+    e2:{q:'Which law lets a man of rank blind a free man and keep both of his own eyes?',lines:EL,right:[1]},
+    e3:{q:'Now put the opening of the stone next to law 198. Which line from the opening is hardest to fit with it?',lines:SL,right:[1]},
+    x1:{q:'Which of the three codes gives the injured slave something for himself?',lines:['Ur-Nammu\'s laws','Hammurabi\'s stone','Exodus'],right:[2]},
+    x2:{q:'Which of the three has no "eye for an eye" at all in the lines you have read, only a price in silver?',lines:['Ur-Nammu\'s laws','Hammurabi\'s stone','Exodus'],right:[0]}
+  };
+  function pkOk(id){ var v=val('l2_pk_'+id); return v!==''&&PK[id].right.indexOf(+v)>=0; }
+  function drawPk(id){
+    var p=PK[id], el=document.querySelector('[data-pk="'+id+'"]'), v=val('l2_pk_'+id), ok=pkOk(id), h='<div class="pk'+(ok?' ok':'')+'"><div class="qq">'+p.q+'</div>';
+    p.lines.forEach(function(l,ix){ var cls=''; if(v!==''&&+v===ix) cls=ok?' right':' wrong'; h+='<button type="button" class="ln'+cls+'" data-pkid="'+id+'" data-ix="'+ix+'">'+l+'</button>'; });
+    h+='<div class="res">'+(ok?'That line says it.':(v!==''?'That line does not say that. Read the lines again and pick another.':'Click the line that proves it.'))+'</div></div>'; el.innerHTML=h;
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-pkid]'); if(!b) return; var id=b.getAttribute('data-pkid'); if(pkOk(id)) return; var ix=+b.getAttribute('data-ix'); if(PK[id].right.indexOf(ix)<0) A.bump('__l2_miss'); A.set('l2_pk_'+id,String(ix)); });
+
+  /* ---------- the stone ---------- */
+  var SPOTS={god:['The seated figure','A god on a throne, with rays rising from his shoulders. This is Shamash, the sun god, who is also the god of justice. He is holding out a rod and a ring.',115,62],king:['The standing figure','A man standing in front of the god with one hand raised. This is the king, Hammurabi. He is the smaller of the two, and he is on his feet while the god sits.',72,70],text:['The writing','Thousands of lines of signs, cut by hand into black stone, running all the way round. A short part at the top and a short part at the bottom are the king speaking about himself. Everything between is laws, each one shaped the same way: if this happens, then that is done.',95,190]};
+  (function(){
+    var s='<svg viewBox="0 0 190 330" role="img" aria-label="A tall black stone with a carved picture at the top of a king standing before a seated god, and lines of writing below"><path d="M40 326V70Q40 8 95 8Q150 8 150 70V326Z" fill="#1f1a17" stroke="#0e0b09" stroke-width="2"/><path d="M52 118V72Q52 22 95 22Q138 22 138 72V118Z" fill="#2c2622" stroke="#6b5c4c" stroke-width="1"/>';
+    s+='<g stroke="#c9b697" stroke-width="1.6" fill="none" stroke-linecap="round"><circle cx="72" cy="50" r="6"/><path d="M72 56V96M72 96l-5 16M72 96l5 16M72 66l12 -8"/><path d="M66 46h12"/>';
+    s+='<circle cx="116" cy="48" r="7"/><path d="M110 40l6 -8l6 8"/><path d="M116 55V84H128V112M104 84h24M104 84V112"/><path d="M116 62l-14 4"/><circle cx="98" cy="68" r="3.5"/><path d="M108 56l-6 -10M124 56l6 -10M112 54l-3 -11"/></g>';
+    for(var y=132;y<318;y+=7) s+='<path d="M50 '+y+'H140" stroke="#5a4e42" stroke-width="2" stroke-dasharray="'+(2+(y%5))+' 2"/>';
+    Object.keys(SPOTS).forEach(function(k){ var p=SPOTS[k]; s+='<g class="hot" data-spot="'+k+'" tabindex="0" role="button" aria-label="Scan point" transform="translate('+p[2]+' '+p[3]+')"><circle class="h" r="11"/><circle class="d" r="7"/></g>'; });
+    $('stone').innerHTML=s+'</svg>';
+  })();
+  function scanSpot(k){ A.set('__l2_scan_'+k,1); $('stoneOut').innerHTML='<span class="sig">Scanner · '+SPOTS[k][0]+'</span><p>'+SPOTS[k][1]+'</p>'; }
+  document.addEventListener('click',function(e){ var h=e.target.closest('[data-spot]'); if(h) scanSpot(h.getAttribute('data-spot')); });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-spot]')){ e.preventDefault(); scanSpot(e.target.closest('[data-spot]').getAttribute('data-spot')); } });
+  function scans(){ return Object.keys(SPOTS).filter(function(k){ return S['__l2_scan_'+k]; }).length; }
+
+  /* ---------- predictions ---------- */
+  var VICT=['a man of rank','a commoner','another man\'s slave'], PEN=['He loses his own eye.','He pays one mina of silver.','He pays half of what the victim is worth.','Nothing happens to him.'], TRUE=[0,1,2];
+  var jh=''; VICT.forEach(function(v,ix){ var o='<option value="">choose</option>'; PEN.forEach(function(p,k){ o+='<option value="'+k+'">'+p+'</option>'; }); jh+='<div class="v">If the victim is '+v+':</div><div><select data-key="l2_pred_'+ix+'" aria-label="Prediction for '+v+'">'+o+'</select></div>'; }); $('judge').innerHTML=jh;
+  $('readStone').addEventListener('click',function(){ if(!(val('l2_pred_0')&&val('l2_pred_1')&&val('l2_pred_2'))){ A.toast('Predict all three first.'); return; } A.set('__l2_read',1); });
+  function tooth(){ var m=val('l2_sum_tooth').replace(/,/g,'').match(/\d+/); return m&&+m[0]===20; }
+  $('l2_sum_tooth').addEventListener('change',function(){ S.__l2_set_tooth=1; if(val('l2_sum_tooth')&&!tooth()) A.bump('__l2_miss'); A.save(); update(); });
+
+  /* ---------- records and tags ---------- */
+  var RECS=[
+    {n:1,name:'The king\'s stone: its opening and closing',short:'Stone: opening and closing',place:'on the stone in the temple court'},
+    {n:2,name:'The king\'s stone: the laws on injuries',short:'Stone: injury laws',place:'on the stone in the temple court'},
+    {n:3,name:'The king\'s stone: the laws on debt and widows',short:'Stone: debt and widow laws',place:'on the stone in the temple court'},
+    {n:4,name:'Gimillum\'s loan tablet',short:'Loan tablet',place:'in Iltani\'s chest'},
+    {n:5,name:'The sealed receipt',short:'Sealed receipt',place:'with the tablet keeper at the gate'}
+  ];
+  var KINDS=['a list','a receipt','a law code','a loan agreement','a king\'s statement about himself','a poem or song','a letter','something else'];
+  document.querySelectorAll('[data-tag]').forEach(function(t){
+    var n=t.getAttribute('data-tag'), rc=RECS[n-1], o='<option value="">choose</option>'; KINDS.forEach(function(k){ o+='<option>'+k+'</option>'; });
+    t.innerHTML='<h3>Field tag · Record '+n+' · '+rc.name+'</h3><p class="small">Tag it as the thing it is here in Babylon, '+rc.place+'.</p>'+
+      '<label for="l2_r'+n+'_what">What kind of thing is it?</label><select id="l2_r'+n+'_what" data-key="l2_r'+n+'_what">'+o+'</select>'+
+      '<label for="l2_r'+n+'_who">Who made it, and what did they want from it?</label><textarea class="short" id="l2_r'+n+'_who" data-key="l2_r'+n+'_who"></textarea>'+
+      '<label for="l2_r'+n+'_out">Who is missing from it, or what does it not say?</label><textarea class="short" id="l2_r'+n+'_out" data-key="l2_r'+n+'_out"></textarea>';
+  });
+  function tagOk(n){ return val('l2_r'+n+'_what')&&val('l2_r'+n+'_who').length>=12&&val('l2_r'+n+'_out').length>=12; }
+
+  /* ---------- Iltani ---------- */
+  var EXP=[
+    ['loan','Read the tablet Gimillum is holding',null,'<div class="tabtext">1 mina of silver.\nGimillum the merchant has lent it to Ibni-Marduk the merchant.\nTo be paid back at the harvest.\nBefore four witnesses. Month and year written. Seals of both men.</div><p>Nobody says this tablet is false. Ibni-Marduk did borrow the silver. Iltani keeps a copy of it in her chest. The question is what happened afterward.</p>'],
+    ['ask','Ask Iltani what she remembers',null,'<p>"He paid it. I counted the silver out myself the night before. Gimillum pressed his seal on a tablet to say so, in front of witnesses. My husband would not keep it in the house because the roof leaks. He left it with the tablet keeper at the gate." She looks at Gimillum. "He knows all this. He thinks it drowned with my husband."</p><p>That is her memory against his. You have seen how that goes.</p>'],
+    ['debt','Go back to the stone and read what it says about debt',null,'<div class="law"><b>Laws 104 and 105</b>When silver changes hands between a merchant and his agent, the one who pays must take a sealed receipt. If he is careless and takes no receipt, the silver is not counted as paid.</div><div class="law"><b>Law 117</b>If a man cannot pay a debt and gives his wife, his son, or his daughter to work it off, they work three years in the house of the man who holds them. In the fourth year they go free.</div><p>So the stone is plain about two things. Without a sealed receipt, a payment did not happen. And a debt can be paid with a person, for three years.</p>'],
+    ['widow','Read what the stone says about widows',null,'<div class="law"><b>Law 171</b>A widow takes back what she brought to the marriage, and the gift her husband gave her in writing. She may live in her husband\'s house as long as she lives. She may not sell it. After her it belongs to her children.</div><div class="law"><b>From the closing</b>I set up these laws so that the strong should not harm the weak, and to see that the widow and the orphan get justice.</div><p>The stone speaks of her sons and of her right to stay. It does not say what happens when a creditor arrives with a tablet.</p>'],
+    ['gate','Go to the gate and find the tablet keeper','ask','<p>An old man named Sin-eribam sits in a niche at the city gate with baskets of other people\'s tablets. He remembers Ibni-Marduk. He hunts through a basket and comes up with a small tablet still wrapped in a strip of cloth.</p><div class="tabtext">Gimillum has received 1 mina of silver from Ibni-Marduk.\nHis claim is satisfied. He will not raise it again.\nBefore three witnesses. Seal of Gimillum.</div><p>It is Gimillum\'s own seal. His own cylinder rolled it into the clay.</p>'],
+    ['wren','Look inside the lid of Iltani\'s chest',null,'<p>Tucked into the lid is a scrap of cloth with the Archive\'s mark and one word: WREN. Under it, scratched small: "They sent me for the stone. I stayed for the widow. Guess which one the Archive wrote down."</p>']
+  ];
+  var eh=''; EXP.forEach(function(x){ eh+='<button type="button" class="opt" data-exp="'+x[0]+'">'+x[1]+'</button>'; }); $('explore').innerHTML=eh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-exp]'); if(!b) return; var k=b.getAttribute('data-exp'), x=EXP.filter(function(q){ return q[0]===k; })[0]; if(x[2]&&!S['__l2_x_'+x[2]]){ A.toast('You do not know there is anything at the gate yet. Talk to Iltani.'); return; } A.set('__l2_x_'+k,1); });
+  var DEC=[
+    ['took','Take the receipt for the Archive','It is exactly the kind of record you were sent for, and it is the only one.'],
+    ['copied','Press a copy for the Archive, and carry the real one to Iltani','Your copy will have no seal on it. Hers will.'],
+    ['left','Leave it with the keeper and tell Iltani where it is','You carry nothing. She has to come for it herself, and Gimillum\'s men are watching her door.']
+  ];
+  var dh=''; DEC.forEach(function(x){ dh+='<button type="button" class="opt" data-dec="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>'; }); $('decide').innerHTML=dh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-dec]'); if(b) A.set('l2_receipt',b.getAttribute('data-dec')); });
+  function outcomeHtml(){
+    var d=val('l2_receipt'); if(!d) return '';
+    if(d==='took') return '<div class="found"><p><strong>What happens.</strong> You wrap it and put it in your satchel. Sin-eribam shrugs. People collect their tablets all the time. The Archive will have the real thing, with Gimillum\'s seal on it, for as long as the Archive stands.</p><p>Iltani goes before the judges in three days with her memory and nothing else.</p></div>';
+    if(d==='copied') return '<div class="found"><p><strong>What happens.</strong> You press the words into your own clay, sign for sign. Then you carry the real tablet through the back streets and put it in Iltani\'s hands. She does not ask who you are. She holds it against her chest with both arms.</p><p>The Archive gets a copy with no seal. A Chair can read it. A judge would not take it.</p></div>';
+    return '<div class="found"><p><strong>What happens.</strong> You leave it in the basket and tell Iltani where to find it. She thanks you and looks at the two men leaning on the wall across the street.</p><p>The Archive gets nothing from the gate. Whether she reaches it before Gimillum works out where it is, you will not be here to see.</p></div>';
+  }
+
+  /* ---------- satchel ---------- */
+  function avail(){ return RECS.filter(function(r){ return r.n!==5||val('l2_receipt')!=='left'; }).map(function(r){ return String(r.n); }); }
+  function carry(){ return (val('l2_carry')?val('l2_carry').split(','):[]).filter(Boolean); }
+  var sh=''; RECS.forEach(function(r){ sh+='<button type="button" class="satc" data-sat="'+r.n+'"><b>Record '+r.n+'</b><span data-satname="'+r.n+'">'+r.short+'</span></button>'; }); $('sat').innerHTML=sh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-sat]'); if(!b) return; var n=b.getAttribute('data-sat'), c=carry(), i=c.indexOf(n);
+    if(avail().indexOf(n)<0){ A.toast('You left that one at the gate.'); return; }
+    if(i>=0) c.splice(i,1); else { if(c.length>=3){ A.toast('The satchel is full. Take one out first.'); return; } c.push(n); } A.set('l2_carry',c.sort().join(',')); });
+
+  /* ---------- calls and reveal ---------- */
+  var CALLS=[
+    {id:'1',name:'The king\'s stone: its opening and closing',real:true},
+    {id:'2',name:'The laws on injuries',real:true},
+    {id:'3',name:'The laws on debt and widows',real:true},
+    {id:'4',name:'Gimillum\'s loan tablet',real:false},
+    {id:'5',name:'The sealed receipt',real:false},
+    {id:'6',name:'The lines from Exodus',real:true}
+  ];
+  var gh=''; CALLS.forEach(function(r){ gh+='<div style="border-top:1px dashed #26385a;padding:.6rem 0"><strong>'+r.name+'</strong><div class="gbtn" data-g="'+r.id+'"><button type="button" class="lens" data-gv="real">real</button><button type="button" class="lens" data-gv="rendered">rendered</button></div></div>'; }); $('guesses').innerHTML=gh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-gv]'); if(b){ if(S.__l2_revealed){ A.toast('The reveal is open. Your calls are locked.'); return; } A.set('l2_g'+b.parentNode.getAttribute('data-g'),b.getAttribute('data-gv')); } });
+  function gscore(){ var c=0; CALLS.forEach(function(t){ if(val('l2_g'+t.id)===(t.real?'real':'rendered')) c++; }); return c; }
+  var TRUTH={
+    '1':'Real. The stone exists. It is black basalt, 2.25 meters tall, and it stands in the Louvre in Paris. The picture at the top shows Hammurabi before Shamash, the sun god and god of justice. The four lines you read are from its opening and its closing, in plainer words. In the closing the king says he set his laws up in Babylon. The stone that survives was carried off as war plunder about six hundred years later by a king of Elam, and French diggers found it at Susa, in Iran, in the winter of 1901 to 1902. Scholars think that stone first stood in the city of Sippar. Whether another copy stood in the court where you saw it is not known. We put one there.',
+    '2':'Real. Laws 196 to 201 are on the stone and say what you read: an eye for an eye between men of rank, silver for a commoner, half the slave\'s price for a slave. This is where "an eye for an eye" comes from. It was never the whole rule, even on the day it was cut.',
+    '3':'Real. Laws 104, 105, 117, and 171 are on the stone and say what you read, in plainer words. So does the closing line about the widow and the orphan.',
+    '4':'Rendered. Iltani, Ibni-Marduk, and Gimillum never lived. Loan tablets like this one did exist in Babylon, with the amount, the witnesses, and the seals.',
+    '5':'Rendered. So was Sin-eribam the tablet keeper. The rule behind it is real: laws 104 and 105 say a payment without a sealed receipt does not count. That is why the whole case turned on one small tablet.',
+    '6':'Real as a text. Those three lines are in the book of Exodus, in the King James Version, an English translation made in 1611. The agent who "brought it home" was rendered. Exodus was written down centuries after Hammurabi, by people who had their own God, their own story, and no king named in those laws.'
+  };
+  var LINKS={'1':[['The Code of Hammurabi at the Louvre','https://www.louvre.fr/en/the-code-of-hammurabi'],['Code of Hammurabi (Wikipedia)','https://en.wikipedia.org/wiki/Code_of_Hammurabi']],'2':[['The full text in English, translated by L. W. King (Yale)','https://avalon.law.yale.edu/ancient/hamcode.asp']]};
+
+  /* ---------- navigation ---------- */
+  var ORDER=['b0','b1','b2','b3','b4','b5','b6'], cur='b0';
+  function missing(id){
+    var m=[];
+    if(id==='b1'){ if(scans()<3) m.push('Scan all three points on the stone.'); ['s1','s2','s3'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right line.'); }); if(!tagOk(1)) m.push('Finish the field tag.'); if(val('l2_bill1').length<20) m.push('Answer the bill.'); }
+    if(id==='b2'){ if(!S.__l2_read) m.push('Predict, then read the stone.'); else { ['e1','e2','e3'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right law.'); }); if(!tooth()) m.push('The sum is not right yet.'); if(!tagOk(2)) m.push('Finish the field tag.'); if(val('l2_bill2').length<20) m.push('Answer the bill.'); } }
+    if(id==='b3'){ ['loan','ask','debt','widow','gate'].forEach(function(k){ if(!S['__l2_x_'+k]) m.push('There is more to look into.'); }); if(!val('l2_receipt')) m.push('Decide what to do with the receipt.'); if(val('l2_receipt_why').length<15) m.push('Say why.'); [3,4,5].forEach(function(n){ if(!tagOk(n)) m.push('Finish the field tag on Record '+n+'.'); }); if(val('l2_bill3').length<20) m.push('Answer the bill.'); }
+    if(id==='b4'){ if(carry().length!==3) m.push('Put three records in the satchel.'); if(val('l2_carry_why').length<20) m.push('Say why.'); }
+    if(id==='b5'){ if(!pkOk('x1')||!pkOk('x2')) m.push('Answer the two questions about the three codes.'); if(val('l2_three').length<40) m.push('Write what is the same and what is different.'); if(val('l2_exodus_who').length<20) m.push('Source the Exodus text.'); for(var i=0;i<CALLS.length;i++) if(!val('l2_g'+CALLS[i].id)){ m.push('Call all six real or rendered.'); break; } if(val('l2_guess_why').length<20) m.push('Say what you are going by.'); }
+    if(id==='b6'){ if(val('l2_missing').length<20) m.push('Answer the last question.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='b0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='b6'&&!S.__l2_revealed){ S.__l2_revealed=1; S.__l2_done=1; S.__records=(S.__records||[]).filter(function(r){ return r.indexOf('l2_')!==0; }).concat(carry().map(function(n){ return 'l2_r'+n; })); A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__l2_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+
+  function update(){
+    Object.keys(PK).forEach(drawPk);
+    document.querySelectorAll('[data-spot]').forEach(function(h){ h.classList.toggle('done',!!S['__l2_scan_'+h.getAttribute('data-spot')]); });
+    $('lawsBox').style.display=S.__l2_read?'':'none'; $('readStone').style.display=S.__l2_read?'none':'';
+    if(S.__l2_read){ var r=0; TRUE.forEach(function(t,ix){ if(+val('l2_pred_'+ix)===t&&val('l2_pred_'+ix)!=='') r++; }); $('predOut').textContent='You predicted '+r+' of the 3 before you read it.'; }
+    var hadUr=(val('l1_carry')||'').split(',').indexOf('3')>=0;
+    $('urBox').innerHTML='<span class="sig">Scanner · from your Archive</span>'+(hadUr?'<p>You carried the king\'s laws home from Ur. They said a limb smashed with a club cost one mina of silver. In the lines you read, it did not matter who the injured man was. Three hundred years later, the stone in front of you asks who he is first.</p>':'<p>The Archive has nothing from Ur to put beside this. You left the king\'s laws there.</p>');
+    var c1=document.querySelector('[data-chk="tooth"]'), ok=tooth(), has=val('l2_sum_tooth')&&S.__l2_set_tooth; c1.className='chip'+(ok?' ok':(has?' bad':'')); c1.textContent=ok?'right':(has?'not yet':'not checked');
+    document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('used',!!S['__l2_x_'+b.getAttribute('data-exp')]); });
+    var fb=''; EXP.forEach(function(x){ if(S['__l2_x_'+x[0]]) fb+='<div class="found">'+x[3]+'</div>'; }); $('foundBox').innerHTML=fb;
+    $('decideWrap').style.display=S.__l2_x_gate?'':'none';
+    document.querySelectorAll('[data-dec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-dec')===val('l2_receipt')); });
+    $('outcome').innerHTML=outcomeHtml();
+    var d=val('l2_receipt'), av=avail(), c=carry().filter(function(n){ return av.indexOf(n)>=0; }); if(c.join(',')!==carry().join(',')){ S.l2_carry=c.join(','); A.save(); }
+    document.querySelectorAll('[data-sat]').forEach(function(b){ var n=b.getAttribute('data-sat'); b.classList.toggle('sel',c.indexOf(n)>=0); b.style.opacity=av.indexOf(n)<0?.35:1; });
+    document.querySelector('[data-satname="5"]').textContent=d==='took'?'Sealed receipt, the real one':(d==='copied'?'Your copy of the receipt, no seal':'Sealed receipt (left at the gate)');
+    $('satCount').textContent='In the satchel: '+c.length+' of 3.';
+    $('satSay').textContent=d==='took'?'"Three. You have the real receipt in there if you want it. Think about what the next agent will need to argue, and what a judge will ask to see."':(d==='copied'?'"Three. Your copy of the receipt has no seal on it. I can still read a copy. Think about what the next agent will need to argue."':'"Three, out of four. You left the receipt at the gate, so the Archive will know it exists and will not know what it says. Choose from the rest."');
+    document.querySelectorAll('[data-g]').forEach(function(g){ var v=val('l2_g'+g.getAttribute('data-g')); g.querySelectorAll('[data-gv]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-gv')===v); }); });
+    var rh=''; CALLS.forEach(function(t){ var g=val('l2_g'+t.id), okk=g===(t.real?'real':'rendered'), took=c.indexOf(t.id)>=0;
+      rh+='<div class="rev"><p><span class="stamp2 '+(t.real?'real':'rend')+'">'+(t.real?'real':'rendered')+'</span><strong>'+t.name+'</strong></p><p class="you">You called it '+(g||'nothing')+': '+(okk?'correct':'not this time')+'.'+(t.id==='6'?'':(took?' In your satchel.':' Left in Babylon.'))+'</p><p>'+TRUTH[t.id]+'</p>'+(LINKS[t.id]?'<ul>'+LINKS[t.id].map(function(l){ return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'; }).join('')+'</ul>':'')+'</div>'; });
+    $('reveals').innerHTML=rh; $('revScore').textContent=gscore();
+    $('revSay').textContent=d==='took'?'"You brought me the real receipt. It is a fine record and it will sit in the vault for a very long time. Iltani stood in front of the judges without it. I want you to think about who the Archive was for, that afternoon. The rot began when nobody asked who was carrying the weight. We are not excused from that question."':(d==='copied'?'"You brought me a copy and gave her the one with the seal. The Archive is a little poorer and a woman still has her house. I would have done the same, and I will tell you something: Wren did the same, and it is not in Wren\'s file."':'"You brought me nothing from the gate. You left the one record that mattered where a frightened woman had to walk past two hired men to reach it. Sometimes carrying nothing is the careful choice. Ask yourself whether it was the kind one."');
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 2:</b> finish Leap 1 first.'; return '<b>Leap 2 · Babylon · agent.</b> Records tagged: '+[1,2,3,4,5].filter(tagOk).length+' of 5. Lines pointed to: '+Object.keys(PK).filter(pkOk).length+' of '+Object.keys(PK).length+'.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; }, DN={took:'Took the real receipt for the Archive',copied:'Made a copy for the Archive and carried the real one to Iltani',left:'Left it with the keeper and told Iltani'};
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 2: Babylon, agent half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n';
+    o+='## The king\'s stone\n**The bill: who paid for the stone, and who can use it?**\n'+b('l2_bill1')+'\n\n';
+    o+='## The price of an eye\n**My predictions before reading:** man of rank: '+(val('l2_pred_0')!==''?PEN[+val('l2_pred_0')]:'(none)')+' Commoner: '+(val('l2_pred_1')!==''?PEN[+val('l2_pred_1')]:'(none)')+' Slave: '+(val('l2_pred_2')!==''?PEN[+val('l2_pred_2')]:'(none)')+'\n**Fine for a commoner\'s tooth, in shekels:** '+b('l2_sum_tooth')+'\n**The bill: who is better off, and who pays?**\n'+b('l2_bill2')+'\n\n';
+    o+='## Iltani\'s house\n**Looked into:** '+(EXP.filter(function(x){ return S['__l2_x_'+x[0]]; }).map(function(x){ return x[1]; }).join('; ')||'nothing')+'\n**Decision on the receipt:** '+(DN[val('l2_receipt')]||'(none)')+'\n**Why:**\n'+b('l2_receipt_why')+'\n**The bill: if Gimillum wins:**\n'+b('l2_bill3')+'\n\n';
+    o+='## Field tags\n\n'; RECS.forEach(function(r){ o+='### Record '+r.n+': '+r.name+'\n**What kind of thing:** '+b('l2_r'+r.n+'_what')+'\n**Who made it, and what they wanted from it:**\n'+b('l2_r'+r.n+'_who')+'\n**Who is missing, or what it does not say:**\n'+b('l2_r'+r.n+'_out')+'\n\n'; });
+    o+='## The satchel\n**Carried home:** '+(carry().map(function(n){ return RECS[n-1].name; }).join('; ')||'(nothing)')+'\n**Left in Babylon:** '+(RECS.filter(function(r){ return carry().indexOf(String(r.n))<0; }).map(function(r){ return r.name; }).join('; '))+'\n**Why:**\n'+b('l2_carry_why')+'\n\n';
+    o+='## Three codes\n**What is the same in all three, and what is different:**\n'+b('l2_three')+'\n\n**Sourcing the Exodus text:**\n'+b('l2_exodus_who')+'\n\n';
+    o+='## Real or rendered\n'; CALLS.forEach(function(r){ o+='- '+r.name+': called '+b('l2_g'+r.id)+(S.__l2_revealed?' (it was '+(r.real?'real':'rendered')+')':'')+'\n'; });
+    o+='\n**What I went by this time:**\n'+b('l2_guess_why')+'\n\n**The strongest thing the Chair has, and what the Chair is missing:**\n'+b('l2_missing')+'\n\n';
+    o+='## What the console checked\n- Lines pointed to correctly: '+Object.keys(PK).filter(pkOk).length+' of '+Object.keys(PK).length+' (wrong picks and wrong sums: '+A.count('__l2_miss')+')\n- Real or rendered calls correct: '+(S.__l2_revealed?gscore()+' of 6':'not revealed yet')+'\n';
+    return {text:o,name:'archive_leap2_agent'};
+  });
+
+  A.bind(); A.onChange(update);
+  if(!S.__l1c_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l2_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='b0'; show(st); }
+});
+</script>
+</body>
+</html>
