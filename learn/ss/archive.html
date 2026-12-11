@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive</title>
-<!-- The Archive · console and briefing · v8 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<!-- The Archive · console and briefing · v9 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
 <link rel="stylesheet" href="archive.css">
 </head>
 <body>
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function score(){ return 100-Math.min(20,5*sumk('__miss_r'))-Math.min(20,5*sumk('__miss_d'))-Math.min(15,3*A.count('__pings'))-Math.min(10,2*A.count('__hints')); }
 
   var MISSIONS=[['b1','Check 1','Calibrate the leap drive','The four rivers, and how long ago'],['b2','Check 2','Train your scanner','The seven features, and who carried them'],['b3','Check 3','The Chair\'s desk','Six seals for any record'],['b4','Check 4','Open your Archive','The vault and its standing orders']];
-  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You go in as the agent. Then you guide the next agent from the Chair.','leap1.html','leap1chair.html','__l1_done','__l1c_done'],['Leap 2','Babylon, about 1750 BCE','Agent first, then the Chair','leap2.html','','__l2_done','__l2c_done'],['Leap 3','Egypt','Agent first, then the Chair'],['Leap 4','Mohenjo-daro, on the Indus','Agent first, then the Chair'],['Leap 5','Your own world','The Chair, with the full Archive']];
+  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You go in as the agent. Then you guide the next agent from the Chair.','leap1.html','leap1chair.html','__l1_done','__l1c_done'],['Leap 2','Babylon, about 1750 BCE','Agent first, then the Chair','leap2.html','leap2chair.html','__l2_done','__l2c_done'],['Leap 3','Egypt','Agent first, then the Chair'],['Leap 4','Mohenjo-daro, on the Indus','Agent first, then the Chair'],['Leap 5','Your own world','The Chair, with the full Archive']];
 
   function update(){
     var i, n;

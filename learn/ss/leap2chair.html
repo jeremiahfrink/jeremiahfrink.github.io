@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 2 · The Chair</title>
+<!-- The Archive · Leap 2, Chair half · v1 (Dec 11, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l2c_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .rec{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.2rem 1rem 1rem;margin:1rem 0}
+  .rec h3{margin-top:.9rem}
+  .facts{border-left:4px solid var(--amber);background:#1a1508;border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0;font-size:.97rem}
+  .facts .sig{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.2rem}
+  .mine{border-left:4px solid var(--line2);padding:.2rem .9rem;margin:.6rem 0;color:var(--muted);font-size:.95rem}
+  .mine b{color:var(--ink)}
+  .turn{border:1px solid var(--line2);border-radius:6px;margin:1.2rem 0;overflow:hidden}
+  .turn-head{background:#070d17;border-bottom:1px solid var(--line);padding:.45rem .9rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
+  .turn-body{padding:.4rem 1rem 1rem}
+  .msg{background:#10202a;border:1px solid #1f5560;border-radius:10px 10px 10px 2px;padding:.7rem .9rem;margin:.7rem 3rem .7rem 0}
+  .msg .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .msg p{margin:.3rem 0}
+  .msg.reply{border-color:var(--amber-d);background:#1d1808}.msg.reply .who{color:var(--amber)}
+  .delta{font-family:var(--mono);font-size:.82rem;margin:.4rem 0}.delta.up{color:var(--green)}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+  .pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .2rem}
+  .opts{display:flex;flex-direction:column;gap:.4rem;margin:.4rem 0}
+  .opt{font-family:var(--sans);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .opt,.sent .lens{cursor:default;opacity:.75}.sent .opt.sel,.sent .lens.sel{opacity:1}
+  .shelf{position:sticky;top:5.2rem;border:1px solid var(--line2);border-radius:6px;background:#0c1626;padding:.6rem .8rem;max-height:calc(100vh - 6.5rem);overflow:auto;font-size:.92rem}
+  .shelf h3{margin-top:.2rem}
+  .shelf details{border-top:1px dashed var(--line);padding:.4rem 0}.shelf summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
+  @media(max-width:900px){.two{grid-template-columns:1fr}.shelf{position:static;max-height:none}}
+  details.temple{border:1px dashed var(--line2);border-radius:6px;padding:.5rem .8rem;margin:.7rem 0;background:#0b1422}
+  details.temple summary{cursor:pointer;color:var(--amber);font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
+  .ending{border:1px solid var(--amber-d);border-radius:6px;background:#151008;padding:1rem 1.1rem;margin:1rem 0}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber);line-height:1}
+  pre.packet{white-space:pre-wrap;background:#070d17;border:1px solid var(--line);border-radius:6px;padding:.8rem;font-size:.82rem;max-height:14rem;overflow:auto;color:var(--muted)}
+  .lines{border:1px solid var(--line2);border-radius:6px;background:#0b1422;padding:.5rem .7rem;margin:.5rem 0}
+  .lines .qq{font-weight:600;margin:.1rem 0 .4rem}
+  .lines .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#131f33;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.4rem .65rem;margin:.28rem 0;cursor:pointer}
+  .lines .ln:hover{border-color:var(--teal)}.lines .ln.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .lines .ln{cursor:default;opacity:.7}.sent .lines .ln.sel{opacity:1}
+</style>
+</head>
+<body>
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="eyebrow">Leap 2 · Babylon · the Chair</div>
+  <h2>The Chair is not ready for you</h2>
+  <div class="panel"><p>You take the Chair after you have been to Babylon yourself. Finish the agent half of Leap 2 first.</p></div>
+  <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+</section>
+
+<section class="screen" id="c0">
+  <div class="eyebrow">Leap 2 · Chair half · about 50 minutes</div>
+  <h2>Babylon, about 1750 BCE: the Chair</h2>
+  <div class="now"><strong>What to do now:</strong> read how this sitting works. Then unpack your satchel.</div>
+  <div class="say"><span class="who" data-chair></span>
+    <p>"Iltani goes before the judges today. Three of them sit in the city gate, and Gimillum will be there with his tablet. You cannot go back to Babylon, so Tamsin is going. She will stand beside Iltani as a cousin from another city and speak for her."</p>
+    <p>"Tamsin is more careful than she was in Ur. She is still sure she knows things she does not. Listen for it."</p>
+    <p>"<strong>First you unpack</strong> the three records you carried home and set their seals."</p>
+    <p>"<strong>Then you take the line.</strong> She will bring you four problems from the hearing. For each one you choose a record, and then you do something new: <strong>you click the exact line in that record that backs up what you are telling her.</strong> Tamsin is going to read that line out loud to three judges. If the line does not say what you told her it says, they will hear that."</p>
+    <p>"A case like this is won with the plain records as much as the grand ones. If you find you left something in Babylon that you need, the Sunken Temple is still under us. It still costs."</p>
+  </div>
+  <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="c1" type="button">Unpack the satchel</button></div>
+</section>
+
+<section class="screen" id="c1">
+  <div class="eyebrow">The Archive · the Chair's desk</div>
+  <h2>Unpack the satchel</h2>
+  <div class="now"><strong>What to do now:</strong> each record you carried home from Babylon is on the desk with your field tag. Read what the Archive found out, then answer the questions under it. Copy each finished entry into your Archive doc.</div>
+  <p>Answer for the record as it stood in Babylon. If the amber box says a record was rendered, source the real kind of record it stands for.</p>
+  <div id="unpack"></div>
+  <div class="btns"><button class="btn ghost" data-go="c0" type="button">Back</button><button class="btn" data-go="c2" type="button">Take the line</button><span class="need" data-need="c1"></span></div>
+</section>
+
+<section class="screen" id="c2">
+  <div class="eyebrow">The Archive · the Chair · line open to Babylon</div>
+  <h2>The hearing at the gate</h2>
+  <div class="now"><strong>What to do now:</strong> answer Tamsin one problem at a time. Read her message. Choose a record. Click the line in it that backs you up. Write your three parts. Choose what you are telling her to do. Then send it. You cannot take a message back.</div>
+  <div class="two">
+    <div id="turns"></div>
+    <aside class="shelf" id="shelf" aria-label="Your Archive"></aside>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="c1" type="button">Back to the desk</button><button class="btn amber" data-go="c3" type="button">Hear the judges</button><span class="need" data-need="c2"></span></div>
+</section>
+
+<section class="screen" id="c3">
+  <div class="eyebrow">Orrath · the Archive · Tamsin is home</div>
+  <h2>What the judges decided</h2>
+  <div class="now"><strong>What to do now:</strong> read how the hearing ended and what was real behind it. Answer the question about cost. Then write your second Technology Ledger entry and file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="endTrust">0</span></div><div class="small mono">Tamsin's trust in the line, out of 100</div></div>
+  <div class="ending" id="ending"></div>
+  <div id="tally" class="tally"></div>
+
+  <h3>What was real behind the hearing</h3>
+  <div class="panel">
+    <p>Iltani, Gimillum, the three judges, the porter, and the hearing itself were rendered. So was the Sunken Temple. What the stone says was real, and every ruling in the hearing followed it.</p>
+    <ul>
+      <li><strong>The loan tablet.</strong> A tablet sealed by both men before witnesses was strong proof in Babylon. Attacking a true record does not help a true case.</li>
+      <li><strong>The receipt.</strong> The stone really does say that a payment with no sealed receipt is not counted. A grand law decided nothing here until a small plain tablet was put beside it.</li>
+      <li><strong>The boy.</strong> The stone really does let a debt be paid with a wife or a child, and really does limit it to three years. The same line that protected Iddin is the line that allowed him to be taken.</li>
+      <li><strong>The porter.</strong> The stone really does set half a slave's price for a slave's eye. It does not say the silver goes to the slave.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <label for="l2c_cost">Think about the porter and about Iddin. In both cases the law was followed exactly. Who paid anyway, and what did they pay with? Two or three sentences.</label>
+    <textarea id="l2c_cost" data-key="l2c_cost"></textarea>
+    <label for="l2c_plain">You carried the three records from the king's stone and left the two plain tablets, because the laws seemed like the most perfect record. After this hearing, which kind of record did Iltani need most, and why? Two sentences.</label>
+    <textarea class="short" id="l2c_plain" data-key="l2c_plain"></textarea>
+  </div>
+
+  <h3>Your Technology Ledger, entry 2: written law</h3>
+  <p>Your first entry was writing. This one is what Ur and Babylon did with it: they wrote the rules down where people could see them. Same three questions.</p>
+  <div class="panel">
+    <label for="l2c_led_solves">What problem did a written law code solve? Use one thing from the hearing as your example. Two sentences.</label>
+    <textarea class="short" id="l2c_led_solves" data-key="l2c_led_solves"></textarea>
+    <label for="l2c_led_costs">What did it cost, and who paid? Think about what the stone wrote down about a man of rank, a commoner, and a slave. Two sentences.</label>
+    <textarea class="short" id="l2c_led_costs" data-key="l2c_led_costs"></textarea>
+    <label for="l2c_led_believed">The stone says any wronged man can come and have it read to him. Who could really use it, and who needed someone else to use it for them? Two sentences.</label>
+    <textarea class="short" id="l2c_led_believed" data-key="l2c_led_believed"></textarea>
+  </div>
+
+  <p><strong>Next:</strong> Egypt, where the thing the king builds is not a law. It is a mountain of stone.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="c3"></span><button class="btn ghost" id="resetBtn" type="button" style="display:none">Reset the Chair half (testing only)</button></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 2, Chair half · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+  var rcpt=val('l2_receipt')||'copied';
+
+  /* ---------- records ---------- */
+  var REC={
+    b1:{name:'The king\'s stone: its opening and closing',short:'Stone: opening and closing',facts:'Real. Cut into a black stone taller than a man, in the king\'s own voice, about 1750 BCE. The picture at the top shows Hammurabi before Shamash, the god of justice. Most people in Babylon could not read it.',
+      lines:['The great gods named me, Hammurabi, to make justice appear in the land.','I was sent to destroy the wicked, so that the strong should not harm the weak.','Let any wronged man who has a case come before my image. Let him have my stone read to him.','I am Hammurabi, the king of justice. My words are well chosen and my deeds have no equal.','I set up these laws to see that the widow and the orphan get justice.']},
+    b2:{name:'The king\'s stone: the laws on injuries',short:'Stone: injury laws',facts:'Real. Laws 196 to 201 on the stone. The penalty depends on who was hurt: a man of rank, a commoner, or a slave.',
+      lines:['Law 196: If a man puts out the eye of another man of rank, his own eye shall be put out.','Law 198: If he puts out the eye of a commoner, he shall pay one mina of silver.','Law 199: If he puts out the eye of another man\'s slave, he shall pay half the slave\'s price.','Law 201: If he knocks out the tooth of a commoner, he shall pay one third of a mina of silver.']},
+    b3:{name:'The king\'s stone: the laws on debt and widows',short:'Stone: debt and widow laws',facts:'Real. Laws 104, 105, 117, and 171 on the stone.',
+      lines:['Laws 104 and 105: One who pays silver must take a sealed receipt. If he takes no receipt, the silver is not counted as paid.','Law 117: A wife, son, or daughter given over for a debt works three years. In the fourth year they go free.','Law 171: A widow may live in her husband\'s house as long as she lives. She may not sell it.']},
+    b4:{name:'Gimillum\'s loan tablet',short:'Loan tablet',facts:'Rendered, standing for a real kind of record. Both men made it together on the day the silver was lent, in front of witnesses, long before anyone died. Nobody disputes it.',
+      lines:['1 mina of silver. Gimillum has lent it to Ibni-Marduk.','To be paid back at the harvest.','Before four witnesses. Seals of both men.']},
+    b5:{name:'The sealed receipt',short:rcpt==='took'?'Sealed receipt, the real one':'Your copy of the receipt',facts:'Rendered, standing for a real kind of record. Gimillum made it when he was paid back: it is his own statement, under his own seal, that he got his silver. It is a receipt for one mina of silver. It has nothing to do with the house.',
+      lines:['Gimillum has received 1 mina of silver from Ibni-Marduk.','His claim is satisfied. He will not raise it again.','Before three witnesses. Seal of Gimillum.']},
+    u0:{name:'Record 001: Gilgamesh, first lines',short:'Gilgamesh, first lines',facts:'A poem about a king of Uruk, written down long after he would have lived.',lines:[]},
+    u1:{name:'Ur: the ration list',short:'Ur: ration list',facts:'A storehouse list from Ur, three hundred years before this hearing.',lines:[]},
+    u2:{name:'Ur: Dada\'s delivery tablet',short:'Ur: delivery tablet',facts:'A receipt from Ur, three hundred years before this hearing.',lines:[]},
+    u3:{name:'Ur: the king\'s laws',short:'Ur: king\'s laws',facts:'The laws of Ur-Nammu. A smashed limb cost one mina of silver. Ur\'s kingdom ended long before Hammurabi.',lines:[]},
+    u4:{name:'Ur: the cut shell',short:'Ur: cut shell',facts:'An oracle bone from Shang China, left in Ur by Agent Wren.',lines:[]},
+    u5:{name:'Ur: your note of the flood song',short:'Ur: flood song note',facts:'Your note of a song heard on the levee at Ur.',lines:[]}
+  };
+  function carry(){ var c=(val('l2_carry')?val('l2_carry').split(','):[]).filter(Boolean).map(function(n){ return 'b'+n; }); if(!c.length&&A.unlocked) c=['b1','b2','b3']; return c; }
+  function held(){ var u=(val('l1_carry')?val('l1_carry').split(','):[]).filter(Boolean).map(function(n){ return 'u'+n; }); return carry().concat(['u0']).concat(u); }
+  var SEALS=[['when','When and where was it made?',10],['for','Who was it made for? Think about who could actually read it or use it.',10],['believe','What does the maker want you to believe?',15],['use','What can this record tell the Chair, and what is it useless for? Every record is useless for something.',25]];
+  function recOk(k){ return SEALS.every(function(s){ return val('l2c_'+k+'_'+s[0]).length>=s[2]; }); }
+  function buildUnpack(){
+    var h='';
+    carry().forEach(function(k){ var n=k.slice(1);
+      h+='<div class="rec"><h3>'+REC[k].name+'</h3>'+
+        '<div class="mine"><b>Your field tag from Babylon.</b> Kind of thing: '+esc(val('l2_r'+n+'_what')||'(blank)')+'. Who made it, and what they wanted: '+esc(val('l2_r'+n+'_who')||'(blank)')+'</div>'+
+        '<div class="facts"><span class="sig">What the Archive found out</span>'+REC[k].facts+'</div>';
+      SEALS.forEach(function(s){ h+='<label for="l2c_'+k+'_'+s[0]+'">'+s[1]+'</label><textarea class="short" id="l2c_'+k+'_'+s[0]+'" data-key="l2c_'+k+'_'+s[0]+'"></textarea>'; });
+      h+='<label for="l2c_out'+k+'">Who is missing from it, or what does it not say? Your answer from Babylon is in the box. Make it better. Name actual people.</label><textarea class="short" id="l2c_out'+k+'" data-key="l2_r'+n+'_out"></textarea>';
+      h+='<div class="btns" style="margin:.8rem 0 0"><button class="btn ghost" type="button" data-copy="'+k+'">Copy this entry for your Archive doc</button></div></div>';
+    });
+    $('unpack').innerHTML=h;
+  }
+  function entryText(k){ var n=k.slice(1); return 'Record: '+REC[k].name+'\nBrought back from: Babylon, Leap 2\nWhat is it: '+val('l2_r'+n+'_what')+'\nWho made it, and what they wanted: '+val('l2_r'+n+'_who')+'\nWhen and where: '+val('l2c_'+k+'_when')+'\nWho was it for: '+val('l2c_'+k+'_for')+'\nWhat the maker wants me to believe: '+val('l2c_'+k+'_believe')+'\nWho is missing: '+val('l2_r'+n+'_out')+'\nWhat it can tell the Chair: '+val('l2c_'+k+'_use')+'\n'; }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-copy]'); if(b) A.copyText(entryText(b.getAttribute('data-copy')),'Entry copied. Paste it into your Archive doc.'); });
+
+  /* ---------- the four problems ---------- */
+  var P2MSG={copied:'They want proof it was paid back. Iltani is holding the little sealed tablet you sent her, wrapped in her shawl. But she is so honest, Chair. Anyone can see it. A tablet is cold. I think we let her simply tell them, from the heart, and a widow\'s word will move them. Yes?',took:'They want proof it was paid back. Iltani has nothing in her hands. She says there was a sealed receipt at the gate, and when her boy went for it this morning it was gone. Somebody took it. But she is so honest, Chair. I think we let her simply tell them, from the heart. Yes?',left:'They want proof it was paid back. Iltani says the receipt is still with the tablet keeper at the gate. Gimillum\'s men have stood outside her door for three days and she has not dared go for it. But she is so honest, Chair. I think we skip the tablet and let her simply tell them, from the heart. Yes?'};
+  var P2ACT={copied:'Tell her to put the sealed receipt in the judges\' hands and point to Gimillum\'s own seal.',took:'Tell her to ask the judges to call the three witnesses who watched Gimillum seal a receipt.',left:'Tell her to ask the judges to send to the tablet keeper at the gate for the receipt, right now.'};
+  var P2REP={copied:'I unwrapped it and put it in the oldest judge\'s hand. He read it out: received, one mina, claim satisfied. Then he held its seal up next to the seal on Gimillum\'s own loan tablet. The same cylinder made both. Gimillum said nothing at all. The debt is gone, Chair, by his own seal.',took:'The judges sent for the witnesses. One is dead and one is trading upriver. The third came, an old man, and said yes, he saw a seal rolled, he thinks it was for silver, it was a long time ago. The judges frowned. Without the tablet itself they will only half believe it. Chair, where did that receipt go?',left:'The judges sent a runner to the gate. He came back with the keeper himself and the tablet. Same seal as the loan. The debt is gone. Gimillum\'s men were only watching her door.'};
+  var TURNS=[
+    {n:1,title:'Gimillum\'s tablet',fits:{b4:[0,2]},half:{b5:[0,1,2]},
+     msg:['Chair, it is Tamsin. Babylon this time. I am standing beside Iltani as her cousin from Sippar, and three judges are sitting in the city gate.','Gimillum has just handed them a tablet. It says her husband borrowed a mina of silver from him. I am going to shout that it is a forgery. He is a liar, so his tablet must be a lie. Yes?'],
+     acts:['Tell her yes: call the tablet a forgery.','Tell her the loan tablet is true and to say so. The question for the judges is what happened after it was written.','Tell her to say nothing and let Iltani answer.'],pts:[-10,15,0],
+     rep:['I called it a forgery. Gimillum smiled and held it up. Both seals, four witnesses, and two of the witnesses were sitting right there. Now the judges think we are the ones who lie.','I said it straight out: he borrowed it, the tablet is true, nobody here denies it. The oldest judge nodded. Gimillum looked annoyed. He wanted us to fight that tablet, because that is the one fight he wins. Now they are asking what happened next.','I kept quiet. Iltani said "he paid it" in a small voice, and nobody asked her anything else.'],
+     own:'I shouted forgery. Two of the four witnesses were sitting right there. The judges think we are liars now, and we had not even started.'},
+    {n:2,title:'Proof of payment',fits:{b3:[0],b5:[0,1,2]},half:{},
+     msg:[P2MSG[rcpt]],
+     acts:['Tell her to let Iltani swear to it. A widow\'s word is enough.',P2ACT[rcpt],'Tell her to call Gimillum a liar in front of everyone.'],pts:[-5,15,-10],
+     rep:['She told them, and she cried, and they were kind about it. Then the oldest judge said the stone is plain: a payment with no sealed receipt is no payment. You had that line in front of you, Chair.',P2REP[rcpt],'I called him a liar. He asked the judges to fine me for it, and they are thinking it over.'],
+     own:'I let her tell it from the heart. They were kind. Then they said a payment with no sealed receipt is no payment, and that was that.'},
+    {n:3,title:'The boy and the house',fits:{b3:[1,2]},half:{b1:[4,1]},
+     msg:['Gimillum is not finished. He says that whatever happens with the silver, her husband owed him other things, and he will take the boy Iddin to work them off for as long as it takes. And he wants her out of the house.','I am going to tell the judges the king\'s law forbids taking a child for a debt at all. It must say that. Yes?'],
+     acts:['Tell her yes: say the law forbids taking a child for a debt.','Tell her the law allows it, but only for three years, and that a widow may live in her husband\'s house for life. Hold the judges to both.','Tell her to offer Gimillum the boy for one year, to make him go away.'],pts:[-10,15,-10],
+     rep:['I said the law forbids it. The youngest judge recited the line back to me: three years, free in the fourth. It does not forbid it. It allows it. Now they do not believe anything I say about the stone.','I said it the way you gave it to me: three years and free in the fourth, and the house is hers to live in as long as she lives. The judges agreed that is what the stone says. So he cannot have the boy forever, and he cannot put her in the street. But Chair, the law I just won with is the same law that lets a child be taken at all.','I offered him the boy for a year. Iltani looked at me as if I had sold him myself. I think I did.'],
+     own:'I told them the law forbids taking a child. A judge recited it back to me. It allows three years. I did not know that, and now they know I did not.'},
+    {n:4,title:'The porter\'s eye',fits:{b2:[2]},half:{},
+     msg:['One more thing, and it happened fast. One of Gimillum\'s men shoved Iltani\'s porter on the steps, and the old man has lost the sight of an eye. He is her slave. He has been with the family thirty years.','Chair, this is the one I know. An eye for an eye. I am going to demand that man\'s eye. Yes?'],
+     acts:['Tell her yes: demand the man\'s eye.','Tell her the stone sets half the slave\'s price for a slave\'s eye, and to ask the judges for that.','Tell her to let it go.'],pts:[-10,15,-10],
+     rep:['I demanded his eye. The judges nearly laughed. An eye for an eye is for men of rank, they said. For a slave it is silver. I keep getting that line wrong, and you had it right there.','I asked for half his price, as the stone says. The judges set it at ten shekels and Gimillum\'s man paid on the spot. He paid it to Iltani. The porter stood there with a cloth over his face while the silver went past him. Nobody asked him anything. I did what the law says, Chair. I do not feel good about it.','I let it go. Iltani did not. She asked the judges herself, and she knew the law better than I did.'],
+     own:'I demanded his eye. The judges nearly laughed. An eye for an eye is for men of rank. For a slave it is silver, and I did not know how much or to whom.'}
+  ];
+  var HALLS=['The drowned hall','The stair of lamps','The sealed niche'];
+  var EMPTY=['Shelves of clay gone soft as bread. Whatever was written here, the water has it now.','Lamp brackets all the way down, and nothing on the ledges but silt and one broken stylus.','The seal on the niche is whole. Inside is an empty basket and a tag with a name you cannot read.'];
+  var TEMPLE={
+    1:{at:1,name:'Temple fragment: a Chair\'s note on loans',lines:['A loan tablet sealed by both men in front of witnesses is a true tablet.','Do not attack it. Ask what happened after it was written.'],right:[0,1]},
+    2:{at:2,name:'Temple fragment: a scribe\'s copy of two laws',lines:['One who pays silver must take a sealed receipt.','If he takes no receipt, the silver is not counted as paid.'],right:[0,1]},
+    3:{at:0,name:'Temple fragment: a worn law about debt',lines:['One given over for a debt works three years in the house of the holder.','In the fourth year they go free.'],right:[0,1]},
+    4:{at:1,name:'Temple fragment: two broken lines from the stone',lines:['For the eye of another man\'s slave: half the slave\'s price.','For the eye of a commoner: one mina of silver.'],right:[0]}
+  };
+  var REFUSE='Wait. What is that from? Three judges are looking at me. Give me a record I can read to them, or tell me to go ahead without one.';
+  function tOf(n){ return TURNS[n-1]; }
+  function sent(t){ return !!S['__l2c_t'+t.n+'_sent']; }
+  function digs(t){ var c=0; for(var k=0;k<3;k++) if(S['__l2c_t'+t.n+'_dig'+k]) c++; return c; }
+  function templeFound(t){ return !!S['__l2c_t'+t.n+'_dig'+TEMPLE[t.n].at]; }
+  function linesFor(t){ var r=val('l2c_t'+t.n+'_rec'); if(r==='temple') return TEMPLE[t.n].lines; if(REC[r]) return REC[r].lines; return []; }
+  function turnReady(t){ var p='l2c_t'+t.n; return val(p+'_found').length>=15&&val(p+'_who').length>=10&&val(p+'_do').length>=10&&val(p+'_act')!==''&&(linesFor(t).length===0||val(p+'_line')!==''); }
+  function trust(){ var v=60; TURNS.forEach(function(t){ v+=(+S['__l2c_t'+t.n+'_delta']||0); }); return Math.max(0,Math.min(100,v)); }
+  function send(t,force){
+    if(sent(t)) return; var p='l2c_t'+t.n, r=val(p+'_rec'), a=+val(p+'_act'), ln=val(p+'_line')===''?-1:+val(p+'_line'), d, kind;
+    if(r===''||r==='none'){
+      if(!(val(p+'_found').length>=15&&val(p+'_do').length>=10&&val(p+'_act')!=='')){ A.toast('Write your parts and choose what to tell her first.'); return; }
+      if(!force){ S['__l2c_t'+t.n+'_asked']=1; A.save(); update(); return; } d=-15; kind='none';
+    } else {
+      if(!turnReady(t)){ A.toast(linesFor(t).length&&val(p+'_line')===''?'Click the line in the record that backs you up.':'Write all three parts and choose what to tell her first.'); return; }
+      if(r==='temple'){ if(TEMPLE[t.n].right.indexOf(ln)>=0){ d=t.pts[a]>0?10:t.pts[a]; kind='temple'; } else { d=-8; kind='misread'; } }
+      else if(t.fits[r]){ if(t.fits[r].indexOf(ln)>=0){ d=t.pts[a]; kind='fit'; } else { d=-8; kind='misread'; } }
+      else if(t.half[r]){ if(t.half[r].indexOf(ln)>=0){ d=Math.round(t.pts[a]/3); kind='half'; } else { d=-8; kind='misread'; } }
+      else { d=-10; kind=r==='u3'?'ur':'wrong'; }
+    }
+    d-=3*digs(t); S['__l2c_t'+t.n+'_delta']=d; S['__l2c_t'+t.n+'_kind']=kind; S['__l2c_t'+t.n+'_sent']=1; S.__trust=trust(); S['__l2c_t'+t.n+'_after']=trust(); A.save(); A.changed();
+  }
+  function good(t){ var k=S['__l2c_t'+t.n+'_kind']; return (k==='fit'||k==='temple'||k==='half')&&t.pts[+val('l2c_t'+t.n+'_act')]>0; }
+  function replyHtml(t){
+    var k=S['__l2c_t'+t.n+'_kind'], a=+val('l2c_t'+t.n+'_act'), d=+S['__l2c_t'+t.n+'_delta']||0, txt;
+    if(k==='fit') txt=t.rep[a]; else if(k==='temple') txt='You were gone a while. The judges noticed me stalling. '+t.rep[a]; else if(k==='half') txt='That record is not really about this, but the line you gave me pointed the right way. '+t.rep[a];
+    else if(k==='misread') txt='I read the judges the line you pointed to. It does not say what you told me it says, Chair, and they could hear that. I had to go on without it. '+t.own;
+    else if(k==='ur') txt='That is the law of Ur, Chair. Ur\'s kingdom ended before these judges\' grandfathers were born. They have never heard of it. '+t.own;
+    else if(k==='wrong') txt='I looked at what you sent. That record has nothing to say about this. I went with my own plan. '+t.own;
+    else txt='You sent it with nothing behind it, so I trusted my own judgment. '+t.own;
+    return '<div class="msg reply"><span class="who">Tamsin · Babylon</span><p>"'+txt+'"</p></div><div class="delta '+(d>0?'up':(d<0?'down':'flat'))+'">Trust in the line '+(d>0?'up '+d:(d<0?'down '+(-d):'unchanged'))+'. Now '+(S['__l2c_t'+t.n+'_after']!=null?S['__l2c_t'+t.n+'_after']:trust())+' of 100.</div>';
+  }
+  function buildTurns(){
+    var h='';
+    TURNS.forEach(function(t){
+      var p='l2c_t'+t.n, picks='';
+      held().forEach(function(k){ picks+='<button type="button" class="lens" data-rec="'+k+'" data-t="'+t.n+'">'+REC[k].short+'</button>'; });
+      picks+='<button type="button" class="lens" data-rec="temple" data-t="'+t.n+'" data-templepick="'+t.n+'" style="display:none">Temple fragment</button><button type="button" class="lens" data-rec="none" data-t="'+t.n+'">No record</button>';
+      var acts=''; t.acts.forEach(function(a,ix){ acts+='<button type="button" class="opt" data-act="'+ix+'" data-t="'+t.n+'">'+a+'</button>'; });
+      h+='<div class="turn" id="turn'+t.n+'"><div class="turn-head"><span>Problem '+t.n+' of 4 · '+t.title+'</span><span data-tstat="'+t.n+'"></span></div><div class="turn-body">'+
+        '<div class="msg"><span class="who">Tamsin · Babylon</span>'+t.msg.map(function(m){ return '<p>"'+m+'"</p>'; }).join('')+'</div>'+
+        '<label>Which record in your Archive are you relying on?</label><div class="pick">'+picks+'</div>'+
+        '<details class="temple" data-temple="'+t.n+'"><summary>I do not have what I need. Search the Sunken Temple.</summary><p class="small">Each hall you search costs time. Tamsin is standing in front of three judges, and her trust drops by 3 for every hall. One hall holds something useful for this problem.</p><div class="pick">'+HALLS.map(function(hn,k){ return '<button type="button" class="lens" data-dig="'+k+'" data-t="'+t.n+'">'+hn+'</button>'; }).join('')+'</div><div data-dug="'+t.n+'"></div></details>'+
+        '<div data-lines="'+t.n+'"></div>'+
+        '<label for="'+p+'_found">1. What I found. Say what that line says, in your own words.</label><textarea class="short" id="'+p+'_found" data-key="'+p+'_found"></textarea>'+
+        '<label for="'+p+'_who">2. Who made it, and why. This tells her how far the judges will trust it.</label><textarea class="short" id="'+p+'_who" data-key="'+p+'_who"></textarea>'+
+        '<label for="'+p+'_do">3. What to do. Tell her in your own words.</label><textarea class="short" id="'+p+'_do" data-key="'+p+'_do"></textarea>'+
+        '<label>Which of these is closest to what you just told her?</label><div class="opts">'+acts+'</div>'+
+        '<div data-ask="'+t.n+'"></div><div class="btns" style="margin:.8rem 0 0" data-sendrow="'+t.n+'"><button class="btn" type="button" data-send="'+t.n+'">Send to Tamsin</button></div><div data-reply="'+t.n+'"></div></div></div>';
+    });
+    $('turns').innerHTML=h;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rec]'), t;
+    if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; S['__l2c_t'+t.n+'_asked']=0; S['l2c_t'+t.n+'_line']=''; A.set('l2c_t'+t.n+'_rec',b.getAttribute('data-rec')); return; }
+    b=e.target.closest('[data-line]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('l2c_t'+t.n+'_line',b.getAttribute('data-line')); return; }
+    b=e.target.closest('[data-dig]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('__l2c_t'+t.n+'_dig'+b.getAttribute('data-dig'),1); return; }
+    b=e.target.closest('[data-act]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('l2c_t'+t.n+'_act',b.getAttribute('data-act')); return; }
+    b=e.target.closest('[data-send]'); if(b){ send(tOf(+b.getAttribute('data-send')),false); return; }
+    b=e.target.closest('[data-force]'); if(b){ send(tOf(+b.getAttribute('data-force')),true); return; }
+  });
+
+  function buildShelf(){
+    var h='<h3>Your Archive</h3><p class="small">This is everything the Chair has. Open a record to read its lines.</p>';
+    held().forEach(function(k){ h+='<details><summary>'+REC[k].short+'</summary><p>'+REC[k].facts+'</p>'+(REC[k].lines.length?'<ul>'+REC[k].lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'')+'</details>'; });
+    TURNS.forEach(function(t){ if(templeFound(t)) h+='<details><summary>'+TEMPLE[t.n].name+'</summary><ul>'+TEMPLE[t.n].lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul><p class="small">Found in the Sunken Temple. A worn copy, maker unknown.</p></details>'; });
+    var left=['b1','b2','b3','b4','b5'].filter(function(k){ return carry().indexOf(k)<0; });
+    h+='<details><summary>Left in Babylon</summary><p class="small">'+(left.length?left.map(function(k){ return k==='b5'?'the sealed receipt':REC[k].short; }).join(', ')+'. The Chair does not have these.':'Nothing.')+'</p></details>';
+    $('shelf').innerHTML=h;
+  }
+
+  function endingHtml(){
+    var v=trust(), debt=good(TURNS[1]), house=good(TURNS[2]), porter=good(TURNS[3]), h='';
+    if(debt&&rcpt==='took') h+='<p><strong>The debt.</strong> One old witness half remembered a seal being rolled. The judges cut the debt in half and let the rest stand. The tablet that would have ended it in a moment is in our vault.</p>';
+    else if(debt) h+='<p><strong>The debt.</strong> The judges ruled it paid, on the strength of Gimillum\'s own seal. He left the gate without looking at anyone.</p>';
+    else h+='<p><strong>The debt.</strong> The judges ruled that it stands. No sealed receipt was put in front of them, and the stone says that without one a payment did not happen.</p>';
+    if(house) h+='<p><strong>The house and the boy.</strong> The judges held to the stone. Iltani lives in the house for as long as she lives. '+(debt&&rcpt!=='took'?'With the debt gone, Iddin sleeps at home tonight.':'Because a debt still stands, Iddin goes to Gimillum\'s household for three years, and is to be freed in the fourth. His mother counted the years out loud on her fingers.')+'</p>';
+    else h+='<p><strong>The house and the boy.</strong> Nobody held the judges to what the stone says about three years or about a widow\'s house. '+(debt&&rcpt!=='took'?'With the debt gone it did not come to that today. Gimillum said he would be back.':'Iddin left with Gimillum\'s men. No one said for how long.')+'</p>';
+    h+='<p><strong>The porter.</strong> '+(porter?'Ten shekels were paid for his eye, into Iltani\'s hand. That is the law, followed exactly.':'Nothing was paid for his eye by anything you sent.')+'</p>';
+    h+='<p>'+(v>=90?'Tamsin came home quiet. "Every line you gave me was really there," she said. "I read them out and they held. I did not know the plain ones would matter most."':(v>=60?'Tamsin came home tired. "Most of what you sent me held," she said. "Where it did not, I could tell the difference between a record and a guess."':(v>=35?'Tamsin stopped asking the line before the end. "I could not tell any more when a line really said what you told me. In front of judges that is everything."':'Tamsin came home two days late and would not talk about it. "Next time," she said, "read it before you send it."')))+'</p>';
+    return h;
+  }
+
+  var ORDER=['c0','c1','c2','c3'], cur='c0';
+  function missing(id){
+    var m=[];
+    if(id==='c1'){ carry().forEach(function(k){ if(!recOk(k)) m.push('Finish the seals on '+REC[k].short+'.'); }); }
+    if(id==='c2'){ TURNS.forEach(function(t){ if(!sent(t)) m.push('Problem '+t.n+' has not been sent.'); }); }
+    if(id==='c3'){ if(val('l2c_cost').length<25) m.push('Answer the question about cost.'); if(val('l2c_plain').length<20) m.push('Answer the question about plain records.'); if(val('l2c_led_solves').length<25||val('l2c_led_costs').length<25||val('l2c_led_believed').length<25) m.push('Finish your Ledger entry.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='c0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='c3'&&!S.__l2c_done&&TURNS.every(sent)){ S.__l2c_done=1; A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__l2c_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+  if(A.unlocked){ $('resetBtn').style.display=''; $('resetBtn').addEventListener('click',function(){ Object.keys(S).forEach(function(k){ if(k.indexOf('l2c_')===0||k.indexOf('__l2c_')===0) delete S[k]; }); A.save(); location.reload(); }); }
+
+  var KN={fit:'sourced',temple:'sourced from the Sunken Temple',half:'partly sourced',misread:'the line did not say it',ur:'a law from Ur',wrong:'wrong record',none:'no record'};
+  function update(){
+    var firstOpen=0; TURNS.forEach(function(t){ if(!firstOpen&&!sent(t)) firstOpen=t.n; });
+    TURNS.forEach(function(t){
+      var box=$('turn'+t.n), s=sent(t), p='l2c_t'+t.n, r=val(p+'_rec');
+      box.style.display=(s||t.n===firstOpen)?'':'none'; box.classList.toggle('sent',s);
+      box.querySelectorAll('[data-rec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-rec')===r); });
+      box.querySelectorAll('[data-act]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-act')===val(p+'_act')); });
+      box.querySelectorAll('textarea').forEach(function(x){ x.readOnly=s; });
+      box.querySelector('[data-templepick]').style.display=templeFound(t)?'':'none';
+      box.querySelectorAll('[data-dig]').forEach(function(b){ b.classList.toggle('full',!!S['__l2c_t'+t.n+'_dig'+b.getAttribute('data-dig')]); });
+      var dg=''; for(var k=0;k<3;k++) if(S['__l2c_t'+t.n+'_dig'+k]) dg+=(k===TEMPLE[t.n].at?'<div class="facts"><span class="sig">'+HALLS[k]+' · '+TEMPLE[t.n].name+'</span>'+TEMPLE[t.n].lines.join(' ')+' <em>It is now in your Archive for this problem. Choose "Temple fragment" above to rely on it.</em></div>':'<p class="small"><strong>'+HALLS[k]+'.</strong> '+EMPTY[k]+'</p>');
+      box.querySelector('[data-dug]').innerHTML=dg;
+      var ls=linesFor(t), lh='';
+      if(r&&r!=='none'){ if(ls.length){ lh='<div class="lines"><div class="qq">Click the line that backs up what you are about to tell her. Tamsin will read it to the judges.</div>'+ls.map(function(l,ix){ return '<button type="button" class="ln'+(val(p+'_line')===String(ix)?' sel':'')+'" data-line="'+ix+'" data-t="'+t.n+'">'+l+'</button>'; }).join('')+'</div>'; } else lh='<div class="lines"><div class="qq">This record is from another place and time. It has no lines about Babylon.</div></div>'; }
+      box.querySelector('[data-lines]').innerHTML=lh;
+      box.querySelector('[data-tstat]').textContent=s?'sent':'open';
+      box.querySelector('[data-sendrow]').style.display=s?'none':'';
+      box.querySelector('[data-ask]').innerHTML=(!s&&S['__l2c_t'+t.n+'_asked'])?'<div class="msg reply"><span class="who">Tamsin · Babylon</span><p>"'+REFUSE+'"</p></div><p class="small">Choose a record above and send again, or <button class="btn ghost" type="button" data-force="'+t.n+'">send it anyway, with no record</button></p>':'';
+      box.querySelector('[data-reply]').innerHTML=s?replyHtml(t):'';
+    });
+    buildShelf();
+    $('endTrust').textContent=trust(); $('ending').innerHTML=endingHtml();
+    var th=''; TURNS.forEach(function(t){ var k=S['__l2c_t'+t.n+'_kind'], d=+S['__l2c_t'+t.n+'_delta']||0; th+='<div><span>'+t.n+'. '+t.title+'</span><b>'+(sent(t)?KN[k]+' · '+(d>0?'+':'')+d:'not sent')+'</b></div>'; });
+    $('tally').innerHTML=th;
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    if(TURNS.some(sent)) S.__trust=trust();
+    A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 2:</b> finish the agent half first.'; return '<b>Leap 2 · Babylon · the Chair.</b> Records sealed: '+carry().filter(recOk).length+' of '+carry().length+'. Problems answered: '+TURNS.filter(sent).length+' of 4. Trust: '+trust()+'.'; });
+  A.setBar(function(){ return Math.round(100*(carry().filter(recOk).length+TURNS.filter(sent).length)/(carry().length+4)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; };
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 2: Babylon, Chair half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## The satchel, unpacked\n\n';
+    carry().forEach(function(k){ var n=k.slice(1); o+='### '+REC[k].name+'\n**What kind of thing:** '+b('l2_r'+n+'_what')+'\n**Who made it, and what they wanted:**\n'+b('l2_r'+n+'_who')+'\n**When and where:**\n'+b('l2c_'+k+'_when')+'\n**Who it was for:**\n'+b('l2c_'+k+'_for')+'\n**What the maker wants me to believe:**\n'+b('l2c_'+k+'_believe')+'\n**Who is missing:**\n'+b('l2_r'+n+'_out')+'\n**What it can tell the Chair, and what it is useless for:**\n'+b('l2c_'+k+'_use')+'\n\n'; });
+    o+='## The hearing at the gate\n\n';
+    TURNS.forEach(function(t){ var p='l2c_t'+t.n, r=val(p+'_rec'), ls=linesFor(t), ln=val(p+'_line'); o+='### Problem '+t.n+': '+t.title+'\n**Record relied on:** '+(r===''||r==='none'?'none':(r==='temple'?TEMPLE[t.n].name:REC[r].short))+'\n**Line pointed to:** '+(ln!==''&&ls[+ln]?ls[+ln]:'(none)')+'\n**Halls of the Sunken Temple searched:** '+digs(t)+'\n**1. What I found:**\n'+b(p+'_found')+'\n**2. Who made it, and why:**\n'+b(p+'_who')+'\n**3. What to do:**\n'+b(p+'_do')+'\n**Closest choice:** '+(val(p+'_act')!==''?t.acts[+val(p+'_act')]:'(none)')+'\n**Result:** '+(sent(t)?KN[S['__l2c_t'+t.n+'_kind']]+', trust '+((+S['__l2c_t'+t.n+'_delta']>0?'+':'')+(+S['__l2c_t'+t.n+'_delta']||0)):'not sent')+'\n\n'; });
+    o+='## How it ended\n**Tamsin\'s trust in the line:** '+trust()+' of 100\n**The debt:** '+(good(TURNS[1])?(rcpt==='took'?'cut in half':'ruled paid'):'ruled to stand')+'\n**The house and the boy:** '+(good(TURNS[2])?'the judges held to the stone':'nobody held the judges to the stone')+'\n\n**Who paid anyway, and with what:**\n'+b('l2c_cost')+'\n\n**Which kind of record Iltani needed most:**\n'+b('l2c_plain')+'\n\n';
+    o+='## Technology Ledger, entry 2: written law\n**What problem a written law code solved:**\n'+b('l2c_led_solves')+'\n\n**What it cost, and who paid:**\n'+b('l2c_led_costs')+'\n\n**Who could really use it:**\n'+b('l2c_led_believed')+'\n';
+    return {text:o,name:'archive_leap2_chair'};
+  });
+
+  buildUnpack(); buildTurns(); A.bind(); A.onChange(update);
+  if(!S.__l2_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l2c_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='c0'; show(st); }
+});
+</script>
+</body>
+</html>
