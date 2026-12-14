@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 3 · Thebes</title>
+<!-- The Archive · Leap 3, agent half · v1 (Dec 14, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l3_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .scan{border-left:4px solid var(--amber);background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0;font-family:var(--mono);font-size:.92rem}
+  .scan .sig{color:#f2b431;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .scan b{color:#fff}.scan p{margin:.35rem 0;font-family:var(--sans);font-size:1rem}
+  .scan .mine{color:#9fe3e6}
+  .urbox{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#efdfc0;position:relative}
+  .urbox svg{display:block;width:100%;height:auto}
+  .ur .k{fill:none;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .ur .k2{fill:none;stroke:#8a6d48;stroke-width:1}
+  .ur .f{fill:#e2cda6;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round}
+  .ur .w{fill:#9cc3cf;stroke:#2f6f7c;stroke-width:1.4}
+  .ur .hot{cursor:pointer}.ur .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .ur .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .ur .hot.done circle.d{fill:#1f6f78}.ur .hot.done .h{display:none}
+  .ur .rise{transform-box:view-box;transform:translateY(0)}
+  .flooding .ur .rise{animation:rise2 14s ease-in forwards}
+  @keyframes rise2{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+  .obj{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start}
+  @media(max-width:640px){.obj{grid-template-columns:1fr}}
+  .obj .pic{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 30%,#4a3620,#22160c 80%);padding:.6rem;text-align:center}
+  .obj .pic svg{width:100%;height:auto;display:block}
+  .tabtext{font-family:var(--mono);font-size:.92rem;background:#2a1c10;color:#f3e7cf;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;white-space:pre-line}
+  .tag{border:1px dashed var(--line2);border-radius:6px;padding:.3rem 1rem 1rem;margin:1rem 0;background:var(--panel)}
+  .tag h3{margin-top:.9rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+  .opt{font-family:var(--serif);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.6rem .8rem;cursor:pointer;flex:1 1 15rem}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);background:#fbeecb;box-shadow:0 0 0 2px var(--amber) inset}
+  .opt.used{opacity:.7}.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+  .found{border:1px solid var(--line2);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0;background:#fbf4e3}
+  .dialrow{display:grid;grid-template-columns:1fr 9rem 7.5rem;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+  .dialrow:first-of-type{border-top:0}.dialrow label{margin:0;font-weight:500}.dialrow input{text-align:center;font-family:var(--mono)}
+  @media(max-width:640px){.dialrow{grid-template-columns:1fr 1fr}.dialrow label{grid-column:1/-1}}
+  .sat{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+  @media(max-width:700px){.sat{grid-template-columns:repeat(2,1fr)}}
+  .satc{border:2px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem;cursor:pointer;text-align:center;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+  .satc.sel{border-color:var(--teal);background:#dff0ee;box-shadow:0 0 0 2px var(--teal) inset}
+  .satc b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+  .rev{border:1px solid var(--line2);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:var(--panel)}
+  .rev .stamp2{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:4px;padding:.1rem .5rem;margin-right:.5rem}
+  .rev .real{color:#3d7a49;border-color:#3d7a49}.rev .rend{color:#a8402d;border-color:#a8402d}
+  .rev .you{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .gbtn{display:flex;gap:.4rem;margin:.3rem 0 .2rem}
+  .dark{background:#0a111d;color:#dfe7f2;border-radius:6px;padding:1.2rem 1.2rem 1.4rem;border:1px solid #26385a;font-family:var(--sans)}
+  .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
+  .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
+  .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  /* the dark Archive panels sit inside the field skin, so they need their own light text */
+  body.field .dark strong{color:#fff}
+  body.field .dark .now strong{color:#f2b431}
+  body.field .dark .btn.ghost{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens.sel{color:#f2b431;border-color:#f2b431}
+  body.field .dark .need{color:#f2b431}
+  body.field .dark a{color:#3cc6cc}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
+  .pk{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem .9rem;margin:.7rem 0}
+  .pk .qq{font-weight:bold;margin:.2rem 0 .5rem}
+  .pk .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#fbf4e3;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.45rem .7rem;margin:.3rem 0;cursor:pointer}
+  .pk .ln:hover{border-color:var(--teal)}
+  .pk .ln.right{border-color:#3d7a49;background:#e3f1e1;box-shadow:0 0 0 2px #3d7a49 inset}
+  .pk .ln.wrong{border-color:#a8402d;background:#f6e2dc;opacity:.75}
+  .pk .res{font-family:var(--mono);font-size:.8rem;margin-top:.3rem;color:var(--muted)}
+  .pk.ok .res{color:#3d7a49}
+  .stonebox{display:grid;grid-template-columns:280px 1fr;gap:1rem;align-items:start}
+  @media(max-width:760px){.stonebox{grid-template-columns:1fr}}
+  .stone{border:1px solid var(--line2);border-radius:6px;background:linear-gradient(#bfe0ea,#f3e2b0 75%);padding:.5rem}
+  .stone svg{display:block;width:100%;height:auto}
+  .stone .hot{cursor:pointer}.stone .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .stone .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .stone .hot.done circle.d{fill:#1f6f78}.stone .hot.done .h{display:none}
+  .law{border-left:4px solid #3a2716;background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.4rem 0;font-family:var(--serif);font-size:1.05rem}
+  .law b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#f2b431;display:block}
+  .pap{border-left:4px solid #8a6a2c;background:#f6ecc9;color:#2c2210;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.4rem 0;font-family:var(--serif);font-size:1.05rem}
+  .pap b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#7a5a1c;display:block}
+  .kjv{border-left:4px solid var(--teal);background:#fbf4e3;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.4rem 0;font-family:var(--serif);font-size:1.05rem}
+  .kjv b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--teal-d);display:block}
+  table.three{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+  table.three th,table.three td{border:1px solid var(--line2);padding:.45rem .55rem;text-align:left;vertical-align:top}
+  table.three th{background:var(--panel2);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+  body.field .dark .pk{background:#131f33}body.field .dark .pk .ln{background:#0b1422;color:#dfe7f2;border-color:#35507c}
+  body.field .dark .pk .ln.right{background:#11301f;border-color:#57d38f;box-shadow:0 0 0 2px #57d38f inset}
+  body.field .dark .pk .ln.wrong{background:#2c1512;border-color:#ec6a5e}
+  body.field .dark .kjv{background:#131f33;color:#dfe7f2}body.field .dark .kjv b{color:#3cc6cc}
+  body.field .dark .pap{background:#1d1a10;color:#efe3bd}body.field .dark .pap b{color:#f2b431}
+  body.field .dark table.three th{background:#131f33;color:#dfe7f2}body.field .dark table.three td{border-color:#35507c}
+  body.field .dark h3{color:#3cc6cc}
+  body.field .dark .facts2{border-left:4px solid #f2b431;background:#1a1508;border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0}
+</style>
+</head>
+<body class="field">
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="dark">
+    <div class="eyebrow">Leap 3 · Thebes</div>
+    <h2>The drive is not open yet</h2>
+    <p>Egypt opens when Leap 2 is finished, both halves. Go back to the leap board and finish Iltani's hearing first.</p>
+    <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+  </div>
+</section>
+
+<!-- T0 the drop -->
+<section class="screen" id="t0">
+  <div class="dark">
+    <div class="eyebrow">Leap 3 · Agent half · about 50 minutes</div>
+    <h2>Thebes, Egypt, about 1157 BCE: the drop</h2>
+    <div class="now"><strong>What to do now:</strong> read your orders. Then leap.</div>
+    <div class="say"><span class="who" data-chair></span>
+      <p>"Babylon is behind you. Almost six hundred years have passed, and you are going to a different river. This is Egypt, on the Nile, at the city of Thebes."</p>
+      <p>"The pyramids you have heard about are far down the river, and they are already more than a thousand years old. Kings here are buried in tombs cut deep into a desert valley. A village of craftsmen does the cutting and the painting. The king right now is Ramesses the Third, in the twenty ninth year of his reign."</p>
+      <p>"<strong>Your cover:</strong> you help the men who carry water up to that village. It has no well. Water carriers go everywhere and nobody looks at them twice."</p>
+      <p>"<strong>Your job:</strong> something is about to happen here that nobody has ever written down before, anywhere on Terra. Find the records of it. Your satchel holds three."</p>
+      <p id="t0fb"></p>
+    </div>
+    <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="t1" type="button">Leap</button></div>
+  </div>
+</section>
+
+<!-- T1 the king's wall -->
+<section class="screen" id="t1">
+  <div class="eyebrow">Thebes · the west bank · morning</div>
+  <h2>The king's wall</h2>
+  <div class="now"><strong>What to do now:</strong> the front wall of the king's temple is covered in pictures and writing. Click the three marked points to scan it. Answer the three questions by clicking the line that proves your answer. Then tag the record and say who pays.</div>
+  <p>You come up from the river with two water skins on a pole. The first thing you see is a wall. It is taller than ten men standing on each other's shoulders, and it is painted. This is the temple Ramesses the Third built for himself and for the god Amun. People here call a temple like this a house of millions of years.</p>
+  <div class="stonebox">
+    <div class="stone" id="wall"></div>
+    <div>
+      <div class="scan" id="wallOut" aria-live="polite"><span class="sig">Scanner ready</span><p>Click a marked point on the wall.</p></div>
+      <p class="small">The scanner reads three lines from the writing on these walls. The first two are the king's scribes telling about a war in the eighth year of his reign. The third is the god speaking.</p>
+      <div class="law"><b>Line A · the war</b>The foreign lands made a plot in their islands. No land could stand before their arms.</div>
+      <div class="law"><b>Line B · the war</b>Those who reached my border, their seed is no more. Their heart and their soul are finished forever.</div>
+      <div class="law"><b>Line C · the god Amun speaks</b>Receive the sword, my son, and strike down the chiefs of every foreign land.</div>
+    </div>
+  </div>
+  <div data-pk="w1"></div><div data-pk="w2"></div><div data-pk="w3"></div>
+  <div class="say"><span class="who" data-chair></span><p>"Every picture on that wall is the king winning. Before you tag it, think about the men who stood on ladders for years cutting it. Look for them on the wall. Then ask yourself why you cannot find them."</p></div>
+  <div class="tag" data-tag="1"></div>
+  <div class="panel"><label for="l3_bill1">The bill. Somebody cut this wall, and somebody fed the men who cut it. Who did the work, who is the wall about, and who can check whether what it says is true? Two sentences.</label><textarea class="short" id="l3_bill1" data-key="l3_bill1"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="t0" type="button">Back</button><button class="btn" data-go="t2" type="button">Climb to the village</button><span class="need" data-need="t1"></span></div>
+</section>
+
+<!-- T2 the village and the ration -->
+<section class="screen" id="t2">
+  <div class="eyebrow">Thebes · the workmen's village · afternoon</div>
+  <h2>The village with no well</h2>
+  <div class="now"><strong>What to do now:</strong> first predict who lives here. Then walk in and read what your scanner finds. Read the ration list, answer two questions by clicking, do one sum, tag the record, and say who pays.</div>
+  <p>The path climbs into the dry hills behind the temples. In a fold of the desert there is a village with a wall around it. The men who live here walk over the ridge to the valley where the kings are buried. They cut the king's tomb into the rock and paint its walls.</p>
+  <h3>Predict first</h3>
+  <div class="panel"><label for="l3_pred">These men are cutting a tomb for the king of Egypt. Before you walk in, what do you think they are?</label>
+    <select id="l3_pred" data-key="l3_pred"><option value="">choose</option><option value="0">Slaves who are owned by the king</option><option value="1">Prisoners taken in war</option><option value="2">Paid craftsmen who live here with their families</option><option value="3">Farmers sent here for one season</option></select>
+    <div class="btns" style="margin:.8rem 0 0"><button class="btn" id="walkIn" type="button">Walk into the village</button></div></div>
+  <div id="villBox" style="display:none">
+    <p id="predOut" class="small"></p>
+    <div class="scan"><span class="sig">Scanner · what is here</span>
+      <p><b>The houses.</b> About seventy houses in rows inside the wall. Each one has a front room, a living room, and a kitchen at the back. Families live in them. The same families have lived here for generations.</p>
+      <p><b>The pay.</b> The men are paid by the king every month. They are paid in sacks of grain, because Egypt has no coins. The grain becomes bread and beer.</p>
+      <p><b>The writing.</b> Many men in this village can read and write. That is far more than in the square at Babylon. Papyrus costs too much for everyday notes, so they write on flakes of white stone: lists, letters, sketches, complaints.</p>
+      <p><b>The grinding.</b> The king also sends slave women to this village. Their work is to grind the workmen's grain into flour.</p>
+      <p><b>The water.</b> Every drop is carried up from the river valley by men like the ones you work for.</p></div>
+    <p>At the village gate there is a small guard house. A list is posted there. It says what one half of the crew is owed for a month.</p>
+    <div class="pap"><b>The ration list · one half of the crew · one month</b>The foreman: 7½ sacks.<br>The scribe: 3¾ sacks.<br>8 men, each one 5½ sacks.<br>2 young men and 1 slave woman: given their share.</div>
+    <div data-pk="r1"></div><div data-pk="r2"></div>
+    <div class="panel"><div class="dialrow"><label for="l3_sum_men">Eight men at 5½ sacks each. How many sacks is that altogether?</label><input type="text" id="l3_sum_men" data-key="l3_sum_men" inputmode="numeric"><span class="chip" data-chk="men">not checked</span></div></div>
+    <div class="say"><span class="who" data-chair></span><p>"A woman at the gate tells you the list is correct and the sacks are not here. This month's grain should have come on the first day. Today is the ninth. Nobody will say when it is coming."</p></div>
+    <div class="tag" data-tag="3"></div>
+    <div class="panel"><label for="l3_bill2">The bill. Each workman has a wife and children who eat from his sacks. Look at the list again. Who eats from this grain without having a line of their own, and who do you think goes short first when it is late? Two sentences.</label><textarea class="short" id="l3_bill2" data-key="l3_bill2"></textarea></div>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="t1" type="button">Back</button><button class="btn" data-go="t3" type="button">Stay the night</button><span class="need" data-need="t2"></span></div>
+</section>
+
+<!-- T3 the crew passes the wall -->
+<section class="screen" id="t3">
+  <div class="eyebrow">Thebes · behind the old temple · day 10</div>
+  <h2>The crew sits down</h2>
+  <div class="now"><strong>What to do now:</strong> the crew has walked off the job. Read what the scribe wrote about it and answer three questions by clicking. Look into it. Then decide what to do about the water, tag two records, and say who pays.</div>
+  <p>In the morning the men do not go over the ridge to the tomb. They walk the other way, down toward the temples, past the guard posts that mark the edge of the place they are allowed to be. They sit down on the ground behind the temple of a king who died long ago. They do not shout. They sit.</p>
+  <p>The crew has its own scribe, a man named Amennakht. He keeps a journal of everything that happens to the crew. Each evening he reads the day's entry out loud at the guard house. You listen, and your scanner keeps it.</p>
+  <div class="pap"><b>Entry 1 · year 29, second month of winter, day 10</b>On this day the crew passed the five guard posts of the tomb, saying: We are hungry. Eighteen days of this month have already gone by. They sat down behind the temple of Menkheperre.</div>
+  <div class="pap"><b>Entry 2 · the same day</b>The scribe of the tomb, the two foremen, and the deputies came and called to them: Come inside. They would not come.</div>
+  <div class="pap"><b>Entry 3 · day 12</b>They said: We have come here because of hunger and thirst. There is no clothing, no oil, no fish, no vegetables. Write to Pharaoh, our good lord, about it. Write to the vizier, our superior, so that we may be given what we need to live.</div>
+  <div class="pap"><b>Entry 4 · day 12</b>On that day a month's ration was handed over to them.</div>
+  <p class="small">Menkheperre is a name of Thutmose the Third, a king who had been dead for more than two hundred years. The vizier is the king's highest official.</p>
+  <div data-pk="j1"></div><div data-pk="j2"></div><div data-pk="j3"></div>
+  <h3>Look into it</h3>
+  <div class="opts" id="explore"></div>
+  <div id="foundBox"></div>
+  <div id="decideWrap" style="display:none">
+    <h3>Decide</h3>
+    <p>It is the middle of day 10. The crew has been sitting in the sun since morning with no water. Some have brought their children. Pay, the man who runs the water carriers, has been told by the officials that no water goes past the guard posts today. You have a full load and a donkey that the old donkey man Hori lent you.</p>
+    <div class="opts" id="decide"></div>
+    <div class="panel"><label for="l3_water_why">Why that choice? One or two sentences.</label><textarea class="short" id="l3_water_why" data-key="l3_water_why"></textarea></div>
+    <div id="outcome"></div>
+  </div>
+  <div class="tag" data-tag="2"></div>
+  <div class="tag" data-tag="5"></div>
+  <div class="panel"><label for="l3_bill3">The bill. You made a choice about the water. Read what happened. Who paid for your choice, and what did they pay with? Two sentences.</label><textarea class="short" id="l3_bill3" data-key="l3_bill3"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="t2" type="button">Back</button><button class="btn" data-go="t4" type="button">Go to the guard post at dusk</button><span class="need" data-need="t3"></span></div>
+</section>
+
+<!-- T4 Wren's cache -->
+<section class="screen" id="t4">
+  <div class="eyebrow">Thebes · the last guard post · dusk</div>
+  <h2>What Wren left</h2>
+  <div class="now"><strong>What to do now:</strong> read the old roll Wren hid here. Answer two questions by clicking, do one sum, and tag the record.</div>
+  <p>There is a loose stone at the corner of the last guard post, with the Archive's mark scratched small on its underside. Behind it is a clay jar sealed with wax. Inside the jar is a strip of papyrus so old that it has gone the color of honey, and a scrap of cloth.</p>
+  <div class="found"><p><strong>WREN.</strong> "I took this from a store cave at a harbor on the Red Sea, a very long way back from where you are standing. It is the day book of a man who moved stone for the biggest tomb ever built. I could not leave it for the sand. Read it for what is in it. After that, read it for what it leaves out."</p></div>
+  <div class="scan"><span class="sig">Scanner · the old roll</span><p>A day book kept by a man named Merer. His title is inspector. He leads a crew of about forty boatmen. They load white stone at the quarries of Tura and carry it by boat down the Nile to a place called Akhet-Khufu. That name means Horizon of Khufu. It is the Great Pyramid at Giza, while it was being built, about 2560 BCE.</p></div>
+  <div class="pap"><b>Merer's day book · day 25</b>Inspector Merer spends the day with his crew hauling stones in Tura South. Spends the night at Tura South.</div>
+  <div class="pap"><b>Day 26</b>Inspector Merer sets off with his crew from Tura South, loaded with stone, for Akhet-Khufu. Spends the night at She-Khufu.</div>
+  <div class="pap"><b>Day 27</b>Sets sail from She-Khufu, loaded with stone, for Akhet-Khufu. Spends the night at Akhet-Khufu.</div>
+  <div class="pap"><b>Day 28</b>Sets sail from Akhet-Khufu in the morning, going back up the river to Tura South.</div>
+  <div class="pap"><b>Another day</b>A director casts off for Heliopolis in a transport boat, to bring us food from Heliopolis.</div>
+  <div data-pk="m1"></div><div data-pk="m2"></div>
+  <div class="panel"><div class="dialrow"><label for="l3_sum_age">Merer wrote this about 2560 BCE. You are standing in 1157 BCE. How many years old is this roll?</label><input type="text" id="l3_sum_age" data-key="l3_sum_age" inputmode="numeric"><span class="chip" data-chk="age">not checked</span></div></div>
+  <div class="tag" data-tag="4"></div>
+  <div class="btns"><button class="btn ghost" data-go="t3" type="button">Back</button><button class="btn" data-go="t5" type="button">Pack the satchel</button><span class="need" data-need="t4"></span></div>
+</section>
+
+<!-- T5 satchel -->
+<section class="screen" id="t5">
+  <div class="eyebrow">Thebes · the path down to the river · night</div>
+  <h2>What you carry</h2>
+  <div class="now"><strong>What to do now:</strong> the drive is pulling you home. Choose what goes in the satchel. Then go.</div>
+  <p>For the wall, you carry the copy your scanner made. For the journal and the ration list, you carry what you wrote down while the scribe read. The old roll is small enough to carry as it is.</p>
+  <div class="say"><span class="who" data-chair></span><p id="satSay"></p></div>
+  <div class="sat" id="sat"></div>
+  <p class="need" id="satCount"></p>
+  <div class="panel"><label for="l3_carry_why">Why these three? The next agent will stand with the crew when the vizier's men come to answer them. Think about what she will have to prove, and who she will have to prove it to. Two sentences.</label><textarea class="short" id="l3_carry_why" data-key="l3_carry_why"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="t4" type="button">Back</button><button class="btn amber" data-go="t6" type="button">Leap home</button><span class="need" data-need="t5"></span></div>
+</section>
+
+<!-- T6 home -->
+<section class="screen" id="t6">
+  <div class="dark">
+    <div class="eyebrow">Orrath · the Archive · home</div>
+    <h2>Two more records from the vault</h2>
+    <div class="now"><strong>What to do now:</strong> your First Chair puts two more records beside what you found. Read each one, answer by clicking, then write. After that, call each thing from Thebes real or rendered.</div>
+
+    <h3>The king's own account</h3>
+    <div class="say"><span class="who" data-chair></span><p>"About five years after your leap, Ramesses the Third died. His scribes wrote a roll longer than this hall, listing everything he gave to the gods. In it the king speaks to the god Amun about the temple whose wall you scanned. Here is one part."</p></div>
+    <div class="pap"><b>The king's roll · the king speaks to Amun</b>I built you a great house of millions of years. I filled its treasury with the good things of the land of Egypt. Its granary overflowed with barley and wheat.</div>
+    <div class="facts2"><strong>What the Archive can say about it.</strong> The roll is real and is about 41 meters long. Its list of gifts to the temples of Thebes alone includes 309,950 sacks of grain over the king's reign. A workman in the village was owed 5½ sacks a month.</div>
+    <div data-pk="h1"></div>
+    <label for="l3_claim" style="color:#dfe7f2">Both records are real. The king's roll says the granary overflowed. The scribe's journal says the crew went hungry. Could both be true at the same time? Say how, or say why not. Two or three sentences.</label>
+    <textarea id="l3_claim" data-key="l3_claim"></textarea>
+
+    <h3 style="margin-top:1.6rem">Who builds for a king?</h3>
+    <div class="say"><span class="who" data-chair></span><p>"In your briefing you told me that Egypt ran on the slaves Pharaoh kept. A lot of people on Terra believed that. The Archive does not settle it by what people believe. We put the records side by side. Here is a third one. It is from the Bible, from the book of Exodus, and we treat it the way we treat every record: what does it say, who made it, and who was it for."</p></div>
+    <div class="kjv"><b>Exodus 5:7 · King James Version · Pharaoh gives an order</b>Ye shall no more give the people straw to make brick, as heretofore: let them go and gather straw for themselves.</div>
+    <div class="kjv"><b>Exodus 5:8 · King James Version</b>And the tale of the bricks, which they did make heretofore, ye shall lay upon them; ye shall not diminish ought thereof.</div>
+    <div class="kjv"><b>Exodus 5:15 and 5:16 · King James Version · the workers' officers go to Pharaoh</b>Wherefore dealest thou thus with thy servants? There is no straw given unto thy servants, and they say to us, Make brick: and, behold, thy servants are beaten; but the fault is in thine own people.</div>
+    <div class="facts2"><strong>What the Archive can say about it.</strong> In old English, "tale" means the count, the number of bricks owed each day. Exodus is part of the Hebrew Bible. The text presents this as happening to the people of Israel in Egypt. It does not give the pharaoh's name. Scholars do not agree on when it was written down or which years it describes.</div>
+    <table class="three">
+      <tr><th>The record</th><th>Who is working, and on what</th><th>What it says about food and supplies</th><th>Who wrote it</th></tr>
+      <tr><td><strong>Merer's day book</strong>, Giza, about 2560 BCE</td><td>A crew of boatmen hauling stone for the Great Pyramid.</td><td>A boat is sent to bring the crew food.</td><td>The crew's own inspector.</td></tr>
+      <tr><td><strong>The scribe's journal</strong>, Thebes, 1157 BCE</td><td>Paid craftsmen cutting the king's tomb.</td><td>The grain is eighteen days late and the crew stops work.</td><td>The crew's own scribe.</td></tr>
+      <tr><td><strong>Exodus 5</strong>, written down later</td><td>The people of Israel making bricks for Pharaoh.</td><td>The straw is taken away and the count of bricks stays the same.</td><td>The text does not name its writer.</td></tr>
+    </table>
+    <div class="facts2"><strong>What the diggers found at Giza.</strong> Beside the pyramids, diggers uncovered a town with bakeries and long sleeping halls where work crews were housed and fed. Most scholars now think the pyramid crews were Egyptians who worked in shifts and were fed by the king. How free those men were to say no is still argued about.</div>
+    <div data-pk="x1"></div><div data-pk="x2"></div>
+    <label for="l3_builders" style="color:#dfe7f2">Three records about people who worked for a king of Egypt. What is the same in all three, and what is different? Use one detail from each record. Three sentences.</label>
+    <textarea id="l3_builders" data-key="l3_builders"></textarea>
+    <label for="l3_exodus_who" style="color:#dfe7f2">Source Exodus 5 the way you would any record. Begin your answer with the words "The text says". Who does the text say is giving the orders, who is doing the work, and what are the workers asking for? Two sentences.</label>
+    <textarea class="short" id="l3_exodus_who" data-key="l3_exodus_who"></textarea>
+
+    <h3 style="margin-top:1.6rem">Before the reveal</h3>
+    <p>Standing order three. For each thing you met on this leap: is it real, something that exists or existed on Terra, or was it rendered for this leap?</p>
+    <div id="guesses"></div>
+    <label for="l3_guess_why" style="color:#dfe7f2">In Babylon you went by how each record was used, and you called all six. This time one of the people is on the list. What are you going by? Two sentences.</label>
+    <textarea class="short" id="l3_guess_why" data-key="l3_guess_why"></textarea>
+    <div class="btns"><button class="btn amber" data-go="t7" type="button">Show me</button><span class="need" data-need="t6"></span></div>
+  </div>
+</section>
+
+<!-- T7 reveal -->
+<section class="screen" id="t7">
+  <div class="eyebrow">Orrath · the Archive · the reveal</div>
+  <h2>What was real</h2>
+  <div class="now"><strong>What to do now:</strong> read each card and open at least one of the real records. Answer the last question. Then file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="revScore">0</span> of 8</div><div class="small mono">called correctly</div></div>
+  <div id="reveals"></div>
+  <div class="say"><span class="who" data-chair></span><p id="revSay"></p></div>
+  <div class="panel">
+    <label for="l3_missing">Next sitting you take the Chair. Tamsin will stand with the crew when the vizier's men come. Look at what you carried and what you left. What is the strongest thing the Chair can give her, and what did you leave behind that she may need? Two sentences.</label>
+    <textarea class="short" id="l3_missing" data-key="l3_missing"></textarea>
+  </div>
+  <p><strong>Next sitting:</strong> you unpack the satchel, and then the vizier's men come to the village with you in the Chair.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="t7"></span></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 3, agent half · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+  $('t0fb').innerHTML='"<strong>Two things from Babylon.</strong> First, you still point to the line. Second, when you tag a record, go by what it says and by who held the pen. In Babylon you told me the king wrote a law for avoiding unnecessary violence. The stone never gave a reason. When a record does not say why it was made, write that it does not say, and then tell me what you can see about who made it."';
+
+  /* ---------- point to the line ---------- */
+  var WL=['Line A: The foreign lands made a plot in their islands. No land could stand before their arms.','Line B: Those who reached my border, their seed is no more.','Line C: The god Amun says: Receive the sword, my son, and strike down the chiefs of every foreign land.'];
+  var RL=['The foreman: 7½ sacks.','The scribe: 3¾ sacks.','8 men, each one 5½ sacks.','2 young men and 1 slave woman: given their share.'];
+  var JL=['Entry 1: The crew passed the five guard posts, saying: We are hungry. Eighteen days of this month have already gone by.','Entry 2: The scribe of the tomb, the two foremen, and the deputies called to them: Come inside. They would not come.','Entry 3: They said: We have come because of hunger and thirst. Write to Pharaoh, our good lord, about it.','Entry 4: On that day a month\'s ration was handed over to them.'];
+  var ML=['Day 25: Merer spends the day with his crew hauling stones in Tura South.','Day 26: Merer sets off from Tura South, loaded with stone, for Akhet-Khufu.','Day 27: Sets sail from She-Khufu, loaded with stone, for Akhet-Khufu.','Day 28: Sets sail from Akhet-Khufu in the morning, going back up the river.','Another day: A director casts off for Heliopolis to bring us food.'];
+  var THREE=['Merer\'s day book','The scribe\'s journal','Exodus 5'];
+  var PK={
+    w1:{q:'Which line says where the king gets the right to strike?',lines:WL,right:[2]},
+    w2:{q:'Which line tells you what happened to the losers, in the winner\'s own words?',lines:WL,right:[1]},
+    w3:{q:'Which line makes the danger sound as big as it can be, before the king beats it?',lines:WL,right:[0]},
+    r1:{q:'Which line shows who takes home the most grain?',lines:RL,right:[0]},
+    r2:{q:'Which line names a person who is owned by someone else?',lines:RL,right:[3]},
+    j1:{q:'Which entry tells you how late the grain is?',lines:JL,right:[0]},
+    j2:{q:'Which entry shows that the scribe and the foremen were not sitting with the crew?',lines:JL,right:[1]},
+    j3:{q:'Which entry shows the crew want the king himself to hear about it?',lines:JL,right:[2]},
+    m1:{q:'Which line tells you where the stone is going?',lines:ML,right:[1,2]},
+    m2:{q:'Which line is about feeding the crew?',lines:ML,right:[4]},
+    h1:{q:'Put the king\'s roll beside the scribe\'s journal. Which journal entry is hardest to fit with a granary that overflows?',lines:JL,right:[0,2]},
+    x1:{q:'Which record never tells you what the workers wanted or how they felt?',lines:THREE,right:[0]},
+    x2:{q:'Which record is about making bricks, and has no pyramid and no tomb in it?',lines:THREE,right:[2]}
+  };
+  function pkOk(id){ var v=val('l3_pk_'+id); return v!==''&&PK[id].right.indexOf(+v)>=0; }
+  function drawPk(id){
+    var p=PK[id], el=document.querySelector('[data-pk="'+id+'"]'), v=val('l3_pk_'+id), ok=pkOk(id), h='<div class="pk'+(ok?' ok':'')+'"><div class="qq">'+p.q+'</div>';
+    p.lines.forEach(function(l,ix){ var cls=''; if(v!==''&&+v===ix) cls=ok?' right':' wrong'; h+='<button type="button" class="ln'+cls+'" data-pkid="'+id+'" data-ix="'+ix+'">'+l+'</button>'; });
+    h+='<div class="res">'+(ok?'That line says it.':(v!==''?'That line does not say that. Read the lines again and pick another.':'Click the line that proves it.'))+'</div></div>'; el.innerHTML=h;
+  }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-pkid]'); if(!b) return; var id=b.getAttribute('data-pkid'); if(pkOk(id)) return; var ix=+b.getAttribute('data-ix'); if(PK[id].right.indexOf(ix)<0) A.bump('__l3_miss'); A.set('l3_pk_'+id,String(ix)); });
+
+  /* ---------- the wall ---------- */
+  var SPOTS={king:['The giant figure','A man many times taller than anyone else on the wall. He holds a crowd of small kneeling men by the hair with one hand and lifts a weapon over them with the other. This is the king, Ramesses the Third. He is drawn this size on purpose.',150,96],god:['The figure facing him','A god with two tall feathers on his crown, holding out a curved sword to the king. This is Amun, the great god of Thebes. The picture says the king does not take the sword. The god gives it to him.',232,104],rows:['The small figures and the writing','Rows of small men with their arms tied, and columns of writing between them. The writing tells about a war against people who came by sea in the eighth year of the king\'s reign. You look for the stone cutters and the painters who made this wall. They are not on it.',118,176]};
+  (function(){
+    var s='<svg viewBox="0 0 300 250" role="img" aria-label="The front wall of a temple, with a giant king striking small kneeling enemies while a god hands him a sword"><path d="M22 244L40 34H260L278 244Z" fill="#e2c98f" stroke="#8a6a2c" stroke-width="2"/><path d="M36 34H264V22H36Z" fill="#d1b271" stroke="#8a6a2c" stroke-width="2"/><path d="M128 244V150H172V244Z" fill="#6b4c22"/>';
+    s+='<g stroke="#7a3b1e" stroke-width="2.2" fill="none" stroke-linecap="round"><circle cx="150" cy="62" r="8"/><path d="M144 54l6 -12l6 12"/><path d="M150 70V118M150 118l-12 26M150 118l12 26M150 82l26 -18M176 64l8 -14"/><path d="M150 84l-22 14"/></g>';
+    s+='<g stroke="#7a3b1e" stroke-width="1.4" fill="none" stroke-linecap="round"><circle cx="118" cy="110" r="3"/><path d="M118 113v10M112 124h12"/><circle cx="108" cy="114" r="3"/><path d="M108 117v9M102 127h12"/><circle cx="128" cy="116" r="3"/><path d="M128 119v8"/></g>';
+    s+='<g stroke="#1f5d66" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="232" cy="70" r="7"/><path d="M229 63V46M235 63V46"/><path d="M232 77V122M232 122l-8 22M232 122l8 22M232 88l-24 4"/><path d="M208 92q-8 -8 -2 -16"/></g>';
+    for(var y=160;y<236;y+=9){ s+='<path d="M52 '+y+'H120" stroke="#9a7a3c" stroke-width="2" stroke-dasharray="'+(3+(y%4))+' 3"/><path d="M180 '+y+'H250" stroke="#9a7a3c" stroke-width="2" stroke-dasharray="'+(2+(y%5))+' 3"/>'; }
+    Object.keys(SPOTS).forEach(function(k){ var p=SPOTS[k]; s+='<g class="hot" data-spot="'+k+'" tabindex="0" role="button" aria-label="Scan point" transform="translate('+p[2]+' '+p[3]+')"><circle class="h" r="11"/><circle class="d" r="7"/></g>'; });
+    $('wall').innerHTML=s+'</svg>';
+  })();
+  function scanSpot(k){ A.set('__l3_scan_'+k,1); $('wallOut').innerHTML='<span class="sig">Scanner · '+SPOTS[k][0]+'</span><p>'+SPOTS[k][1]+'</p>'; }
+  document.addEventListener('click',function(e){ var h=e.target.closest('[data-spot]'); if(h) scanSpot(h.getAttribute('data-spot')); });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-spot]')){ e.preventDefault(); scanSpot(e.target.closest('[data-spot]').getAttribute('data-spot')); } });
+  function scans(){ return Object.keys(SPOTS).filter(function(k){ return S['__l3_scan_'+k]; }).length; }
+
+  /* ---------- prediction and sums ---------- */
+  var PRED=['Slaves who are owned by the king','Prisoners taken in war','Paid craftsmen who live here with their families','Farmers sent here for one season'];
+  $('walkIn').addEventListener('click',function(){ if(val('l3_pred')===''){ A.toast('Make your prediction first.'); return; } A.set('__l3_read',1); });
+  function num(k){ var m=val(k).replace(/,/g,'').match(/\d+/); return m?+m[0]:null; }
+  function menOk(){ return num('l3_sum_men')===44; }
+  function ageOk(){ return num('l3_sum_age')===1403; }
+  [['l3_sum_men',menOk,'men'],['l3_sum_age',ageOk,'age']].forEach(function(x){ $(x[0]).addEventListener('change',function(){ S['__l3_set_'+x[2]]=1; if(val(x[0])&&!x[1]()) A.bump('__l3_miss'); A.save(); update(); }); });
+
+  /* ---------- records and tags ---------- */
+  var RECS=[
+    {n:1,name:'The king\'s wall',short:'The king\'s wall',place:'on the front of the king\'s temple'},
+    {n:2,name:'The scribe\'s journal of the crew',short:'Scribe\'s journal',place:'read aloud at the guard house'},
+    {n:3,name:'The ration list',short:'Ration list',place:'posted at the village gate'},
+    {n:4,name:'Merer\'s day book',short:'Merer\'s day book',place:'in Wren\'s jar, though it was written at Giza long before'},
+    {n:5,name:'Nebnefer\'s tally on a flake of stone',short:'Nebnefer\'s tally',place:'in a workman\'s belt'}
+  ];
+  var KINDS=['a list','a receipt','a law code','a king\'s statement about himself','a daily log or journal','a personal note or tally','a poem or song','something else'];
+  document.querySelectorAll('[data-tag]').forEach(function(t){
+    var n=t.getAttribute('data-tag'), rc=RECS[n-1], o='<option value="">choose</option>'; KINDS.forEach(function(k){ o+='<option>'+k+'</option>'; });
+    t.innerHTML='<h3>Field tag · Record '+n+' · '+rc.name+'</h3><p class="small">Tag it as the thing it is, '+rc.place+'. Go by what it says and who held the pen. If it does not say why it was made, write that it does not say.</p>'+
+      '<label for="l3_r'+n+'_what">What kind of thing is it?</label><select id="l3_r'+n+'_what" data-key="l3_r'+n+'_what">'+o+'</select>'+
+      '<label for="l3_r'+n+'_who">Who made it, and who was it made for?</label><textarea class="short" id="l3_r'+n+'_who" data-key="l3_r'+n+'_who"></textarea>'+
+      '<label for="l3_r'+n+'_out">Name one person or group this record leaves out, and say what it does not tell you about them.</label><textarea class="short" id="l3_r'+n+'_out" data-key="l3_r'+n+'_out"></textarea>';
+  });
+  function tagOk(n){ return val('l3_r'+n+'_what')&&val('l3_r'+n+'_who').length>=15&&val('l3_r'+n+'_out').length>=20; }
+  function needs5(){ return val('l3_water')!=='obey'; }
+
+  /* ---------- the sit down ---------- */
+  var EXP=[
+    ['neb','Sit down beside a workman and ask why he is here',null,'<p>His name is Nebnefer. He is a stone cutter, like his father. "I am owed five and a half sacks. It is the eighteenth day and I have seen none of it. I have five people in my house. I did not come here to break anything. I came here to be seen."</p><p>He has a flat flake of white stone tucked into his belt, with marks on it.</p>'],
+    ['flake','Ask Nebnefer about the flake of stone in his belt','neb','<p>He hands it to you. He wrote it himself.</p><div class="tabtext">Second month of winter. Owed to the house of Nebnefer: 5½ sacks.\nDay 1: nothing. Day 10: nothing. Day 18: nothing.\nBorrowed from Khaemwaset: 1 sack. To be given back.\nFive in the house.</div><p>"The scribe keeps the crew\'s book," he says. "This is my book."</p>'],
+    ['scribe','Ask the scribe Amennakht what he is writing',null,'<p>Amennakht is sitting in the shade of the guard house with a reed pen and a roll across his knees. "I write what happened, in order, with the day on it. The vizier will read this. The crew will hear it read. I write it so that neither one can say I lied."</p><p>You ask whether his own grain is late too. He looks at you for a while. "I am paid from the same granary," he says, and goes back to writing.</p>'],
+    ['house','Go back up to the village and look in at Nebnefer\'s house',null,'<p>A woman is scraping the inside of a grain jar with her fingers. Two children are asleep in the front room in the middle of the day. In the lane outside, the slave woman who grinds grain for this row of houses is sitting beside her grinding stone with nothing to grind. Nobody has told her what happens to her if the sacks do not come.</p>'],
+    ['police','Watch the chief of police',null,'<p>The chief of police is a man named Montmose. His job is to keep order around the royal tombs. He stands at the edge of the crowd with his arms folded. He does not order the crew back to work.</p><p>Your scanner adds a note from later in the same journal: a few days from now, Montmose tells the crew to gather their tools, their wives, and their children, and says he will walk with them.</p>']
+  ];
+  var eh=''; EXP.forEach(function(x){ eh+='<button type="button" class="opt" data-exp="'+x[0]+'">'+x[1]+'</button>'; }); $('explore').innerHTML=eh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-exp]'); if(!b) return; var k=b.getAttribute('data-exp'), x=EXP.filter(function(q){ return q[0]===k; })[0]; if(x[2]&&!S['__l3_x_'+x[2]]){ A.toast('You have not met him yet. Sit down with the crew first.'); return; } A.set('__l3_x_'+k,1); });
+  var DEC=[
+    ['day','Load the donkey and carry water to the crew now, in daylight','Everyone will see you do it, including the officials.'],
+    ['night','Wait for dark and carry what you can on your own back','It will be much less water. Nobody will see.'],
+    ['obey','Stay at the well, as you were told','You keep your place with the water carriers and with the scribe.']
+  ];
+  var dh=''; DEC.forEach(function(x){ dh+='<button type="button" class="opt" data-dec="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>'; }); $('decide').innerHTML=dh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-dec]'); if(b) A.set('l3_water',b.getAttribute('data-dec')); });
+  function outcomeHtml(){
+    var d=val('l3_water'); if(!d) return '';
+    if(d==='day') return '<div class="found"><p><strong>What happens.</strong> You lead the donkey straight past the guard posts with every jar full. The crew drinks. The children drink first. Nebnefer puts a second flake of stone in your hand. "I scratched it twice. One for my house, and one for anybody who will carry it out of here."</p><p>At dusk Pay, the man who runs the water carriers, is waiting at the well. He does not touch you. He takes the donkey away from old Hori, who lent it to you, and tells him there is no work for him this month.</p></div>';
+    if(d==='night') return '<div class="found"><p><strong>What happens.</strong> After dark you carry three jars on a pole, in two trips. It is enough for the children and the oldest men. Most of the crew sat through the whole day with nothing. Nebnefer lets you copy his flake by the light of a lamp, mark for mark.</p><p>Nobody is punished. Nobody knows.</p></div>';
+    return '<div class="found"><p><strong>What happens.</strong> You stay at the well. The crew sits in the sun until dark. In the evening Nebnefer walks past you on the path up to the village and does not look at you. You never see what is on his flake of stone again.</p><p>At the guard house, the scribe Amennakht nods to you and makes room so you can hear him read.</p></div>';
+  }
+
+  /* ---------- satchel ---------- */
+  function avail(){ return RECS.filter(function(r){ return r.n!==5||needs5(); }).map(function(r){ return String(r.n); }); }
+  function carry(){ return (val('l3_carry')?val('l3_carry').split(','):[]).filter(Boolean); }
+  var sh=''; RECS.forEach(function(r){ sh+='<button type="button" class="satc" data-sat="'+r.n+'"><b>Record '+r.n+'</b><span data-satname="'+r.n+'">'+r.short+'</span></button>'; }); $('sat').innerHTML=sh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-sat]'); if(!b) return; var n=b.getAttribute('data-sat'), c=carry(), i=c.indexOf(n);
+    if(avail().indexOf(n)<0){ A.toast('Nebnefer never gave you that.'); return; }
+    if(i>=0) c.splice(i,1); else { if(c.length>=3){ A.toast('The satchel is full. Take one out first.'); return; } c.push(n); } A.set('l3_carry',c.sort().join(',')); });
+
+  /* ---------- calls and reveal ---------- */
+  var CALLS=[
+    {id:'1',name:'The king\'s wall',real:true,rec:'1'},
+    {id:'2',name:'The scribe\'s journal of the crew',real:true,rec:'2'},
+    {id:'3',name:'The ration list',real:true,rec:'3'},
+    {id:'4',name:'Merer\'s day book',real:true,rec:'4'},
+    {id:'5',name:'Nebnefer\'s tally on a flake of stone',real:false,rec:'5'},
+    {id:'6',name:'Amennakht, the scribe who kept the journal',real:true},
+    {id:'7',name:'The king\'s roll about the overflowing granary',real:true},
+    {id:'8',name:'The lines from Exodus 5',real:true}
+  ];
+  var gh=''; CALLS.forEach(function(r){ gh+='<div style="border-top:1px dashed #26385a;padding:.6rem 0"><strong>'+r.name+'</strong><div class="gbtn" data-g="'+r.id+'"><button type="button" class="lens" data-gv="real">real</button><button type="button" class="lens" data-gv="rendered">rendered</button></div></div>'; }); $('guesses').innerHTML=gh;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-gv]'); if(b){ if(S.__l3_revealed){ A.toast('The reveal is open. Your calls are locked.'); return; } A.set('l3_g'+b.parentNode.getAttribute('data-g'),b.getAttribute('data-gv')); } });
+  function gscore(){ var c=0; CALLS.forEach(function(t){ if(val('l3_g'+t.id)===(t.real?'real':'rendered')) c++; }); return c; }
+  var TRUTH={
+    '1':'Real. The temple still stands at a place now called Medinet Habu, across the Nile from the modern city of Luxor. Its walls show Ramesses the Third defeating invaders who came by sea in the eighth year of his reign, and the god Amun handing him a sword. The three lines are from those walls, in plainer words. The picture you scanned was drawn for this leap from the real scenes.',
+    '2':'Real. It is called the Strike Papyrus, and it is in the Museo Egizio in Turin, Italy. The scribe Amennakht wrote it. It is the earliest record anyone has found of workers stopping work together until they were paid. The four entries you read are from it, in plainer words.',
+    '3':'Real numbers. They come from the same papyrus, from its entry for day 17: the foreman 7½ sacks, the scribe 3¾, each workman 5½. Two short lists were joined into one for this leap. Scholars think the scribe drew the same amount again from the other half of the crew.',
+    '4':'Real. Merer\'s day book was found in 2013 in store caves at an old harbor on the Red Sea, by a French and Egyptian team. It is the oldest papyrus with writing on it that anyone has found, and parts of it are in the Egyptian Museum in Cairo. Wren and the jar were rendered. Nobody in Thebes had this roll.',
+    '5':'Rendered. Nebnefer, his family, Pay, and old Hori never lived. The kind of record is real. Thousands of written flakes of stone have been found at this village, with lists, letters, sketches, and complaints on them.',
+    '6':'Real. A scribe named Amennakht lived in this village and wrote the Strike Papyrus. Everything he said to you was rendered. Here is something real about him: later in the same papyrus, he stops the crew at a guard post when they try to take their complaint further, and warns them he will have them judged in court. He wrote that down too.',
+    '7':'Real. It is called the Great Harris Papyrus and it is in the British Museum in London. It was written when Ramesses the Third died, about five years after your leap. The museum\'s own curators describe the part about his reign as idealised, written to glorify the king.',
+    '8':'Real as a text. Those lines are in the book of Exodus in the King James Version, an English translation made in 1611. The Archive can tell you what the text says. It does not rule on whether a record is true.'
+  };
+  var LINKS={'1':[['Medinet Habu (Wikipedia)','https://en.wikipedia.org/wiki/Medinet_Habu']],'2':[['The Strike Papyrus at the Museo Egizio, Turin','https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/'],['The strikes at the workmen\'s village (Wikipedia)','https://en.wikipedia.org/wiki/Deir_el-Medina_strikes']],'4':[['Diary of Merer (Wikipedia)','https://en.wikipedia.org/wiki/Diary_of_Merer'],['Who built the pyramids? (PBS Nova)','https://www.pbs.org/wgbh/nova/article/who-built-the-pyramids/']],'7':[['The Great Harris Papyrus at the British Museum','https://www.britishmuseum.org/collection/object/Y_EA9999-3']]};
+
+  /* ---------- navigation ---------- */
+  var ORDER=['t0','t1','t2','t3','t4','t5','t6','t7'], cur='t0';
+  function missing(id){
+    var m=[];
+    if(id==='t1'){ if(scans()<3) m.push('Scan all three points on the wall.'); ['w1','w2','w3'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right line.'); }); if(!tagOk(1)) m.push('Finish the field tag.'); if(val('l3_bill1').length<20) m.push('Answer the bill.'); }
+    if(id==='t2'){ if(!S.__l3_read) m.push('Predict, then walk into the village.'); else { ['r1','r2'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right line.'); }); if(!menOk()) m.push('The sum is not right yet.'); if(!tagOk(3)) m.push('Finish the field tag.'); if(val('l3_bill2').length<20) m.push('Answer the bill.'); } }
+    if(id==='t3'){ ['j1','j2','j3'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right entry.'); }); ['neb','flake','scribe','house','police'].forEach(function(k){ if(!S['__l3_x_'+k]) m.push('There is more to look into.'); }); if(!val('l3_water')) m.push('Decide what to do about the water.'); if(val('l3_water_why').length<15) m.push('Say why.'); if(!tagOk(2)) m.push('Finish the field tag on Record 2.'); if(needs5()&&!tagOk(5)) m.push('Finish the field tag on Record 5.'); if(val('l3_bill3').length<20) m.push('Answer the bill.'); }
+    if(id==='t4'){ ['m1','m2'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right line.'); }); if(!ageOk()) m.push('The sum is not right yet.'); if(!tagOk(4)) m.push('Finish the field tag.'); }
+    if(id==='t5'){ if(carry().length!==3) m.push('Put three records in the satchel.'); if(val('l3_carry_why').length<20) m.push('Say why.'); }
+    if(id==='t6'){ if(!pkOk('h1')) m.push('Answer the question about the king\'s roll.'); if(val('l3_claim').length<40) m.push('Say whether both records could be true.'); if(!pkOk('x1')||!pkOk('x2')) m.push('Answer the two questions about the three records.'); if(val('l3_builders').length<40) m.push('Write what is the same and what is different.'); if(val('l3_exodus_who').length<20) m.push('Source the Exodus text.'); for(var i=0;i<CALLS.length;i++) if(!val('l3_g'+CALLS[i].id)){ m.push('Call all eight real or rendered.'); break; } if(val('l3_guess_why').length<20) m.push('Say what you are going by.'); }
+    if(id==='t7'){ if(val('l3_missing').length<20) m.push('Answer the last question.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='t0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='t7'&&!S.__l3_revealed){ S.__l3_revealed=1; S.__l3_done=1; S.__records=(S.__records||[]).filter(function(r){ return r.indexOf('l3_')!==0; }).concat(carry().map(function(n){ return 'l3_r'+n; })); A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__l3_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+
+  function chip(k,ok,key){ var c=document.querySelector('[data-chk="'+k+'"]'), has=val(key)&&S['__l3_set_'+k]; c.className='chip'+(ok?' ok':(has?' bad':'')); c.textContent=ok?'right':(has?'not yet':'not checked'); }
+  function update(){
+    Object.keys(PK).forEach(drawPk);
+    document.querySelectorAll('[data-spot]').forEach(function(h){ h.classList.toggle('done',!!S['__l3_scan_'+h.getAttribute('data-spot')]); });
+    $('villBox').style.display=S.__l3_read?'':'none'; $('walkIn').style.display=S.__l3_read?'none':''; $('l3_pred').disabled=!!S.__l3_read;
+    if(S.__l3_read) $('predOut').textContent='You predicted: '+(PRED[+val('l3_pred')]||'(nothing)')+'. Now read what the scanner found, and see how much of that holds up.';
+    chip('men',menOk(),'l3_sum_men'); chip('age',ageOk(),'l3_sum_age');
+    document.querySelectorAll('[data-exp]').forEach(function(b){ b.classList.toggle('used',!!S['__l3_x_'+b.getAttribute('data-exp')]); });
+    var fb=''; EXP.forEach(function(x){ if(S['__l3_x_'+x[0]]) fb+='<div class="found">'+x[3]+'</div>'; }); $('foundBox').innerHTML=fb;
+    $('decideWrap').style.display=(S.__l3_x_neb&&S.__l3_x_scribe)?'':'none';
+    document.querySelectorAll('[data-dec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-dec')===val('l3_water')); });
+    $('outcome').innerHTML=outcomeHtml();
+    var d=val('l3_water'); document.querySelector('[data-tag="5"]').style.display=(d==='obey')?'none':'';
+    var av=avail(), c=carry().filter(function(n){ return av.indexOf(n)>=0; }); if(c.join(',')!==carry().join(',')){ S.l3_carry=c.join(','); A.save(); }
+    document.querySelectorAll('[data-sat]').forEach(function(b){ var n=b.getAttribute('data-sat'); b.classList.toggle('sel',c.indexOf(n)>=0); b.style.opacity=av.indexOf(n)<0?.35:1; });
+    document.querySelector('[data-satname="5"]').textContent=d==='day'?'Nebnefer\'s tally, his own second flake':(d==='night'?'Your copy of Nebnefer\'s tally':'Nebnefer\'s tally (he never gave it to you)');
+    $('satCount').textContent='In the satchel: '+c.length+' of 3.';
+    var l1=(val('l1_carry')||'').split(','), l2=(val('l2_carry')||'').split(','), leftUr=val('l1_carry')&&l1.indexOf('2')<0, leftBab=val('l2_carry')&&l2.indexOf('4')<0&&l2.indexOf('5')<0;
+    $('satSay').textContent=(leftUr&&leftBab)?'"Three. In Ur you left the delivery tablet. In Babylon you left the loan tablet and the receipt, and those were the two things the judges asked to see. I am not going to tell you what to carry this time. I am telling you that I noticed."':'"Three. Think about who Tamsin will be standing in front of, and what those people will accept as proof."';
+    document.querySelectorAll('[data-g]').forEach(function(g){ var v=val('l3_g'+g.getAttribute('data-g')); g.querySelectorAll('[data-gv]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-gv')===v); }); });
+    var rh=''; CALLS.forEach(function(t){ var g=val('l3_g'+t.id), okk=g===(t.real?'real':'rendered'), took=t.rec&&c.indexOf(t.rec)>=0;
+      rh+='<div class="rev"><p><span class="stamp2 '+(t.real?'real':'rend')+'">'+(t.real?'real':'rendered')+'</span><strong>'+t.name+'</strong></p><p class="you">You called it '+(g||'nothing')+': '+(okk?'correct':'not this time')+'.'+(t.rec?(took?' In your satchel.':' Left in Thebes.'):'')+'</p><p>'+TRUTH[t.id]+'</p>'+(LINKS[t.id]?'<ul>'+LINKS[t.id].map(function(l){ return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a></li>'; }).join('')+'</ul>':'')+'</div>'; });
+    $('reveals').innerHTML=rh; $('revScore').textContent=gscore();
+    $('revSay').textContent=d==='day'?'"You carried the water in front of everyone. The crew drank, and a man trusted you with his own record. Then Hori lost his donkey and his month, and Hori had nothing to do with it. I am not telling you it was the wrong choice. I am telling you that somebody carried the weight of it, and it was not you. That is how the rot works, even when the choice is kind."':(d==='night'?'"You waited for dark. Nobody was punished, and the children drank. Most of the crew sat through that day with nothing, because you were being careful. Careful has a cost too. Somebody always carries it."':'"You stayed at the well. You kept your place, and you heard every word the scribe read. A man with five people in his house walked past you and would not look at you. The Archive has no record from his hand. Ask yourself whose records we end up keeping when we always stand where it is safe."');
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    A.hud();
+  }
+  function tagCount(){ return [1,2,3,4,5].filter(function(n){ return (n!==5||needs5())&&tagOk(n); }).length; }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 3:</b> finish Leap 2 first.'; return '<b>Leap 3 · Thebes · agent.</b> Records tagged: '+tagCount()+' of '+(needs5()?5:4)+'. Lines pointed to: '+Object.keys(PK).filter(pkOk).length+' of '+Object.keys(PK).length+'.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; }, DN={day:'Carried water to the crew in daylight',night:'Waited for dark and carried what I could',obey:'Stayed at the well as ordered'};
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 3: Thebes, agent half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n';
+    o+='## The king\'s wall\n**The bill: who did the work, who is it about, who can check it?**\n'+b('l3_bill1')+'\n\n';
+    o+='## The village with no well\n**My prediction before walking in:** '+(val('l3_pred')!==''?PRED[+val('l3_pred')]:'(none)')+'\n**Eight men at 5½ sacks:** '+b('l3_sum_men')+'\n**The bill: who eats without a line, and who goes short first?**\n'+b('l3_bill2')+'\n\n';
+    o+='## The crew sits down\n**Looked into:** '+(EXP.filter(function(x){ return S['__l3_x_'+x[0]]; }).map(function(x){ return x[1]; }).join('; ')||'nothing')+'\n**Decision about the water:** '+(DN[val('l3_water')]||'(none)')+'\n**Why:**\n'+b('l3_water_why')+'\n**The bill: who paid for my choice?**\n'+b('l3_bill3')+'\n\n';
+    o+='## What Wren left\n**How old the roll was in 1157 BCE:** '+b('l3_sum_age')+' years\n\n';
+    o+='## Field tags\n\n'; RECS.forEach(function(r){ if(r.n===5&&!needs5()){ o+='### Record 5: '+r.name+'\nNot tagged. Nebnefer never gave it to me.\n\n'; return; } o+='### Record '+r.n+': '+r.name+'\n**What kind of thing:** '+b('l3_r'+r.n+'_what')+'\n**Who made it, and who it was made for:**\n'+b('l3_r'+r.n+'_who')+'\n**Who it leaves out, and what it does not tell me about them:**\n'+b('l3_r'+r.n+'_out')+'\n\n'; });
+    o+='## The satchel\n**Carried home:** '+(carry().map(function(n){ return RECS[n-1].name; }).join('; ')||'(nothing)')+'\n**Left in Thebes:** '+(RECS.filter(function(r){ return carry().indexOf(String(r.n))<0; }).map(function(r){ return r.name; }).join('; '))+'\n**Why:**\n'+b('l3_carry_why')+'\n\n';
+    o+='## Two more records\n**The king\'s roll and the journal: could both be true?**\n'+b('l3_claim')+'\n\n**Three records about working for a king: same and different:**\n'+b('l3_builders')+'\n\n**Sourcing Exodus 5:**\n'+b('l3_exodus_who')+'\n\n';
+    o+='## Real or rendered\n'; CALLS.forEach(function(r){ o+='- '+r.name+': called '+b('l3_g'+r.id)+(S.__l3_revealed?' (it was '+(r.real?'real':'rendered')+')':'')+'\n'; });
+    o+='\n**What I went by this time:**\n'+b('l3_guess_why')+'\n\n**The strongest thing the Chair has, and what I left that Tamsin may need:**\n'+b('l3_missing')+'\n\n';
+    o+='## What the console checked\n- Lines pointed to correctly: '+Object.keys(PK).filter(pkOk).length+' of '+Object.keys(PK).length+' (wrong picks and wrong sums: '+A.count('__l3_miss')+')\n- Real or rendered calls correct: '+(S.__l3_revealed?gscore()+' of 8':'not revealed yet')+'\n';
+    return {text:o,name:'archive_leap3_agent'};
+  });
+
+  A.bind(); A.onChange(update);
+  if(!S.__l2c_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l3_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='t0'; show(st); }
+});
+</script>
+</body>
+</html>
