@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 3 · The Chair</title>
+<!-- The Archive · Leap 3, Chair half · v1 (Dec 15, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l3c_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .rec{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.2rem 1rem 1rem;margin:1rem 0}
+  .rec h3{margin-top:.9rem}
+  .facts{border-left:4px solid var(--amber);background:#1a1508;border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0;font-size:.97rem}
+  .facts .sig{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.2rem}
+  .mine{border-left:4px solid var(--line2);padding:.2rem .9rem;margin:.6rem 0;color:var(--muted);font-size:.95rem}
+  .mine b{color:var(--ink)}
+  .turn{border:1px solid var(--line2);border-radius:6px;margin:1.2rem 0;overflow:hidden}
+  .turn-head{background:#070d17;border-bottom:1px solid var(--line);padding:.45rem .9rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
+  .turn-body{padding:.4rem 1rem 1rem}
+  .msg{background:#10202a;border:1px solid #1f5560;border-radius:10px 10px 10px 2px;padding:.7rem .9rem;margin:.7rem 3rem .7rem 0}
+  .msg .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .msg p{margin:.3rem 0}
+  .msg.reply{border-color:var(--amber-d);background:#1d1808}.msg.reply .who{color:var(--amber)}
+  .delta{font-family:var(--mono);font-size:.82rem;margin:.4rem 0}.delta.up{color:var(--green)}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+  .pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .2rem}
+  .opts{display:flex;flex-direction:column;gap:.4rem;margin:.4rem 0}
+  .opt{font-family:var(--sans);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .opt,.sent .lens{cursor:default;opacity:.75}.sent .opt.sel,.sent .lens.sel{opacity:1}
+  .shelf{position:sticky;top:5.2rem;border:1px solid var(--line2);border-radius:6px;background:#0c1626;padding:.6rem .8rem;max-height:calc(100vh - 6.5rem);overflow:auto;font-size:.92rem}
+  .shelf h3{margin-top:.2rem}
+  .shelf details{border-top:1px dashed var(--line);padding:.4rem 0}.shelf summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
+  @media(max-width:900px){.two{grid-template-columns:1fr}.shelf{position:static;max-height:none}}
+  details.temple{border:1px dashed var(--line2);border-radius:6px;padding:.5rem .8rem;margin:.7rem 0;background:#0b1422}
+  details.temple summary{cursor:pointer;color:var(--amber);font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
+  .ending{border:1px solid var(--amber-d);border-radius:6px;background:#151008;padding:1rem 1.1rem;margin:1rem 0}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber);line-height:1}
+  pre.packet{white-space:pre-wrap;background:#070d17;border:1px solid var(--line);border-radius:6px;padding:.8rem;font-size:.82rem;max-height:14rem;overflow:auto;color:var(--muted)}
+  .lines{border:1px solid var(--line2);border-radius:6px;background:#0b1422;padding:.5rem .7rem;margin:.5rem 0}
+  .lines .qq{font-weight:600;margin:.1rem 0 .4rem}
+  .lines .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#131f33;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.4rem .65rem;margin:.28rem 0;cursor:pointer}
+  .lines .ln:hover{border-color:var(--teal)}.lines .ln.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .lines .ln{cursor:default;opacity:.7}.sent .lines .ln.sel{opacity:1}
+  .rb{border:1px solid var(--amber);border-radius:6px;background:#1a1508;padding:.6rem .8rem;margin:.6rem 0}
+</style>
+</head>
+<body>
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="eyebrow">Leap 3 · Thebes · the Chair</div>
+  <h2>The Chair is not ready for you</h2>
+  <div class="panel"><p>You take the Chair after you have been to Thebes yourself. Finish the agent half of Leap 3 first.</p></div>
+  <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+</section>
+
+<section class="screen" id="c0">
+  <div class="eyebrow">Leap 3 · Chair half · about 50 minutes</div>
+  <h2>Thebes, about 1157 BCE: the Chair</h2>
+  <div class="now"><strong>What to do now:</strong> read how this sitting works. Then unpack your satchel.</div>
+  <div class="say"><span class="who" data-chair></span>
+    <p>"The vizier is the king's highest official. He has heard about the crew sitting down, and he is sending two of his men to the village with a scribe from the granary. You cannot go back to Thebes, so Tamsin is going. She will stand with the crew as the niece of Nebnefer, the stone cutter you met."</p>
+    <div id="c0fb"></div>
+    <p>"<strong>First you unpack</strong> the three records you carried home and set their seals."</p>
+    <p>"<strong>Then you take the line.</strong> Tamsin will bring you four problems. For each one you choose a record and click the exact line that backs up what you are telling her, the same as in Babylon."</p>
+    <p>"<strong>One thing is new.</strong> Before Tamsin says your line out loud, she will read it back to you. If you hear it and it does not say what you meant, you can change it once. Changing it costs a little trust, because she is standing in front of officials while you make up your mind. It costs much less than a wrong line."</p>
+    <p>"The Sunken Temple is still under us if you find you left something you need. It still costs."</p>
+  </div>
+  <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="c1" type="button">Unpack the satchel</button></div>
+</section>
+
+<section class="screen" id="c1">
+  <div class="eyebrow">The Archive · the Chair's desk</div>
+  <h2>Unpack the satchel</h2>
+  <div class="now"><strong>What to do now:</strong> each record you carried home from Thebes is on the desk with your field tag. Read what the Archive found out. Some of it may not match what you wrote in the field. Then answer the questions under it, and copy each finished entry into your Archive doc.</div>
+  <div id="unpack"></div>
+  <div class="btns"><button class="btn ghost" data-go="c0" type="button">Back</button><button class="btn" data-go="c2" type="button">Take the line</button><span class="need" data-need="c1"></span></div>
+</section>
+
+<section class="screen" id="c2">
+  <div class="eyebrow">The Archive · the Chair · line open to Thebes</div>
+  <h2>The vizier's men at the village gate</h2>
+  <div class="now"><strong>What to do now:</strong> answer Tamsin one problem at a time. Read her message. Choose a record. Click the line in it that backs you up. Write your three parts. Choose what you are telling her to do. Press Send, listen to her read the line back, and then confirm it.</div>
+  <div class="two">
+    <div id="turns"></div>
+    <aside class="shelf" id="shelf" aria-label="Your Archive"></aside>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="c1" type="button">Back to the desk</button><button class="btn amber" data-go="c3" type="button">Bring Tamsin home</button><span class="need" data-need="c2"></span></div>
+</section>
+
+<section class="screen" id="c3">
+  <div class="eyebrow">Orrath · the Archive · Tamsin is home</div>
+  <h2>What the crew got</h2>
+  <div class="now"><strong>What to do now:</strong> read how the day ended and what was real behind it. Answer two questions. Then write your third Technology Ledger entry and file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="endTrust">0</span></div><div class="small mono">Tamsin's trust in the line, out of 100</div></div>
+  <div class="ending" id="ending"></div>
+  <div id="tally" class="tally"></div>
+
+  <h3>What was real behind the day</h3>
+  <div class="panel">
+    <p>Tamsin, Nebnefer, and the bargaining at the gate were rendered. So was the Sunken Temple. These things are in the real papyrus:</p>
+    <ul>
+      <li><strong>The empty granary.</strong> Later in that year the vizier really did send word that there was nothing in the granaries, and the crew really was given half.</li>
+      <li><strong>The scribe at the guard post.</strong> The scribe Amennakht really did stop the crew when they tried to take their complaint further, and really did warn them about the court. He wrote it in his own journal.</li>
+      <li><strong>The mayor.</strong> On another day the crew shouted at the mayor of Thebes as he went past, and he sent them fifty sacks to live on until Pharaoh gave a ration.</li>
+      <li><strong>The ending.</strong> The papyrus does not say how it ended. Other records show that the grain was late again in later years, and the crews sat down again.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <label for="l3c_cost">The crew could sit down, and a scribe wrote their words in a journal. Think about the slave woman at the grinding stone, the wives and children, and the water carriers. What could they do when the grain was late, and where are their words written down? Two or three sentences.</label>
+    <textarea id="l3c_cost" data-key="l3c_cost"></textarea>
+    <label for="l3c_plain">Think about what you carried home this time and what you carried from Ur and Babylon. What could Tamsin do today with these records that she could not have done with the king's wall? Two sentences.</label>
+    <textarea class="short" id="l3c_plain" data-key="l3c_plain"></textarea>
+  </div>
+
+  <h3>Your Technology Ledger, entry 3: monuments</h3>
+  <p>Your first two entries were writing and written law. Both of those solved a problem somebody had. This entry is the king's wall, and the pyramid that Merer's crew carried stone for.</p>
+  <div class="panel">
+    <label for="l3c_led_solves">What does a monument like the king's wall do for the king? Is that a problem it solves for ordinary people, or only for him? Use the wall as your example. Two sentences.</label>
+    <textarea class="short" id="l3c_led_solves" data-key="l3c_led_solves"></textarea>
+    <label for="l3c_led_costs">What did it cost, and who paid? Think about the men who cut it and about where the grain went. Two sentences.</label>
+    <textarea class="short" id="l3c_led_costs" data-key="l3c_led_costs"></textarea>
+    <label for="l3c_led_believed">The wall and the scribe's journal are both real, and they were made a short walk apart. If you wanted to know what life was like in year 29, which would you trust more, and what would you still not trust it for? Two sentences.</label>
+    <textarea class="short" id="l3c_led_believed" data-key="l3c_led_believed"></textarea>
+  </div>
+
+  <p><strong>Next:</strong> Mohenjo-daro, on the Indus river, where there is writing everywhere and nobody alive can read a word of it.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="c3"></span><button class="btn ghost" id="resetBtn" type="button" style="display:none">Reset the Chair half (testing only)</button></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 3, Chair half · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+  var water=val('l3_water')||'night';
+
+  /* ---------- records ---------- */
+  var REC={
+    t1:{name:'The king\'s wall',short:'The king\'s wall',facts:'Real. The front wall of the temple Ramesses the Third built for himself and the god Amun. It is about a war in the eighth year of his reign. The king\'s artists and stone cutters made it on his orders. It says nothing about them, and nothing about grain.',
+      lines:['The foreign lands made a plot in their islands. No land could stand before their arms.','Those who reached my border, their seed is no more.','The god Amun says: Receive the sword, my son, and strike down the chiefs of every foreign land.']},
+    t2:{name:'The scribe\'s journal of the crew',short:'Scribe\'s journal',facts:'Real. The scribe Amennakht wrote it. He was the crew\'s own scribe, he lived in the village, and he was paid from the same granary as the men. He wrote it as the official record of the crew, for the vizier to read. On day 10 he stood with the foremen and called the crew to come back inside. He still wrote down what the crew said, in their words.',
+      lines:['Day 10: The crew passed the five guard posts, saying: We are hungry. Eighteen days of this month have already gone by.','Day 10: The scribe of the tomb, the two foremen, and the deputies called to them: Come inside. They would not come.','Day 12: They said: We have come because of hunger and thirst. Write to Pharaoh, our good lord, about it. Write to the vizier, our superior.','Day 12: On that day a month\'s ration was handed over to them.']},
+    t3:{name:'The ration list',short:'Ration list',facts:'Real numbers. A scribe wrote it, because the crew\'s rations were the scribe\'s job. The guards only stood at the gate where it was posted. It lists four kinds of people: the foreman, the scribe, eight workmen, and then two young men and one slave woman. Only the woman is a slave.',
+      lines:['The foreman: 7½ sacks.','The scribe: 3¾ sacks.','8 men, each one 5½ sacks.','2 young men and 1 slave woman: given their share.']},
+    t4:{name:'Merer\'s day book',short:'Merer\'s day book',facts:'Real. Written about 2560 BCE by Merer, an inspector who led about forty boatmen carrying stone to the Great Pyramid. He wrote it as a work log for the officials above him. It is 1,403 years older than the strike.',
+      lines:['Day 25: Merer spends the day with his crew hauling stones in Tura South.','Day 26: Merer sets off from Tura South, loaded with stone, for Akhet-Khufu.','Day 27: Sets sail from She-Khufu, loaded with stone, for Akhet-Khufu.','Day 28: Sets sail from Akhet-Khufu in the morning, going back up the river.','Another day: A director casts off for Heliopolis to bring us food.']},
+    t5:{name:'Nebnefer\'s tally on a flake of stone',short:water==='day'?'Nebnefer\'s tally, his own flake':'Your copy of Nebnefer\'s tally',facts:'Rendered, standing for a real kind of record. A workman wrote it himself, for himself and his family, because he wanted his own count of what he was owed. It is one man\'s record. No official sealed it or checked it.',
+      lines:['Second month of winter. Owed to the house of Nebnefer: 5½ sacks.','Day 1: nothing. Day 10: nothing. Day 18: nothing.','Borrowed from Khaemwaset: 1 sack. To be given back.','Five in the house.']}
+  };
+  var OLD={u0:'Gilgamesh, first lines',u1:'Ur: ration list',u2:'Ur: delivery tablet',u3:'Ur: king\'s laws',u4:'Ur: cut shell',u5:'Ur: flood song note',b1:'Babylon: stone, opening and closing',b2:'Babylon: injury laws',b3:'Babylon: debt and widow laws',b4:'Babylon: loan tablet',b5:'Babylon: receipt'};
+  Object.keys(OLD).forEach(function(k){ REC[k]={name:OLD[k],short:OLD[k],facts:'From an earlier leap, in another land and another time.',lines:[]}; });
+  function list(key,pre){ return (val(key)?val(key).split(','):[]).filter(Boolean).map(function(n){ return pre+n; }); }
+  function carry(){ var c=list('l3_carry','t'); if(!c.length&&A.unlocked) c=['t2','t3','t5']; return c; }
+  function held(){ return carry().concat(['u0']).concat(list('l1_carry','u')).concat(list('l2_carry','b')); }
+  var SEALS=[['when','When and where was it made?',10],['for','Who was it made for? Think about who would read it or use it.',10],['believe','What does the maker want the reader to believe?',15],['use','What can this record prove to an official, and what is it useless for? Every record is useless for something.',25]];
+  function recOk(k){ return SEALS.every(function(s){ return val('l3c_'+k+'_'+s[0]).length>=s[2]; }); }
+  function buildUnpack(){
+    var h='';
+    carry().forEach(function(k){ var n=k.slice(1);
+      h+='<div class="rec"><h3>'+REC[k].name+'</h3>'+
+        '<div class="mine"><b>Your field tag from Thebes.</b> Kind of thing: '+esc(val('l3_r'+n+'_what')||'(blank)')+'. Who made it, and who it was for: '+esc(val('l3_r'+n+'_who')||'(blank)')+'</div>'+
+        '<div class="facts"><span class="sig">What the Archive found out</span>'+REC[k].facts+'</div>';
+      SEALS.forEach(function(s){ h+='<label for="l3c_'+k+'_'+s[0]+'">'+s[1]+'</label><textarea class="short" id="l3c_'+k+'_'+s[0]+'" data-key="l3c_'+k+'_'+s[0]+'"></textarea>'; });
+      h+='<label for="l3c_out'+k+'">Who does it leave out? Your answer from Thebes is in the box. Check it against what the Archive found out, and fix anything that does not match.</label><textarea class="short" id="l3c_out'+k+'" data-key="l3_r'+n+'_out"></textarea>';
+      h+='<div class="btns" style="margin:.8rem 0 0"><button class="btn ghost" type="button" data-copy="'+k+'">Copy this entry for your Archive doc</button></div></div>';
+    });
+    $('unpack').innerHTML=h;
+  }
+  function entryText(k){ var n=k.slice(1); return 'Record: '+REC[k].name+'\nBrought back from: Thebes, Leap 3\nWhat is it: '+val('l3_r'+n+'_what')+'\nWho made it, and who it was for: '+val('l3_r'+n+'_who')+'\nWhen and where: '+val('l3c_'+k+'_when')+'\nWho was it for: '+val('l3c_'+k+'_for')+'\nWhat the maker wants believed: '+val('l3c_'+k+'_believe')+'\nWho it leaves out: '+val('l3_r'+n+'_out')+'\nWhat it can prove, and what it is useless for: '+val('l3c_'+k+'_use')+'\n'; }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-copy]'); if(b) A.copyText(entryText(b.getAttribute('data-copy')),'Entry copied. Paste it into your Archive doc.'); });
+
+  /* ---------- orders: what she noticed ---------- */
+  (function(){
+    var c=carry(), h='', plain=['t2','t3','t5'].filter(function(k){ return c.indexOf(k)>=0; }).length;
+    if(plain>=2) h+='<p>"Before anything else. You carried the plain records this time: the things a village scribe and a stone cutter wrote. In Ur and in Babylon you left that kind behind. Watch what Tamsin can do with them today."</p>';
+    else h+='<p>"You carried the grand records again. Tamsin is going to be asked about days and sacks. Watch what she can do with what you brought."</p>';
+    if(val('l3_g2')==='rendered'||val('l3_g3')==='rendered'||val('l3_g6')==='rendered') h+='<p>"One thing to fix. You told me a record is probably real if somebody important made it, and probably rendered if some ordinary person did. That rule cost you three calls. The journal, the ration list, and the scribe himself were all real, and a village scribe made them. Important people are not the only ones who leave real records. Drop that rule."</p>';
+    $('c0fb').innerHTML=h;
+  })();
+
+  /* ---------- the four problems ---------- */
+  var TURNS=[
+    {n:1,title:'"They have been paid"',fits:{t2:[0,3],t5:[1]},half:{},
+     msg:['Chair, it is Tamsin. I am in the village as the niece of Nebnefer, the stone cutter. Two men from the vizier have come up the hill with a scribe from the granary.','The granary scribe has just said, in front of everyone, that this crew has had its grain and is making trouble over nothing. I am going to call him a thief to his face. Yes?'],
+     acts:['Tell her yes: call him a thief.','Tell her to say what the record says: how many days had gone by with no grain, and the day it finally came.','Tell her to stay quiet and let the foremen do the talking.'],pts:[-10,15,0],
+     rep:['I called him a thief. He asked me what I had seen him steal. I had nothing to show him. One of the vizier\'s men wrote something down about me.','I said it with the days, the way you gave it to me. The grain was late through day 10, and it was handed over on day 12. The granary scribe opened his mouth and shut it again. Then one of the vizier\'s men said, "So it was paid, and it was late." That is the first time anybody from across the river has said the word late.','I stayed quiet and the foremen talked. They are paid more than the men, Chair. They did not push very hard.'],
+     own:'I called him a thief. He asked what I had seen him steal, and I had nothing to show.'},
+    {n:2,title:'How much is owed',fits:{t3:[2]},half:{t5:[0]},
+     msg:['Now they are bargaining. The vizier\'s man says each workman can have one sack today and should be glad of it. Nebnefer is looking at me.','I am going to say every man is owed ten sacks. If I ask high, they will meet us in the middle. Yes?'],
+     acts:['Tell her yes: say ten sacks a man.','Tell her to say exactly what each workman is owed, from the record, and to ask for exactly that.','Tell her to take the one sack.'],pts:[-10,15,-5],
+     rep:['I said ten. The granary scribe laughed and pulled out his own copy of the list. It says five and a half. Now every other number I say today sounds made up too.','I said five and a half sacks for each workman, the same as the list at the gate. The granary scribe checked it against his own copy, and it matched. They cannot call it greed when it is their own number.','I told them one sack was fine. Nebnefer has five people in his house. He did not say anything to me.'],
+     own:'I said ten sacks. Their scribe had the real list, and it says five and a half. After that they stopped listening to my numbers.'},
+    {n:3,title:'"Nothing in the granaries"',fits:{t2:[2]},half:{},
+     msg:['The vizier\'s man has read out a message from the vizier himself. It says there is nothing in the granaries, and the crew will get half.','Chair, I can see the king\'s temple from here. The wall says he crushed the raiders from the sea. A king that mighty has grain. I am going to point at the wall and call the vizier a liar. Yes?'],
+     acts:['Tell her yes: point at the wall and call the vizier a liar.','Tell her to ask for what the crew itself asked for, which is that Pharaoh be written to. And to ask that today\'s half be written down as half, with the rest still owed.','Tell her to take the half and go home.'],pts:[-10,15,-5],
+     rep:['I pointed at the wall. The vizier\'s man said the wall is about a war. He asked me to show him one word on it about grain, and I could not. Then he asked who I was, to call the vizier a liar.','I asked them to write to Pharaoh, the way the crew asked on day 12. And I asked that the half be written down as half. The vizier\'s man did not like it. He agreed, because that request was already in the scribe\'s journal and he knows the vizier will read the journal. Half the grain came today. The other half is written down as owed.','They took the half. Nothing was written down about the rest. I do not think the rest is coming.'],
+     own:'I called the vizier a liar and pointed at a wall that says nothing about grain. They asked who I was.'},
+    {n:4,title:'The scribe at the guard post',fits:{t2:[1]},half:{},
+     msg:['The crew wants to walk down to the market gate and complain to the vizier\'s people there. The scribe Amennakht is standing in the path at the guard post.','But he is one of us, Chair. He lives in the village. He is the one who wrote down "We are hungry." He will step aside if I ask him. I am going to tell the crew to follow me past him. Yes?'],
+     acts:['Tell her yes: he is on the crew\'s side, so walk past him.','Tell her he stood with the foremen on day 10, so she should not count on him. She should not push past him either. She should ask him to write in the journal that the crew was stopped today.','Tell her to take the journal away from him, so the crew controls it.'],pts:[-10,15,-10],
+     rep:['I told them to follow me. He did not step aside. He said he would see every one of us judged in court, and he meant it. The crew went back up the hill. He is not one of us, Chair. You could have told me that.','I did not push. I asked him to write that the crew was stopped at the guard post on this day, and who stopped them. He looked at me for a long time, and then he wrote it. He warned us about the court, and he wrote that down as well. I do not think he is on our side. I think he is on the side of the book. That may turn out to be worth more.','I grabbed for the roll. Two guards had me by the arms before I touched it. Even the crew looked away. That journal is the only place their own words are written down, and I tried to take it.'],
+     own:'I thought he would step aside. He threatened us with the court. He stood with the foremen on day 10, and I should have known that.'}
+  ];
+  var HALLS=['The drowned hall','The stair of lamps','The sealed niche'];
+  var EMPTY=['Shelves of papyrus gone to black paste. Whatever was written here, the water has it now.','Lamp brackets all the way down, and nothing on the ledges but silt and one broken reed pen.','The seal on the niche is whole. Inside is an empty basket and a tag with a name you cannot read.'];
+  var TEMPLE={
+    1:{at:2,name:'Temple fragment: two lines from a scribe\'s journal',lines:['Day 10: the crew said that eighteen days of this month have already gone by.','Day 12: a month\'s ration was handed over to them.'],right:[0,1]},
+    2:{at:0,name:'Temple fragment: a torn ration list',lines:['8 men, each one 5½ sacks.','The foreman: 7½ sacks.'],right:[0]},
+    3:{at:1,name:'Temple fragment: a worn journal entry',lines:['They said: Write to Pharaoh, our good lord, about it.','Write to the vizier, our superior.'],right:[0,1]},
+    4:{at:1,name:'Temple fragment: a worn journal entry',lines:['The scribe of the tomb and the two foremen called to them: Come inside.','They would not come.'],right:[0]}
+  };
+  var REFUSE='Wait. What is that from? The vizier\'s men are looking at me. Give me a record I can read to them, or tell me to go ahead without one.';
+  function tOf(n){ return TURNS[n-1]; }
+  function sent(t){ return !!S['__l3c_t'+t.n+'_sent']; }
+  function digs(t){ var c=0; for(var k=0;k<3;k++) if(S['__l3c_t'+t.n+'_dig'+k]) c++; return c; }
+  function templeFound(t){ return !!S['__l3c_t'+t.n+'_dig'+TEMPLE[t.n].at]; }
+  function linesFor(t){ var r=val('l3c_t'+t.n+'_rec'); if(r==='temple') return TEMPLE[t.n].lines; if(REC[r]) return REC[r].lines; return []; }
+  function turnReady(t){ var p='l3c_t'+t.n; return val(p+'_found').length>=15&&val(p+'_who').length>=10&&val(p+'_do').length>=10&&val(p+'_act')!==''&&(linesFor(t).length===0||val(p+'_line')!==''); }
+  function trust(){ var v=60; TURNS.forEach(function(t){ v+=(+S['__l3c_t'+t.n+'_delta']||0); }); return Math.max(0,Math.min(100,v)); }
+  function send(t,force,confirmed){
+    if(sent(t)) return; var p='l3c_t'+t.n, r=val(p+'_rec'), a=+val(p+'_act'), ln=val(p+'_line')===''?-1:+val(p+'_line'), d, kind;
+    if(r===''||r==='none'){
+      if(!(val(p+'_found').length>=15&&val(p+'_do').length>=10&&val(p+'_act')!=='')){ A.toast('Write your parts and choose what to tell her first.'); return; }
+      if(!force){ S['__l3c_t'+t.n+'_asked']=1; A.save(); update(); return; } d=-15; kind='none';
+    } else {
+      if(!turnReady(t)){ A.toast(linesFor(t).length&&val(p+'_line')===''?'Click the line in the record that backs you up.':'Write all three parts and choose what to tell her first.'); return; }
+      if(linesFor(t).length&&!confirmed){ S['__l3c_t'+t.n+'_rb']=1; A.save(); update(); return; }
+      if(r==='temple'){ if(TEMPLE[t.n].right.indexOf(ln)>=0){ d=t.pts[a]>0?10:t.pts[a]; kind='temple'; } else { d=-8; kind='misread'; } }
+      else if(t.fits[r]){ if(t.fits[r].indexOf(ln)>=0){ d=t.pts[a]; kind='fit'; } else { d=-8; kind='misread'; } }
+      else if(t.half[r]){ if(t.half[r].indexOf(ln)>=0){ d=Math.round(t.pts[a]/3); kind='half'; } else { d=-8; kind='misread'; } }
+      else { d=-10; kind=(r==='t1'&&t.n===3)?'wall':(REC[r].lines.length?'wrong':'old'); }
+    }
+    d-=3*digs(t); if(S['__l3c_t'+t.n+'_repick']) d-=2;
+    S['__l3c_t'+t.n+'_delta']=d; S['__l3c_t'+t.n+'_kind']=kind; S['__l3c_t'+t.n+'_sent']=1; S['__l3c_t'+t.n+'_rb']=0; S.__trust=trust(); S['__l3c_t'+t.n+'_after']=trust(); A.save(); A.changed();
+  }
+  function good(t){ var k=S['__l3c_t'+t.n+'_kind']; return (k==='fit'||k==='temple'||k==='half')&&t.pts[+val('l3c_t'+t.n+'_act')]>0; }
+  function replyHtml(t){
+    var k=S['__l3c_t'+t.n+'_kind'], a=+val('l3c_t'+t.n+'_act'), d=+S['__l3c_t'+t.n+'_delta']||0, txt;
+    if(k==='fit') txt=t.rep[a]; else if(k==='temple') txt='You were gone a while, and the vizier\'s men noticed me stalling. '+t.rep[a]; else if(k==='half') txt='That is one man\'s own note, and the officials only half trust it. It pointed the right way. '+t.rep[a];
+    else if(k==='misread') txt='I read them the line you pointed to. It does not say what you told me it says, Chair, and they could hear that. I had to go on without it. '+t.own;
+    else if(k==='wall') txt='You sent me the king\'s wall. I read them the line. It is about a war, Chair. There is not one word on it about grain. '+t.own;
+    else if(k==='old') txt='That record is from another land and another time. Nobody at this gate has heard of it. '+t.own;
+    else if(k==='wrong') txt='I looked at what you sent. That record has nothing to say about this. I went with my own plan. '+t.own;
+    else txt='You sent it with nothing behind it, so I trusted my own judgment. '+t.own;
+    return '<div class="msg reply"><span class="who">Tamsin · Thebes</span><p>"'+txt+'"</p></div><div class="delta '+(d>0?'up':(d<0?'down':'flat'))+'">Trust in the line '+(d>0?'up '+d:(d<0?'down '+(-d):'unchanged'))+'. Now '+(S['__l3c_t'+t.n+'_after']!=null?S['__l3c_t'+t.n+'_after']:trust())+' of 100.</div>';
+  }
+  function buildTurns(){
+    var h='';
+    TURNS.forEach(function(t){
+      var p='l3c_t'+t.n, picks='';
+      held().forEach(function(k){ picks+='<button type="button" class="lens" data-rec="'+k+'" data-t="'+t.n+'">'+REC[k].short+'</button>'; });
+      picks+='<button type="button" class="lens" data-rec="temple" data-t="'+t.n+'" data-templepick="'+t.n+'" style="display:none">Temple fragment</button><button type="button" class="lens" data-rec="none" data-t="'+t.n+'">No record</button>';
+      var acts=''; t.acts.forEach(function(a,ix){ acts+='<button type="button" class="opt" data-act="'+ix+'" data-t="'+t.n+'">'+a+'</button>'; });
+      h+='<div class="turn" id="turn'+t.n+'"><div class="turn-head"><span>Problem '+t.n+' of 4 · '+t.title+'</span><span data-tstat="'+t.n+'"></span></div><div class="turn-body">'+
+        '<div class="msg"><span class="who">Tamsin · Thebes</span>'+t.msg.map(function(m){ return '<p>"'+m+'"</p>'; }).join('')+'</div>'+
+        '<label>Which record in your Archive are you relying on?</label><div class="pick">'+picks+'</div>'+
+        '<details class="temple" data-temple="'+t.n+'"><summary>I do not have what I need. Search the Sunken Temple.</summary><p class="small">Each hall you search costs time. Tamsin is standing in front of the vizier\'s men, and her trust drops by 3 for every hall. One hall holds something useful for this problem.</p><div class="pick">'+HALLS.map(function(hn,k){ return '<button type="button" class="lens" data-dig="'+k+'" data-t="'+t.n+'">'+hn+'</button>'; }).join('')+'</div><div data-dug="'+t.n+'"></div></details>'+
+        '<div data-lines="'+t.n+'"></div>'+
+        '<label for="'+p+'_found">1. What I found. Say what that line says, in your own words. Add nothing the line does not say.</label><textarea class="short" id="'+p+'_found" data-key="'+p+'_found"></textarea>'+
+        '<label for="'+p+'_who">2. Who made it. This tells her how far the officials will trust it.</label><textarea class="short" id="'+p+'_who" data-key="'+p+'_who"></textarea>'+
+        '<label for="'+p+'_do">3. What to do. Tell her in your own words.</label><textarea class="short" id="'+p+'_do" data-key="'+p+'_do"></textarea>'+
+        '<label>Which of these is closest to what you just told her?</label><div class="opts">'+acts+'</div>'+
+        '<div data-ask="'+t.n+'"></div><div class="btns" style="margin:.8rem 0 0" data-sendrow="'+t.n+'"><button class="btn" type="button" data-send="'+t.n+'">Send to Tamsin</button></div><div data-reply="'+t.n+'"></div></div></div>';
+    });
+    $('turns').innerHTML=h;
+  }
+  function clearRb(t){ S['__l3c_t'+t.n+'_rb']=0; S['__l3c_t'+t.n+'_asked']=0; }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rec]'), t;
+    if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clearRb(t); S['l3c_t'+t.n+'_line']=''; A.set('l3c_t'+t.n+'_rec',b.getAttribute('data-rec')); return; }
+    b=e.target.closest('[data-line]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clearRb(t); A.set('l3c_t'+t.n+'_line',b.getAttribute('data-line')); return; }
+    b=e.target.closest('[data-dig]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; A.set('__l3c_t'+t.n+'_dig'+b.getAttribute('data-dig'),1); return; }
+    b=e.target.closest('[data-act]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clearRb(t); A.set('l3c_t'+t.n+'_act',b.getAttribute('data-act')); return; }
+    b=e.target.closest('[data-send]'); if(b){ send(tOf(+b.getAttribute('data-send')),false,false); return; }
+    b=e.target.closest('[data-confirm]'); if(b){ send(tOf(+b.getAttribute('data-confirm')),false,true); return; }
+    b=e.target.closest('[data-repick]'); if(b){ t=tOf(+b.getAttribute('data-repick')); if(sent(t)) return; S['__l3c_t'+t.n+'_repick']=1; S['__l3c_t'+t.n+'_rb']=0; A.set('l3c_t'+t.n+'_line',''); A.toast('Read the lines again and click the one you mean.'); return; }
+    b=e.target.closest('[data-force]'); if(b){ send(tOf(+b.getAttribute('data-force')),true,false); return; }
+  });
+
+  function buildShelf(){
+    var h='<h3>Your Archive</h3><p class="small">This is everything the Chair has. Open a record to read its lines.</p>';
+    held().forEach(function(k){ h+='<details><summary>'+REC[k].short+'</summary><p>'+REC[k].facts+'</p>'+(REC[k].lines.length?'<ul>'+REC[k].lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul>':'')+'</details>'; });
+    TURNS.forEach(function(t){ if(templeFound(t)) h+='<details><summary>'+TEMPLE[t.n].name+'</summary><ul>'+TEMPLE[t.n].lines.map(function(l){ return '<li>'+l+'</li>'; }).join('')+'</ul><p class="small">Found in the Sunken Temple. A worn copy, maker unknown.</p></details>'; });
+    var left=['t1','t2','t3','t4','t5'].filter(function(k){ return carry().indexOf(k)<0; });
+    h+='<details><summary>Left in Thebes</summary><p class="small">'+(left.length?left.map(function(k){ return REC[k].name; }).join(', ')+'. The Chair does not have these.':'Nothing.')+'</p></details>';
+    $('shelf').innerHTML=h;
+  }
+
+  function endingHtml(){
+    var v=trust(), h='';
+    h+='<p><strong>Whether it was late.</strong> '+(good(TURNS[0])?'The vizier\'s men said out loud that the grain was paid late. It is a small thing to say. Nobody from across the river had said it before.':'The granary scribe\'s story stood: the crew was paid, and the crew made trouble. Nobody put the days in front of him.')+'</p>';
+    h+='<p><strong>How much.</strong> '+(good(TURNS[1])?'The number everyone argued from was five and a half sacks a man, because it was the officials\' own number.':'The officials set the number themselves, because the crew\'s side gave them one they could laugh at or one that was too small.')+'</p>';
+    h+='<p><strong>The half ration.</strong> '+(good(TURNS[2])?'Half the grain came. The other half is written down as owed, and a message went to Pharaoh.':'Half the grain came. Nothing says the other half is owed.')+'</p>';
+    h+='<p><strong>The journal.</strong> '+(good(TURNS[3])?'The scribe wrote that he stopped the crew at the guard post. It is in the journal in his own hand, and it is still there three thousand years later.':'The crew learned at the guard post which side the scribe stands on. They learned it the hard way.')+'</p>';
+    h+='<p>'+(v>=90?'Tamsin came home dusty and pleased. "Every line you gave me was really there," she said. "A list of sacks and a book of days. I would not have guessed those could beat a vizier\'s man."':(v>=60?'Tamsin came home tired. "Most of what you sent me held," she said. "Where it did not, I could feel the difference between a record and a guess."':(v>=35?'Tamsin stopped asking the line before the end. "I could not tell any more when a line really said what you told me. In front of officials that is everything."':'Tamsin came home late and would not talk about it. "Next time," she said, "read it before you send it."')))+'</p>';
+    return h;
+  }
+
+  var ORDER=['c0','c1','c2','c3'], cur='c0';
+  function missing(id){
+    var m=[];
+    if(id==='c1'){ carry().forEach(function(k){ if(!recOk(k)) m.push('Finish the seals on '+REC[k].short+'.'); }); }
+    if(id==='c2'){ TURNS.forEach(function(t){ if(!sent(t)) m.push('Problem '+t.n+' has not been sent.'); }); }
+    if(id==='c3'){ if(val('l3c_cost').length<25) m.push('Answer the question about who could not sit down.'); if(val('l3c_plain').length<20) m.push('Answer the question about what you carried.'); if(val('l3c_led_solves').length<25||val('l3c_led_costs').length<25||val('l3c_led_believed').length<25) m.push('Finish your Ledger entry.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='c0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='c3'&&!S.__l3c_done&&TURNS.every(sent)){ S.__l3c_done=1; A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__l3c_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+  if(A.unlocked){ $('resetBtn').style.display=''; $('resetBtn').addEventListener('click',function(){ Object.keys(S).forEach(function(k){ if(k.indexOf('l3c_')===0||k.indexOf('__l3c_')===0) delete S[k]; }); A.save(); location.reload(); }); }
+
+  var KN={fit:'sourced',temple:'sourced from the Sunken Temple',half:'partly sourced',misread:'the line did not say it',wall:'the wall says nothing about grain',old:'a record from another land',wrong:'wrong record',none:'no record'};
+  function update(){
+    var firstOpen=0; TURNS.forEach(function(t){ if(!firstOpen&&!sent(t)) firstOpen=t.n; });
+    TURNS.forEach(function(t){
+      var box=$('turn'+t.n), s=sent(t), p='l3c_t'+t.n, r=val(p+'_rec');
+      box.style.display=(s||t.n===firstOpen)?'':'none'; box.classList.toggle('sent',s);
+      box.querySelectorAll('[data-rec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-rec')===r); });
+      box.querySelectorAll('[data-act]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-act')===val(p+'_act')); });
+      box.querySelectorAll('textarea').forEach(function(x){ x.readOnly=s; });
+      box.querySelector('[data-templepick]').style.display=templeFound(t)?'':'none';
+      box.querySelectorAll('[data-dig]').forEach(function(b){ b.classList.toggle('full',!!S['__l3c_t'+t.n+'_dig'+b.getAttribute('data-dig')]); });
+      var dg=''; for(var k=0;k<3;k++) if(S['__l3c_t'+t.n+'_dig'+k]) dg+=(k===TEMPLE[t.n].at?'<div class="facts"><span class="sig">'+HALLS[k]+' · '+TEMPLE[t.n].name+'</span>'+TEMPLE[t.n].lines.join(' ')+' <em>It is now in your Archive for this problem. Choose "Temple fragment" above to rely on it.</em></div>':'<p class="small"><strong>'+HALLS[k]+'.</strong> '+EMPTY[k]+'</p>');
+      box.querySelector('[data-dug]').innerHTML=dg;
+      var ls=linesFor(t), lh='';
+      if(r&&r!=='none'){ if(ls.length){ lh='<div class="lines"><div class="qq">Click the line that backs up what you are about to tell her. Read the whole line first.</div>'+ls.map(function(l,ix){ return '<button type="button" class="ln'+(val(p+'_line')===String(ix)?' sel':'')+'" data-line="'+ix+'" data-t="'+t.n+'">'+l+'</button>'; }).join('')+'</div>'; } else lh='<div class="lines"><div class="qq">This record is from another land and another time. It has no lines about Thebes.</div></div>'; }
+      box.querySelector('[data-lines]').innerHTML=lh;
+      box.querySelector('[data-tstat]').textContent=s?'sent':'open';
+      var rb=!s&&S['__l3c_t'+t.n+'_rb']&&val(p+'_line')!==''&&ls[+val(p+'_line')];
+      box.querySelector('[data-sendrow]').style.display=(s||rb)?'none':'';
+      var ah='';
+      if(!s&&S['__l3c_t'+t.n+'_asked']) ah='<div class="msg reply"><span class="who">Tamsin · Thebes</span><p>"'+REFUSE+'"</p></div><p class="small">Choose a record above and send again, or <button class="btn ghost" type="button" data-force="'+t.n+'">send it anyway, with no record</button></p>';
+      if(rb) ah='<div class="rb"><div class="msg reply"><span class="who">Tamsin · Thebes</span><p>"Before I say it out loud. This is the line I am about to read to them:"</p><p><em>'+ls[+val(p+'_line')]+'</em></p><p>"Is that the line you mean?"</p></div><div class="btns" style="margin:.5rem 0 0"><button class="btn" type="button" data-confirm="'+t.n+'">Yes. Read it out.</button>'+(S['__l3c_t'+t.n+'_repick']?'':'<button class="btn ghost" type="button" data-repick="'+t.n+'">No. Let me pick again (trust down 2)</button>')+'</div></div>';
+      box.querySelector('[data-ask]').innerHTML=ah;
+      box.querySelector('[data-reply]').innerHTML=s?replyHtml(t):'';
+    });
+    buildShelf();
+    $('endTrust').textContent=trust(); $('ending').innerHTML=endingHtml();
+    var th=''; TURNS.forEach(function(t){ var k=S['__l3c_t'+t.n+'_kind'], d=+S['__l3c_t'+t.n+'_delta']||0; th+='<div><span>'+t.n+'. '+t.title+'</span><b>'+(sent(t)?KN[k]+' · '+(d>0?'+':'')+d:'not sent')+'</b></div>'; });
+    $('tally').innerHTML=th;
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    if(TURNS.some(sent)) S.__trust=trust();
+    A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 3:</b> finish the agent half first.'; return '<b>Leap 3 · Thebes · the Chair.</b> Records sealed: '+carry().filter(recOk).length+' of '+carry().length+'. Problems answered: '+TURNS.filter(sent).length+' of 4. Trust: '+trust()+'.'; });
+  A.setBar(function(){ return Math.round(100*(carry().filter(recOk).length+TURNS.filter(sent).length)/(carry().length+4)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; };
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 3: Thebes, Chair half\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## The satchel, unpacked\n\n';
+    carry().forEach(function(k){ var n=k.slice(1); o+='### '+REC[k].name+'\n**What kind of thing:** '+b('l3_r'+n+'_what')+'\n**Who made it, and who it was for (field tag):**\n'+b('l3_r'+n+'_who')+'\n**When and where:**\n'+b('l3c_'+k+'_when')+'\n**Who it was for:**\n'+b('l3c_'+k+'_for')+'\n**What the maker wants believed:**\n'+b('l3c_'+k+'_believe')+'\n**Who it leaves out:**\n'+b('l3_r'+n+'_out')+'\n**What it can prove, and what it is useless for:**\n'+b('l3c_'+k+'_use')+'\n\n'; });
+    o+='## The vizier\'s men at the gate\n\n';
+    TURNS.forEach(function(t){ var p='l3c_t'+t.n, r=val(p+'_rec'), ls=linesFor(t), ln=val(p+'_line'); o+='### Problem '+t.n+': '+t.title+'\n**Record relied on:** '+(r===''||r==='none'?'none':(r==='temple'?TEMPLE[t.n].name:REC[r].short))+'\n**Line pointed to:** '+(ln!==''&&ls[+ln]?ls[+ln]:'(none)')+'\n**Changed the line after hearing it read back:** '+(S['__l3c_t'+t.n+'_repick']?'yes':'no')+'\n**Halls of the Sunken Temple searched:** '+digs(t)+'\n**1. What I found:**\n'+b(p+'_found')+'\n**2. Who made it:**\n'+b(p+'_who')+'\n**3. What to do:**\n'+b(p+'_do')+'\n**Closest choice:** '+(val(p+'_act')!==''?t.acts[+val(p+'_act')]:'(none)')+'\n**Result:** '+(sent(t)?KN[S['__l3c_t'+t.n+'_kind']]+', trust '+((+S['__l3c_t'+t.n+'_delta']>0?'+':'')+(+S['__l3c_t'+t.n+'_delta']||0)):'not sent')+'\n\n'; });
+    o+='## How it ended\n**Tamsin\'s trust in the line:** '+trust()+' of 100\n\n**Who could not sit down, and where their words are written:**\n'+b('l3c_cost')+'\n\n**What Tamsin could do with these records that she could not do with the wall:**\n'+b('l3c_plain')+'\n\n';
+    o+='## Technology Ledger, entry 3: monuments\n**What a monument does for the king:**\n'+b('l3c_led_solves')+'\n\n**What it cost, and who paid:**\n'+b('l3c_led_costs')+'\n\n**The wall or the journal: which I would trust, and for what:**\n'+b('l3c_led_believed')+'\n';
+    return {text:o,name:'archive_leap3_chair'};
+  });
+
+  buildUnpack(); buildTurns(); A.bind(); A.onChange(update);
+  if(!S.__l3_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l3c_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='c0'; show(st); }
+});
+</script>
+</body>
+</html>
