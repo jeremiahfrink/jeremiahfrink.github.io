@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
 <title>State Education Profiles · Strategist dashboard (draft)</title>
 <meta name="claude:search" content="Draft dashboard for education strategists over state K-12 profiles. Browse state cards, explore facts by curated policy area and research question, compare selected states on national measures, see a ranked national bar chart, and review watch items, review flags and coverage status. Clean light interface with tables and bar charts.">
@@ -32,7 +33,11 @@
 </header>
 <div class="setbar" id="setbar" aria-live="polite"></div>
 <main id="app" tabindex="-1"></main>
-<footer class="foot" id="foot"></footer>
+<footer class="foot">
+  <div class="credit"><img src="assets/ie-logo-full.png" alt="Impact Edvisors: Innovate, Create, Inspire">
+    <div><b>Created by Impact Edvisors LLC</b><br>State Education Profiles · strategist dashboard · © 2026 Impact Edvisors LLC. All rights reserved.</div></div>
+  <div id="foot"></div>
+</footer>
 <div class="tooltip" id="tooltip" role="status" hidden></div>
 <div class="fabs"><button class="viewsrc flagbtn" id="flagpage" title="Report a problem with what is on screen; your current page and filters are attached">⚐ Flag an issue</button>
 <button class="viewsrc" id="viewsrc" title="List every source behind what is on screen now">ⓘ Sources in this view</button></div>

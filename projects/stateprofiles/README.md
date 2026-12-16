@@ -1,6 +1,8 @@
 # State Education Profiles: strategist dashboard (draft)
 
-**Impact Edvisors · internal trial version, December 2026.** Not approved for publication.
+<img src="assets/ie-logo-full.png" alt="Impact Edvisors" width="220">
+
+**Created by Impact Edvisors LLC · internal trial version, December 2026.** Not approved for publication. © 2026 Impact Edvisors LLC.
 
 A static website for strategists to explore K–12 state education profiles: sourced policy facts by curated policy area, state cards, comparisons of selected states, national measures for all 50 states, a watch list, review flags and a way to flag issues. It is plain HTML and JavaScript with one pre-built data file, so there is no server, database or login.
 
