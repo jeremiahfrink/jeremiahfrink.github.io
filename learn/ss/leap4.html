@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 4 · Mohenjo-daro</title>
+<!-- The Archive · Leap 4, one sitting · v1 (Dec 16, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l4_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .scan{border-left:4px solid var(--amber);background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0;font-family:var(--mono);font-size:.92rem}
+  .scan .sig{color:#f2b431;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .scan b{color:#fff}.scan p{margin:.35rem 0;font-family:var(--sans);font-size:1rem}
+  .scan .mine{color:#9fe3e6}
+  .urbox{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#efdfc0;position:relative}
+  .urbox svg{display:block;width:100%;height:auto}
+  .ur .k{fill:none;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .ur .k2{fill:none;stroke:#8a6d48;stroke-width:1}
+  .ur .f{fill:#e2cda6;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round}
+  .ur .w{fill:#9cc3cf;stroke:#2f6f7c;stroke-width:1.4}
+  .ur .hot{cursor:pointer}.ur .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .ur .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .ur .hot.done circle.d{fill:#1f6f78}.ur .hot.done .h{display:none}
+  .ur .rise{transform-box:view-box;transform:translateY(0)}
+  .flooding .ur .rise{animation:rise2 14s ease-in forwards}
+  @keyframes rise2{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+  .obj{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start}
+  @media(max-width:640px){.obj{grid-template-columns:1fr}}
+  .obj .pic{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 30%,#4a3620,#22160c 80%);padding:.6rem;text-align:center}
+  .obj .pic svg{width:100%;height:auto;display:block}
+  .tabtext{font-family:var(--mono);font-size:.92rem;background:#2a1c10;color:#f3e7cf;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;white-space:pre-line}
+  .tag{border:1px dashed var(--line2);border-radius:6px;padding:.3rem 1rem 1rem;margin:1rem 0;background:var(--panel)}
+  .tag h3{margin-top:.9rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+  .opt{font-family:var(--serif);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.6rem .8rem;cursor:pointer;flex:1 1 15rem}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);background:#fbeecb;box-shadow:0 0 0 2px var(--amber) inset}
+  .opt.used{opacity:.7}.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+  .found{border:1px solid var(--line2);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0;background:#fbf4e3}
+  .dialrow{display:grid;grid-template-columns:1fr 9rem 7.5rem;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+  .dialrow:first-of-type{border-top:0}.dialrow label{margin:0;font-weight:500}.dialrow input{text-align:center;font-family:var(--mono)}
+  @media(max-width:640px){.dialrow{grid-template-columns:1fr 1fr}.dialrow label{grid-column:1/-1}}
+  .sat{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+  @media(max-width:700px){.sat{grid-template-columns:repeat(2,1fr)}}
+  .satc{border:2px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem;cursor:pointer;text-align:center;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+  .satc.sel{border-color:var(--teal);background:#dff0ee;box-shadow:0 0 0 2px var(--teal) inset}
+  .satc b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+  .rev{border:1px solid var(--line2);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:var(--panel)}
+  .rev .stamp2{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:4px;padding:.1rem .5rem;margin-right:.5rem}
+  .rev .real{color:#3d7a49;border-color:#3d7a49}.rev .rend{color:#a8402d;border-color:#a8402d}
+  .rev .you{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .gbtn{display:flex;gap:.4rem;margin:.3rem 0 .2rem}
+  .dark{background:#0a111d;color:#dfe7f2;border-radius:6px;padding:1.2rem 1.2rem 1.4rem;border:1px solid #26385a;font-family:var(--sans)}
+  .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
+  .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
+  .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  /* the dark Archive panels sit inside the field skin, so they need their own light text */
+  body.field .dark strong{color:#fff}
+  body.field .dark .now strong{color:#f2b431}
+  body.field .dark .btn.ghost{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens.sel{color:#f2b431;border-color:#f2b431}
+  body.field .dark .need{color:#f2b431}
+  body.field .dark a{color:#3cc6cc}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
+  .find{border:1px solid var(--line2);border-radius:8px;background:var(--panel);padding:.8rem 1rem;margin:1rem 0}
+  .find h3{margin-top:.2rem}
+  .srow{border-top:1px dashed var(--line2);padding:.55rem 0}
+  .srow .stext{font-family:var(--serif);font-size:1.05rem;margin-bottom:.35rem}
+  .srow .bins{display:flex;flex-wrap:wrap;gap:.4rem}
+  .srow .bin{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line2);background:#fbf4e3;color:var(--ink);border-radius:999px;padding:.3rem .7rem;cursor:pointer}
+  .srow .bin:hover{border-color:var(--teal)}
+  .srow .bin.right{border-color:#3d7a49;background:#e3f1e1;box-shadow:0 0 0 2px #3d7a49 inset}
+  .srow .bin.wrong{border-color:#a8402d;background:#f6e2dc;opacity:.7}
+  .srow .res{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.3rem}
+  .srow.ok .res{color:#3d7a49}
+  .tam{border-left:4px solid #1f6f78;background:#e4f0ee;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.7rem 0}
+  .tam .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#1f6f78;display:block}
+  .pic{border:1px solid var(--line2);border-radius:6px;background:#f6ecc9;padding:.4rem;max-width:340px;margin:.5rem 0}
+  .pic svg{display:block;width:100%;height:auto}
+  .pk{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem .9rem;margin:.7rem 0}
+  .pk .qq{font-weight:bold;margin:.2rem 0 .5rem}
+  .pk .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#fbf4e3;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.45rem .7rem;margin:.3rem 0;cursor:pointer}
+  .pk .ln.right{border-color:#3d7a49;background:#e3f1e1;box-shadow:0 0 0 2px #3d7a49 inset}
+  .pk .ln.wrong{border-color:#a8402d;background:#f6e2dc;opacity:.75}
+  .pk .res{font-family:var(--mono);font-size:.8rem;margin-top:.3rem;color:var(--muted)}
+  table.three{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+  table.three th,table.three td{border:1px solid var(--line2);padding:.45rem .55rem;text-align:left;vertical-align:top}
+  table.three th{background:var(--panel2);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .8rem;align-items:center}
+  @media(max-width:640px){.feat{grid-template-columns:1fr}}
+  body.field .dark h3{color:#3cc6cc}
+</style>
+</head>
+<body class="field">
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="dark">
+    <div class="eyebrow">Leap 4 · Mohenjo-daro</div>
+    <h2>The drive is not open yet</h2>
+    <p>The Indus opens when Leap 3 is finished, both halves. Go back to the leap board and bring Tamsin home from Thebes first.</p>
+    <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+  </div>
+</section>
+
+<section class="screen" id="m0">
+  <div class="dark">
+    <div class="eyebrow">Leap 4 · one sitting · about 50 minutes</div>
+    <h2>Mohenjo-daro, on the Indus, about 2000 BCE: the drop</h2>
+    <div class="now"><strong>What to do now:</strong> read your orders. This leap works differently from the last three. Then leap.</div>
+    <div class="say"><span class="who" data-chair></span>
+      <p>"This is the fourth river on your map: the Indus. You are going back to about the same years as your first leap, when Ur was at its height. Traders from this city reached the land of Ur. Stone seals from here have been dug up there."</p>
+      <p>"Here is the problem. The Archive holds nothing from the Indus. The people there had signs that look like writing, and nobody on Terra ever learned to read them. So there are no records to bring home. There are only <strong>finds</strong>: streets, bricks, a tank, a statue, a seal."</p>
+      <p>"<strong>This leap has no Chair half.</strong> A Chair guides an agent with records, and there are none. So we have turned it around. You are in the field, and Tamsin is in the Chair on the line, keeping the log. She has nothing to give you. She will want to put a name on everything you see."</p>
+      <p>"<strong>Your job</strong> is to stop a story from going into the log as if it were a fact. For every find, you will sort what can be said about it into three piles:"</p>
+      <p>"<strong>I can see it.</strong> You could point at it with your finger.<br><strong>The evidence points to it.</strong> You cannot see it, but something you can see makes it likely, and you can name that thing.<br><strong>Nothing here shows it.</strong> It may be true. Nothing in front of you says so."</p>
+      <p>"You have been mixing up the second pile and the third. In Thebes you wrote 'I know for a fact' about something no record said. You also did something right in the Chair: when you did not know who made a fragment, you wrote 'unclear who.' That is the habit I want today."</p>
+    </div>
+    <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="m1" type="button">Leap</button></div>
+  </div>
+</section>
+
+<section class="screen" id="m1">
+  <div class="eyebrow">Mohenjo-daro · the lower town · morning</div>
+  <h2>A city of straight lines</h2>
+  <div class="now"><strong>What to do now:</strong> there are two finds on this screen. For each one, read what your scanner shows. Sort every statement into its pile. Then answer Tamsin, choose how it goes in the log, and write the log line.</div>
+  <p>You come out of the drive into heat and the smell of river mud and cooking fires. This is the biggest city you have stood in yet. Tens of thousands of people live here. Nobody on Terra knows what they called it. The name Mohenjo-daro was given thousands of years later, and it is usually said to mean Mound of the Dead.</p>
+  <div class="pic" id="picPlan"></div>
+  <div data-find="streets"></div>
+  <div data-find="bricks"></div>
+  <div class="btns"><button class="btn ghost" data-go="m0" type="button">Back</button><button class="btn" data-go="m2" type="button">Climb the high mound</button><span class="need" data-need="m1"></span></div>
+</section>
+
+<section class="screen" id="m2">
+  <div class="eyebrow">Mohenjo-daro · the high mound · noon</div>
+  <h2>The tank and the great building</h2>
+  <div class="now"><strong>What to do now:</strong> two more finds. Sort the statements, answer Tamsin, choose how each goes in the log, and write the log line. Wren has been here before you.</div>
+  <p>On the west side of the city the ground rises to a high mound of brick. The biggest buildings in the city stand on it.</p>
+  <div class="pic" id="picBath"></div>
+  <div data-find="bath"></div>
+  <div data-find="hall"></div>
+  <div class="btns"><button class="btn ghost" data-go="m1" type="button">Back</button><button class="btn" data-go="m3" type="button">Go back down into the town</button><span class="need" data-need="m2"></span></div>
+</section>
+
+<section class="screen" id="m3">
+  <div class="eyebrow">Mohenjo-daro · a house in the lower town · afternoon</div>
+  <h2>The stone man and the seals</h2>
+  <div class="now"><strong>What to do now:</strong> the last two finds. These are the two that people most want to tell stories about. Sort carefully.</div>
+  <div class="pic" id="picSeal"></div>
+  <div data-find="man"></div>
+  <div data-find="seals"></div>
+  <div class="btns"><button class="btn ghost" data-go="m2" type="button">Back</button><button class="btn" data-go="m4" type="button">Sweep the whole city</button><span class="need" data-need="m3"></span></div>
+</section>
+
+<section class="screen" id="m4">
+  <div class="eyebrow">Mohenjo-daro · the top of the mound · dusk</div>
+  <h2>What is not here</h2>
+  <div class="now"><strong>What to do now:</strong> your scanner sweeps the whole city for the things you found in every other leap. Read what it does not find. Answer one question by clicking, then write, then check the seven features.</div>
+  <div class="scan"><span class="sig">Scanner · full sweep · looking for a ruler</span>
+    <p><b>A palace.</b> None found. There are big houses and small houses. No house is so much bigger than the rest that it has to be a king's.</p>
+    <p><b>A ruler's tomb.</b> None found.</p>
+    <p><b>A wall or a stone praising a ruler.</b> None found. Nothing here is like the stone in Babylon or the wall at Thebes.</p>
+    <p><b>A temple.</b> There is no building here that anyone can prove was a temple.</p>
+    <p><b>Weapons of war.</b> Very few.</p></div>
+  <table class="three">
+    <tr><th>Your leap</th><th>What the ruler left for everyone to see</th></tr>
+    <tr><td>Ur</td><td>The king's laws, in the king's name.</td></tr>
+    <tr><td>Babylon</td><td>A black stone taller than a man, with the king's picture at the top.</td></tr>
+    <tr><td>Thebes</td><td>A temple wall with the king drawn ten times the size of anyone else.</td></tr>
+    <tr><td>Mohenjo-daro</td><td>Nothing that has been found.</td></tr>
+  </table>
+  <div data-pk="k1"></div>
+  <div class="panel">
+    <label for="l4_noking">The streets are planned, the bricks match, and the weights match in cities far apart. Somebody was organizing things. Who do you think ran this city? Say what you can see that makes you think so, and say plainly what you cannot tell. Use the words "the evidence points to" at least once. Three sentences.</label>
+    <textarea id="l4_noking" data-key="l4_noking"></textarea>
+    <label for="l4_bill">The bill. Somebody shaped every one of those bricks, and somebody cleared those drains. In the other leaps you could name who paid. Here, what can you say about who did the hard work, and what can you honestly not say? Two sentences.</label>
+    <textarea class="short" id="l4_bill" data-key="l4_bill"></textarea>
+  </div>
+  <h3>The seven features, with no words to help</h3>
+  <p>In your briefing you learned seven things every early civilization has. In Ur, Babylon, and Thebes a record told you about each one. Here you only have your eyes. For each feature, choose how sure you can be.</p>
+  <div class="panel"><div class="feat" id="feat"></div></div>
+  <div class="btns"><button class="btn ghost" data-go="m3" type="button">Back</button><button class="btn" data-go="m5" type="button">Pack the satchel</button><span class="need" data-need="m4"></span></div>
+</section>
+
+<section class="screen" id="m5">
+  <div class="eyebrow">Mohenjo-daro · the river landing · night</div>
+  <h2>What you carry</h2>
+  <div class="now"><strong>What to do now:</strong> you cannot carry a street or a tank. You carry your scans of them. Choose three finds. Then leap home.</div>
+  <div class="say"><span class="who" data-chair></span><p>"Three, as always. Your next leap is the last one, and it is into your own world. Think about which three of these would help you look at how your own world is run."</p></div>
+  <div class="sat" id="sat"></div>
+  <p class="need" id="satCount"></p>
+  <div class="panel"><label for="l4_carry_why">Why these three? Two sentences.</label><textarea class="short" id="l4_carry_why" data-key="l4_carry_why"></textarea></div>
+  <div class="btns"><button class="btn ghost" data-go="m4" type="button">Back</button><button class="btn amber" data-go="m6" type="button">Leap home</button><span class="need" data-need="m5"></span></div>
+</section>
+
+<section class="screen" id="m6">
+  <div class="eyebrow">Orrath · the Archive · home</div>
+  <h2>What the diggers called it</h2>
+  <div class="now"><strong>What to do now:</strong> read what the Archive's log looks like, and what the real diggers on Terra called each find. Answer the last two questions. Then file your report.</div>
+  <div style="text-align:center"><div class="bigscore"><span id="endTrust">0</span></div><div class="small mono">the Archive's trust in this log, out of 100</div></div>
+  <p class="small" style="text-align:center" id="scoreLine"></p>
+  <div class="say"><span class="who" data-chair></span><p id="endSay"></p></div>
+  <p>Everything you scanned in Mohenjo-daro is real. The city is in Pakistan, and you can visit it. Only Tamsin's voice and Wren's note were rendered. Here is something the Archive finds interesting: the real diggers who uncovered this city, a hundred years ago on Terra, made the same guesses Tamsin and Wren did.</p>
+  <div id="reveals"></div>
+  <h3>The seven features: the Archive's own reading</h3>
+  <div id="featRev"></div>
+  <div class="panel">
+    <label for="l4_compare">At Thebes the king covered a wall with pictures of himself. Here nobody has found anything like that. Give two different explanations for why. Then say what a digger would have to find to show which explanation is right. Three sentences.</label>
+    <textarea id="l4_compare" data-key="l4_compare"></textarea>
+    <label for="l4_rule">Write one rule for yourself, in one sentence, for telling "the evidence points to it" apart from "nothing here shows it." You will need it in your own world next.</label>
+    <textarea class="short" id="l4_rule" data-key="l4_rule"></textarea>
+  </div>
+  <p><strong>Next:</strong> the last leap. It is into your own world, with your whole Archive open.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="m6"></span></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 4 · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val;
+  function $(id){ return document.getElementById(id); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+
+  /* ---------- pictures ---------- */
+  (function(){
+    var s='<svg viewBox="0 0 320 190" role="img" aria-label="A plan of straight streets crossing at right angles, with a high mound to the west"><rect width="320" height="190" fill="#f3e2b0"/>';
+    for(var x=110;x<=300;x+=38) s+='<rect x="'+x+'" y="14" width="7" height="162" fill="#b08a4a"/>';
+    for(var y=20;y<=170;y+=36) s+='<rect x="104" y="'+y+'" width="206" height="6" fill="#b08a4a"/>';
+    for(x=119;x<300;x+=38) for(y=29;y<170;y+=36) s+='<rect x="'+x+'" y="'+y+'" width="27" height="25" fill="#d9bd84" stroke="#8a6a2c" stroke-width=".8"/>';
+    s+='<path d="M14 40h70v110H14z" fill="#caa868" stroke="#7a5a1c" stroke-width="1.5"/><rect x="30" y="58" width="22" height="14" fill="#6fb3bd" stroke="#1f5d66"/><rect x="26" y="86" width="40" height="34" fill="#b9975a" stroke="#7a5a1c"/><text x="49" y="166" font-family="monospace" font-size="9" text-anchor="middle" fill="#5a4416">high mound</text><text x="207" y="186" font-family="monospace" font-size="9" text-anchor="middle" fill="#5a4416">lower town</text>';
+    $('picPlan').innerHTML=s+'</svg>';
+    $('picBath').innerHTML='<svg viewBox="0 0 320 170" role="img" aria-label="A rectangular brick tank with steps going down into it at each end"><rect width="320" height="170" fill="#e2c98f"/><rect x="40" y="30" width="240" height="110" fill="#b9975a" stroke="#7a5a1c" stroke-width="2"/><rect x="70" y="48" width="180" height="74" fill="#6fb3bd" stroke="#1f5d66" stroke-width="2"/><g fill="#caa868" stroke="#7a5a1c"><rect x="70" y="70" width="10" height="30"/><rect x="80" y="74" width="8" height="22"/><rect x="240" y="70" width="10" height="30"/><rect x="232" y="74" width="8" height="22"/></g><circle cx="244" cy="116" r="4" fill="#1f1a17"/><text x="160" y="160" font-family="monospace" font-size="9" text-anchor="middle" fill="#5a4416">about 12 meters long</text></svg>';
+    $('picSeal').innerHTML='<svg viewBox="0 0 320 150" role="img" aria-label="A small bearded stone figure with a headband, and a square seal with an animal and a row of signs"><rect width="320" height="150" fill="#f3e2b0"/><g stroke="#5a4416" stroke-width="2" fill="#e9dcc0"><path d="M50 140V96q0-20 30-22q30 2 30 22v44z"/><ellipse cx="80" cy="52" rx="20" ry="25"/></g><path d="M61 44h38" stroke="#5a4416" stroke-width="4"/><circle cx="80" cy="44" r="4" fill="#e9dcc0" stroke="#5a4416" stroke-width="1.5"/><path d="M66 56h9M85 56h9" stroke="#5a4416" stroke-width="2"/><path d="M66 66q14 16 28 0v8q-14 10 -28 0z" fill="#5a4416"/><g fill="none" stroke="#a8402d" stroke-width="1.5"><circle cx="62" cy="112" r="4"/><circle cx="72" cy="124" r="4"/><circle cx="92" cy="110" r="4"/><circle cx="98" cy="128" r="4"/></g><rect x="190" y="30" width="96" height="96" rx="4" fill="#e9dcc0" stroke="#5a4416" stroke-width="2"/><g stroke="#5a4416" stroke-width="2" fill="none" stroke-linecap="round"><path d="M206 46v10M202 46h8M220 44l6 12l6 -12M240 44v12M246 44v12M240 50h6M258 46q6 -4 8 2q-2 8 -8 8M274 44v12"/><path d="M212 108v-16h44v16M256 92l10 -8l6 4M270 84l8 -14M218 108v8M250 108v8M212 96l-8 6"/></g></svg>';
+  })();
+
+  /* ---------- the six finds ---------- */
+  var BIN=['I can see it','The evidence points to it','Nothing here shows it'];
+  var FINDS=[
+    {id:'streets',title:'Find 1 · The streets and the drains',
+     desc:'<p>The main streets run dead straight, north to south and east to west, and they cross at right angles. The widest is about as wide as a two lane road. Along the streets run channels built of brick, with flat brick covers that lift off. Most houses have a floor for washing, and a small drain from that floor runs out through the wall and empties into the street channel.</p>',
+     tam:'A city this neat does not just happen. There is a king here somewhere, giving orders. I am logging it: "Built by order of the king." Yes?',
+     st:[['The main streets run straight and cross each other at right angles.',0],['Brick drains with covers run along the streets, and house drains empty into them.',0],['Somebody planned where the streets would go before the houses were built.',1],['Somebody has the job of lifting the covers and clearing the drains.',1],['A king ordered all of this built.',2]],
+     logs:['Log it her way: "Built by order of the king."','Log it as: "Planned streets and covered drains. Who planned them is unknown."','Log it as "unknown" and move on.'],
+     truth:'The diggers found exactly this: straight streets on a grid and covered brick drains, among the earliest city drains anywhere on Terra. Most scholars agree the city was planned. Nobody has found who planned it.'},
+    {id:'bricks',title:'Find 2 · The bricks and the weights',
+     desc:'<p>You measure bricks in six different walls. Every one has the same shape: twice as wide as it is thick, and twice as long as it is wide. Your scanner adds that bricks in other Indus cities, hundreds of kilometers away, have the same shape.</p><p>In a trader\'s house you find a row of small polished stone cubes. They are weights for a balance. Each one weighs exactly twice as much as the one before it.</p>',
+     tam:'The same bricks in every city! That is an empire, with one emperor and inspectors checking every brick. I am logging it: "One ruler controlled all the cities." Yes?',
+     st:[['Each brick is twice as wide as it is thick, and twice as long as it is wide.',0],['Each stone weight is twice as heavy as the one before it.',0],['Brick makers and traders in different cities were following the same rules.',1],['One emperor ruled all the Indus cities.',2]],
+     logs:['Log it her way: "One ruler controlled all the cities."','Log it as: "Bricks and weights follow shared rules across cities. Who set the rules is unknown."','Log it as "unknown" and move on.'],
+     truth:'Real. Indus bricks keep the same 1 to 2 to 4 shape from city to city, and the stone weights go up by doubling. Scholars read this as shared rules. They still argue about whether it means one government, several cities cooperating, or strong habits among craftsmen and traders.'},
+    {id:'bath',title:'Find 3 · The brick tank',
+     desc:'<p>On the high mound there is a sunken tank built of brick. It is about 12 meters long and 7 meters wide, and deep enough that the water would be over your head. Steps lead down into it at both ends. The bricks are fitted very tightly, and behind them is a thick layer of natural tar. There is a drain hole at one corner. Small rooms stand around it.</p>',
+     tam:'Oh, I know this one. It is a holy pool. Priests washed here before their ceremonies. I am logging it: "Temple bath for priests." Yes?',
+     st:[['It is a brick tank about 12 meters long, with steps going down into it at both ends.',0],['A layer of tar lies behind the bricks, and there is a drain at one corner.',0],['It was built to hold water and to be emptied.',1],['Priests washed in it before ceremonies.',2]],
+     logs:['Log it her way: "Temple bath for priests."','Log it as: "Large watertight brick tank with steps and a drain. What it was used for is unknown."','Log it as "unknown" and move on.'],
+     truth:'The diggers named it the Great Bath, and the name stuck. Most scholars think it was used for some kind of special washing, because it was built with so much care in the most important part of the city. That is a guess from the building. No picture and no readable writing says what it was for.'},
+    {id:'hall',title:'Find 4 · The great building beside the tank',
+     desc:'<p>Next to the tank stands the biggest building on the mound. Its floor rested on rows of solid brick blocks with narrow passages running between them. There are sockets in the brick where thick wooden posts once stood.</p><p>Your scanner sweeps the passages and the rooms around them. It finds no burnt grain, no big storage jars, and none of the clay lumps that people here press onto sacks to seal them.</p><p>Scratched low on one block is the Archive\'s mark, and a note: <em>"GRANARY. Biggest grain store I have ever seen. The air passages keep the grain dry. W."</em></p>',
+     tam:'Wren already did this one for us. It is the granary. That saves time. I am logging it: "The city granary." Yes?',
+     st:[['It is a very large building that stood on rows of solid brick blocks.',0],['Your scanner finds no grain, no storage jars, and no sack seals anywhere in it.',0],['It was built for many people to use, because of its size and where it stands.',1],['It was a storehouse for grain.',2]],
+     logs:['Log it her way: "The city granary."','Log it as: "Very large building on brick blocks, beside the tank. No grain found. Use unknown."','Log it as "unknown" and move on.'],
+     truth:'A famous digger named Mortimer Wheeler called this building the Great Granary in 1950, and for decades every schoolbook repeated it. Later scholars pointed out what your scanner found: no grain, no storage jars, no sealings. Many now call it the Great Hall and say nobody knows what it was for. Wren made the same mistake Wheeler did. She named it first and looked for the grain second.'},
+    {id:'man',title:'Find 5 · The stone man',
+     desc:'<p>In a house in the lower town there is a small figure of a man, carved from soft stone and then baked hard. It is about as tall as your hand is long. He has a neatly trimmed beard. A band runs around his head with a ring at the front. He wears a robe over one shoulder, and the robe is covered in a pattern of three joined circles. His eyes are half closed. The figure is broken off below the chest.</p>',
+     tam:'Finally, a face! A headband and a fancy robe. That is the king. Or the high priest. Maybe both. I am logging it: "Statue of the Priest King." Yes?',
+     st:[['He has a trimmed beard, a band around his head, and a patterned robe over one shoulder.',0],['The figure is small enough to hold in one hand, and it is broken off at the bottom.',0],['A skilled carver spent a long time on it, so it mattered to somebody.',1],['He is a king.',2],['He is a priest.',2]],
+     logs:['Log it her way: "Statue of the Priest King."','Log it as: "Small carved figure of a bearded man in a patterned robe. Who he is is unknown."','Log it as "unknown" and move on.'],
+     truth:'Real. It was dug up at Mohenjo-daro in the 1920s, it is 17.5 centimeters tall, and it is kept in the National Museum of Pakistan in Karachi. The diggers started calling it the Priest King, and that is still its name in every book. Scholars today say the name has no evidence behind it. Nothing shows he was a priest, and nothing shows he was a king. Tamsin gave it the same name the real diggers did, for the same reason: it is the only face they had.'},
+    {id:'seals',title:'Find 6 · The seals',
+     desc:'<p>In the same house there is a box of small square seals cut from stone, each about the size of a postage stamp. Every one has an animal carved on it. Many show a beast with a single horn. Above the animal is a short row of signs, usually about five. The same signs turn up on seal after seal, in different orders. Your scanner knows about four hundred different signs, and it cannot read one of them.</p><p>On the floor are lumps of dried clay with seal prints pressed into one side and the marks of rope and cloth on the other.</p>',
+     tam:'Writing! Wonderful. Just read it out to me. I expect it says "Property of the king." I am logging that. Yes?',
+     st:[['Each seal has an animal and a short row of signs cut into it.',0],['Your scanner cannot read any of the signs.',0],['The signs are a kind of writing, because the same signs come back again and again in rows.',1],['People pressed the seals into clay to mark bundles of goods, because the clay lumps have rope marks on the back.',1],['The signs say who the king was.',2]],
+     logs:['Log it her way: "Seals reading: Property of the king."','Log it as: "Stone seals with an animal and a row of unread signs. Used to mark goods. Meaning unknown."','Log it as "unknown" and move on.'],
+     truth:'Real. Thousands of these seals have been found, and some turned up far away in Mesopotamia, the land of Ur. Most scholars think the signs are writing. Nobody has ever read them, because the messages are so short and no one has found the same message written in a language we know. Until someone does, every claim about what a seal "says" is a story.'}
+  ];
+  var FBY={}; FINDS.forEach(function(f){ FBY[f.id]=f; });
+  var TREP=[
+    'Logged, in my words. It makes a much better story. I did wonder for a moment what I will say when the First Chair asks me how we know. I do not have an answer.',
+    'Logged the way you said it. It is a lot less exciting than mine. I read it back twice and I could not find anything in it that somebody could prove wrong.',
+    'Logged as unknown. That is all it says. You were standing right in front of it, and the Archive learned nothing from you being there. Being careful and saying nothing are two different things.'
+  ];
+  function stKey(f,i){ return 'l4_s_'+f.id+'_'+i; }
+  function stOk(f,i){ var v=val(stKey(f,i)); return v!==''&&+v===f.st[i][1]; }
+  function findSorted(f){ return f.st.every(function(x,i){ return stOk(f,i); }); }
+  function findDone(f){ return findSorted(f)&&val('l4_log_'+f.id)!==''&&val('l4_w_'+f.id).length>=25&&(f.id!=='bricks'||(brickOk()&&wtOk())); }
+  function buildFinds(){
+    FINDS.forEach(function(f){
+      var el=document.querySelector('[data-find="'+f.id+'"]'), h='<div class="find"><h3>'+f.title+'</h3><div class="scan"><span class="sig">Scanner</span>'+f.desc+'</div>';
+      if(f.id==='bricks') h+='<div class="panel"><div class="dialrow"><label for="l4_sum_brick">One brick is 7 centimeters thick. Using the rule, how many centimeters long is it?</label><input type="text" id="l4_sum_brick" data-key="l4_sum_brick" inputmode="numeric"><span class="chip" data-chk="brick">not checked</span></div><div class="dialrow"><label for="l4_sum_wt">The first five weights are 1, 2, 4, 8, and 16. What is the seventh?</label><input type="text" id="l4_sum_wt" data-key="l4_sum_wt" inputmode="numeric"><span class="chip" data-chk="wt">not checked</span></div></div>';
+      h+='<p><strong>Sort each statement.</strong></p>';
+      f.st.forEach(function(x,i){ h+='<div class="srow" data-st="'+f.id+'_'+i+'"><div class="stext">'+x[0]+'</div><div class="bins">'+BIN.map(function(b,k){ return '<button type="button" class="bin" data-fid="'+f.id+'" data-i="'+i+'" data-b="'+k+'">'+b+'</button>'; }).join('')+'</div><div class="res"></div></div>'; });
+      h+='<div data-after="'+f.id+'" style="display:none"><div class="tam"><span class="who">Tamsin · in the Chair</span>"'+f.tam+'"</div><label>How does it go in the log?</label><div class="opts">'+f.logs.map(function(l,k){ return '<button type="button" class="opt" data-logf="'+f.id+'" data-k="'+k+'">'+l+'</button>'; }).join('')+'</div><div data-trep="'+f.id+'"></div>'+
+        '<label for="l4_w_'+f.id+'">Your own log line. Write one thing you can see, and one thing you cannot say. One or two sentences.</label><textarea class="short" id="l4_w_'+f.id+'" data-key="l4_w_'+f.id+'"></textarea></div></div>';
+      el.innerHTML=h;
+    });
+  }
+  var HINT=['Could you point at it with your finger? If you could, it belongs in the first pile.','You cannot see this one directly. Is there something you can see that makes it likely? Name that thing to yourself.','Look for the thing in front of you that would show this. If you cannot find one, you know which pile it goes in.'];
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-b]'); if(b){ var f=FBY[b.getAttribute('data-fid')], i=+b.getAttribute('data-i'), k=+b.getAttribute('data-b'); if(stOk(f,i)) return;
+      if(!S['__l4_try_'+f.id+'_'+i]) S['__l4_try_'+f.id+'_'+i]=(k===f.st[i][1])?'ok':'miss';
+      if(k!==f.st[i][1]) A.bump('__l4_miss'); A.set(stKey(f,i),String(k)); return; }
+    b=e.target.closest('[data-logf]'); if(b){ var id=b.getAttribute('data-logf'); if(val('l4_log_'+id)!==''){ A.toast('That entry is already in the log.'); return; } A.set('l4_log_'+id,b.getAttribute('data-k')); return; }
+  });
+  function num(k){ var m=val(k).replace(/,/g,'').match(/\d+/); return m?+m[0]:null; }
+  function brickOk(){ return num('l4_sum_brick')===28; }
+  function wtOk(){ return num('l4_sum_wt')===64; }
+  function firstRight(){ var c=0; FINDS.forEach(function(f){ f.st.forEach(function(x,i){ if(S['__l4_try_'+f.id+'_'+i]==='ok') c++; }); }); return c; }
+  function total(){ var c=0; FINDS.forEach(function(f){ c+=f.st.length; }); return c; }
+  function trust(){ var v=60; FINDS.forEach(function(f){ f.st.forEach(function(x,i){ var t=S['__l4_try_'+f.id+'_'+i]; if(t==='ok') v+=1; else if(t==='miss') v-=2; }); var l=val('l4_log_'+f.id); if(l==='0') v-=6; else if(l==='1') v+=3; else if(l==='2') v-=1; }); return Math.max(0,Math.min(100,v)); }
+
+  /* ---------- no king ---------- */
+  var PK={k1:{q:'Which of these can you actually say about who ran Mohenjo-daro?',lines:['A king ran it, and his palace has not been dug up yet.','Nobody ran it. The people just built this way on their own.','Somebody organized it, and nothing found so far shows who.'],right:[2]}};
+  function pkOk(id){ var v=val('l4_pk_'+id); return v!==''&&PK[id].right.indexOf(+v)>=0; }
+  function drawPk(id){ var p=PK[id], el=document.querySelector('[data-pk="'+id+'"]'), v=val('l4_pk_'+id), ok=pkOk(id), h='<div class="pk"><div class="qq">'+p.q+'</div>';
+    p.lines.forEach(function(l,ix){ var cls=''; if(v!==''&&+v===ix) cls=ok?' right':' wrong'; h+='<button type="button" class="ln'+cls+'" data-pkid="'+id+'" data-ix="'+ix+'">'+l+'</button>'; });
+    h+='<div class="res">'+(ok?'Yes. That is as far as the evidence goes.':(v!==''?'That one may be true, and nothing here shows it. Pick the one you could defend.':'Click the one you could defend.'))+'</div></div>'; el.innerHTML=h; }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-pkid]'); if(!b) return; var id=b.getAttribute('data-pkid'); if(pkOk(id)) return; var ix=+b.getAttribute('data-ix'); if(PK[id].right.indexOf(ix)<0) A.bump('__l4_miss'); A.set('l4_pk_'+id,String(ix)); });
+
+  /* ---------- seven features ---------- */
+  var FEAT=[['cities','Cities','I can see it here','Tens of thousands of people in brick houses on planned streets. You are standing in it.'],['gov','Organized government','The evidence points to it','Planned streets, shared drains, matching bricks and weights. Somebody organized all that. Nothing shows who.'],['rel','Organized religion','I cannot tell from what is here','The tank may have been for special washing, and some seals show figures that may be gods. No building here can be proved to be a temple.'],['jobs','Job specialization','The evidence points to it','Somebody carved the seals, somebody made the bricks, somebody traded with weights. Those are different skills, so they were probably different people.'],['class','Social classes','The evidence points to it','Some houses are large with many rooms and some are small. That points to richer and poorer families. There is no palace.'],['write','Writing','The evidence points to it','Rows of repeated signs on thousands of seals. Most scholars think it is writing. Nobody can read it.'],['tech','Technology and public works','I can see it here','Covered drains, wells, baked brick, a watertight tank. You touched all of them.']];
+  var FOPT=['I can see it here','The evidence points to it','I cannot tell from what is here'];
+  (function(){ var h=''; FEAT.forEach(function(f){ var o='<option value="">choose</option>'; FOPT.forEach(function(p){ o+='<option>'+p+'</option>'; }); h+='<div><strong>'+f[1]+'</strong></div><div><select data-key="l4_feat_'+f[0]+'" aria-label="'+f[1]+'">'+o+'</select></div>'; }); $('feat').innerHTML=h; })();
+
+  /* ---------- satchel ---------- */
+  function carry(){ return (val('l4_carry')?val('l4_carry').split(','):[]).filter(Boolean); }
+  var SHORT={streets:'Streets and drains',bricks:'Bricks and weights',bath:'The brick tank',hall:'The great building',man:'The stone man',seals:'The seals'};
+  (function(){ var sh=''; FINDS.forEach(function(f,ix){ sh+='<button type="button" class="satc" data-sat="'+f.id+'"><b>Find '+(ix+1)+'</b><span>'+SHORT[f.id]+'</span></button>'; }); $('sat').innerHTML=sh; })();
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-sat]'); if(!b) return; var n=b.getAttribute('data-sat'), c=carry(), i=c.indexOf(n); if(i>=0) c.splice(i,1); else { if(c.length>=3){ A.toast('The satchel is full. Take one out first.'); return; } c.push(n); } A.set('l4_carry',c.join(',')); });
+
+  /* ---------- navigation ---------- */
+  var ORDER=['m0','m1','m2','m3','m4','m5','m6'], cur='m0', SCR={m1:['streets','bricks'],m2:['bath','hall'],m3:['man','seals']};
+  function missing(id){
+    var m=[];
+    if(SCR[id]) SCR[id].forEach(function(fid){ var f=FBY[fid]; if(!findSorted(f)) m.push('Sort every statement for '+SHORT[fid]+'.'); else { if(fid==='bricks'&&!(brickOk()&&wtOk())) m.push('The two sums are not right yet.'); if(val('l4_log_'+fid)==='') m.push('Choose how '+SHORT[fid]+' goes in the log.'); if(val('l4_w_'+fid).length<25) m.push('Write your log line for '+SHORT[fid]+'.'); } });
+    if(id==='m4'){ if(!pkOk('k1')) m.push('Answer the question about who ran the city.'); if(val('l4_noking').length<60) m.push('Write who you think ran the city.'); if(val('l4_bill').length<25) m.push('Answer the bill.'); for(var i=0;i<FEAT.length;i++) if(!val('l4_feat_'+FEAT[i][0])){ m.push('Choose for all seven features.'); break; } }
+    if(id==='m5'){ if(carry().length!==3) m.push('Put three finds in the satchel.'); if(val('l4_carry_why').length<20) m.push('Say why.'); }
+    if(id==='m6'){ if(val('l4_compare').length<50) m.push('Give your two explanations.'); if(val('l4_rule').length<20) m.push('Write your rule.'); }
+    return m;
+  }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){
+    if(ORDER.indexOf(id)<0) id='m0';
+    var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='m6'&&!S.__l4_done){ S.__l4_done=1; S.__l4c_done=1; S.__records=(S.__records||[]).filter(function(r){ return r.indexOf('l4_')!==0; }).concat(carry().map(function(n){ return 'l4_'+n; })); A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); });
+    S.__l4_screen=id; A.save(); window.scrollTo(0,0); update(); return true;
+  }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+  [['l4_sum_brick',brickOk,'brick'],['l4_sum_wt',wtOk,'wt']].forEach(function(x){ document.addEventListener('change',function(e){ if(e.target&&e.target.id===x[0]){ S['__l4_set_'+x[2]]=1; if(val(x[0])&&!x[1]()) A.bump('__l4_miss'); A.save(); update(); } }); });
+
+  function update(){
+    FINDS.forEach(function(f){
+      f.st.forEach(function(x,i){ var box=document.querySelector('[data-st="'+f.id+'_'+i+'"]'), v=val(stKey(f,i)), ok=stOk(f,i); box.classList.toggle('ok',ok);
+        box.querySelectorAll('.bin').forEach(function(b){ var k=b.getAttribute('data-b'); b.className='bin'+((v!==''&&k===v)?(ok?' right':' wrong'):''); });
+        box.querySelector('.res').textContent=ok?'Yes.':(v!==''?HINT[f.st[i][1]]:''); });
+      document.querySelector('[data-after="'+f.id+'"]').style.display=(findSorted(f)||A.unlocked)?'':'none';
+      var l=val('l4_log_'+f.id); document.querySelectorAll('[data-logf="'+f.id+'"]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-k')===l); });
+      document.querySelector('[data-trep="'+f.id+'"]').innerHTML=l!==''?'<div class="tam"><span class="who">Tamsin · in the Chair</span>"'+TREP[+l]+'"</div>':'';
+    });
+    [['brick',brickOk(),'l4_sum_brick'],['wt',wtOk(),'l4_sum_wt']].forEach(function(x){ var c=document.querySelector('[data-chk="'+x[0]+'"]'); if(!c) return; var has=val(x[2])&&S['__l4_set_'+x[0]]; c.className='chip'+(x[1]?' ok':(has?' bad':'')); c.textContent=x[1]?'right':(has?'not yet':'not checked'); });
+    drawPk('k1');
+    var c=carry(); document.querySelectorAll('[data-sat]').forEach(function(b){ b.classList.toggle('sel',c.indexOf(b.getAttribute('data-sat'))>=0); }); $('satCount').textContent='In the satchel: '+c.length+' of 3.';
+    var v=trust(), labels=FINDS.filter(function(f){ return val('l4_log_'+f.id)==='0'; }).length;
+    $('endTrust').textContent=v; $('scoreLine').textContent='Statements sorted right on the first try: '+firstRight()+' of '+total()+'. Finds logged under Tamsin\'s story: '+labels+' of 6.';
+    $('endSay').textContent=labels===0?(v>=85?'"I have read the log. There is not one line in it that I could not stand behind. It says less than Tamsin wanted, and every word of it will still be true in a thousand years. This is the first leap where you did not tell me a story."':'"I have read the log. You kept every one of Tamsin\'s stories out of it, and that was the job. You did put several statements in the wrong pile on the way. Look at which pile you reached for first."'):(labels<=2?'"I have read the log. Most of it holds. '+labels+' of the six finds went in under a story that nothing in the city shows. Those are the lines another agent will repeat as fact, the way Wren\'s granary got repeated."':'"I have read the log. '+labels+' of the six finds went in under Tamsin\'s stories. A log like that is how the rot starts in an Archive: somebody guesses, somebody writes it down, and the next person reads it as a fact."');
+    var rh=''; FINDS.forEach(function(f,ix){ var l=val('l4_log_'+f.id); rh+='<div class="rev"><p><strong>'+f.title+'</strong></p><p class="you">In the log: '+(l!==''?f.logs[+l].replace(/^Log it (her way: |as: |as )/,'').replace(/ and move on\.$/,''):'(nothing)')+(c.indexOf(f.id)>=0?' In your satchel.':'')+'</p><p>'+f.truth+'</p></div>'; });
+    rh+='<ul><li><a href="https://www.harappa.com/slide/great-bath-mohenjo-daro" target="_blank" rel="noopener">The Great Bath and the so called granary (Harappa.com)</a></li><li><a href="https://en.wikipedia.org/wiki/Priest-King_(sculpture)" target="_blank" rel="noopener">The Priest King sculpture (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/Mohenjo-daro" target="_blank" rel="noopener">Mohenjo-daro (Wikipedia)</a></li></ul>';
+    $('reveals').innerHTML=rh;
+    var fr='<table class="three"><tr><th>Feature</th><th>You chose</th><th>The Archive\'s reading</th></tr>'; FEAT.forEach(function(f){ fr+='<tr><td><strong>'+f[1]+'</strong></td><td>'+(val('l4_feat_'+f[0])||'(nothing)')+'</td><td><strong>'+f[2]+'.</strong> '+f[3]+'</td></tr>'; }); $('featRev').innerHTML=fr+'</table><p class="small">Where your choice is different from the Archive\'s, you may still be right. The test is whether you can name the thing you saw.</p>';
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    S.__trust=v; A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 4:</b> finish Leap 3 first.'; return '<b>Leap 4 · Mohenjo-daro.</b> Finds logged: '+FINDS.filter(findDone).length+' of 6. Trust in the log: '+trust()+'.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+
+  A.setReport(function(){
+    var b=function(k){ return val(k)||'(blank)'; };
+    var today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 4: Mohenjo-daro\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## The six finds\n\n';
+    FINDS.forEach(function(f){ var l=val('l4_log_'+f.id), miss=f.st.filter(function(x,i){ return S['__l4_try_'+f.id+'_'+i]==='miss'; }).map(function(x){ return x[0]; });
+      o+='### '+f.title+'\n**Statements sorted right on the first try:** '+f.st.filter(function(x,i){ return S['__l4_try_'+f.id+'_'+i]==='ok'; }).length+' of '+f.st.length+'\n'+(miss.length?'**Put in the wrong pile at first:** '+miss.join(' / ')+'\n':'')+'**How it went in the log:** '+(l!==''?f.logs[+l]:'(nothing)')+'\n**My own log line:**\n'+b('l4_w_'+f.id)+'\n\n'; });
+    o+='**Brick length:** '+b('l4_sum_brick')+' cm **Seventh weight:** '+b('l4_sum_wt')+'\n\n';
+    o+='## What is not here\n**Who ran the city: what I can see and what I cannot tell:**\n'+b('l4_noking')+'\n\n**The bill: who did the hard work:**\n'+b('l4_bill')+'\n\n';
+    o+='## The seven features, with no words to help\n'; FEAT.forEach(function(f){ o+='- '+f[1]+': '+b('l4_feat_'+f[0])+' (the Archive\'s reading: '+f[2]+')\n'; });
+    o+='\n## The satchel\n**Carried home:** '+(carry().map(function(n){ return SHORT[n]; }).join('; ')||'(nothing)')+'\n**Why:**\n'+b('l4_carry_why')+'\n\n';
+    o+='## Home\n**Two explanations for no king\'s wall, and what would settle it:**\n'+b('l4_compare')+'\n\n**My rule for telling "the evidence points to it" from "nothing here shows it":**\n'+b('l4_rule')+'\n\n';
+    o+='## What the console checked\n- Statements sorted right on the first try: '+firstRight()+' of '+total()+'\n- Finds logged under Tamsin\'s story: '+FINDS.filter(function(f){ return val('l4_log_'+f.id)==='0'; }).length+' of 6\n- The Archive\'s trust in the log: '+trust()+' of 100\n';
+    return {text:o,name:'archive_leap4'};
+  });
+
+  buildFinds(); A.bind(); A.onChange(update);
+  if(!S.__l3c_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l4_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='m0'; show(st); }
+});
+</script>
+</body>
+</html>
