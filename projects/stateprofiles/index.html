@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>State Education Profiles · Strategist dashboard (draft)</title>
+<meta name="claude:search" content="Draft dashboard for education strategists over state K-12 profiles. Browse state cards, explore facts by curated policy area and research question, compare selected states on national measures, see a ranked national bar chart, and review watch items, review flags and coverage status. Clean light interface with tables and bar charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a href="#/" class="brand-name"><img src="assets/ie-mark.png" alt=""><span>IMPACT EDVISORS<small>State Education Profiles</small></span></a>
+    <span class="draft-pill" title="Internal draft for strategists. Not approved for publication.">Strategist draft</span>
+  </div>
+  <nav class="mainnav" aria-label="Main">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/states" data-nav="states">States</a>
+    <a href="#/explore" data-nav="explore">Explore by policy area</a>
+    <a href="#/compare" data-nav="compare">Compare</a>
+    <a href="#/national" data-nav="national">National view</a>
+    <a href="#/watch" data-nav="watch">Watch list</a>
+    <a href="#/status" data-nav="status">Coverage &amp; status</a>
+    <a href="#/issues" data-nav="issues">Issues <span class="badge" id="issue-count"></span></a>
+  </nav>
+  <form class="quicksearch" id="quicksearch" role="search">
+    <input type="search" id="qs-input" placeholder="Search everything…" aria-label="Search all records">
+  </form>
+</header>
+<div class="setbar" id="setbar" aria-live="polite"></div>
+<main id="app" tabindex="-1"></main>
+<footer class="foot" id="foot"></footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<div class="fabs"><button class="viewsrc flagbtn" id="flagpage" title="Report a problem with what is on screen; your current page and filters are attached">⚐ Flag an issue</button>
+<button class="viewsrc" id="viewsrc" title="List every source behind what is on screen now">ⓘ Sources in this view</button></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+  <header><div style="flex:1"><h2 id="drawer-title">Sources</h2><div class="tiny" id="drawer-sub"></div></div>
+  <button id="drawer-flag" title="Flag an issue with this" hidden>⚐ Flag this</button><button id="drawer-copy" title="Copy the source list">Copy list</button><button id="drawer-close" aria-label="Close">×</button></header>
+  <div class="body" id="drawer-body"></div>
+</aside>
+<aside class="drawer" id="issue-drawer" aria-hidden="true" aria-labelledby="issue-title">
+  <header><div style="flex:1"><h2 id="issue-title">Flag an issue to check</h2><div class="tiny">Saved to the Issues list in this browser. Export it from the Issues tab to send.</div></div>
+  <button id="issue-close" aria-label="Close">×</button></header>
+  <form class="body issueform" id="issue-form">
+    <label>What kind of issue?
+      <select name="type" required><option>Out of date</option><option>Possibly inaccurate</option><option>Missing information</option><option>Source link broken or wrong</option><option>Confusing or unclear</option><option>Idea or request</option><option>Other</option></select></label>
+    <label>Priority <select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label>
+    <label>What should we look at? <textarea name="desc" rows="4" required placeholder="Describe the concern"></textarea></label>
+    <label>Suggested fix, correct value or better source (optional) <textarea name="fix" rows="2" placeholder="e.g. new figure, link to the official page"></textarea></label>
+    <label>Your name (optional, remembered on this device) <input type="text" name="who"></label>
+    <fieldset><legend>Attached automatically</legend><div id="issue-ctx" class="tiny"></div></fieldset>
+    <div class="row"><button class="primary" type="submit">Save issue</button><button type="button" id="issue-cancel">Cancel</button><span class="tiny" id="issue-msg"></span></div>
+  </form>
+</aside>
+<script src="data/site_data.js"></script>
+<script src="assets/storage.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
