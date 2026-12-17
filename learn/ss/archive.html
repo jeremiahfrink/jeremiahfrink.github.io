@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Archive</title>
-<!-- The Archive · console and briefing · v12 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
+<!-- The Archive · console and briefing · v13 (Dec 1, 2026). Needs archive.css and archive.js in the same folder. -->
 <link rel="stylesheet" href="archive.css">
 </head>
 <body>
@@ -764,7 +764,7 @@ document.addEventListener('DOMContentLoaded',function(){
   function score(){ return 100-Math.min(20,5*sumk('__miss_r'))-Math.min(20,5*sumk('__miss_d'))-Math.min(15,3*A.count('__pings'))-Math.min(10,2*A.count('__hints')); }
 
   var MISSIONS=[['b1','Check 1','Calibrate the leap drive','The four rivers, and how long ago'],['b2','Check 2','Train your scanner','The seven features, and who carried them'],['b3','Check 3','The Chair\'s desk','Six seals for any record'],['b4','Check 4','Open your Archive','The vault and its standing orders']];
-  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You go in as the agent. Then you guide the next agent from the Chair.','leap1.html','leap1chair.html','__l1_done','__l1c_done'],['Leap 2','Babylon, about 1750 BCE','Agent first, then the Chair','leap2.html','leap2chair.html','__l2_done','__l2c_done'],['Leap 3','Thebes, Egypt, about 1157 BCE','Agent first, then the Chair','leap3.html','leap3chair.html','__l3_done','__l3c_done'],['Leap 4','Mohenjo-daro, on the Indus, about 2000 BCE','One sitting. Nothing there can be read, so there is no Chair half.','leap4.html','','__l4_done','__l4c_done'],['Leap 5','Your own world','The Chair, with the full Archive']];
+  var LEAPS=[['Leap 1','Ur, about 2050 BCE','You go in as the agent. Then you guide the next agent from the Chair.','leap1.html','leap1chair.html','__l1_done','__l1c_done'],['Leap 2','Babylon, about 1750 BCE','Agent first, then the Chair','leap2.html','leap2chair.html','__l2_done','__l2c_done'],['Leap 3','Thebes, Egypt, about 1157 BCE','Agent first, then the Chair','leap3.html','leap3chair.html','__l3_done','__l3c_done'],['Leap 4','Mohenjo-daro, on the Indus, about 2000 BCE','One sitting. Nothing there can be read, so there is no Chair half.','leap4.html','','__l4_done','__l4c_done'],['Leap 5','Your own world: Urbs Agrorum','You take the Chair and source your own Charter. Two sittings.','leap5.html','leap5b.html','__l5_done','__l5c_done','The surge threw you through the drive. Wake up and find out where you are.','wake up']];
 
   function update(){
     var i, n;
@@ -818,7 +818,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(done===4) mh+='<button type="button" class="mission done" data-go="cleared"><span class="code">Result</span><span class="what"><b>Clearance granted</b><span>Your score and today\'s report</span></span><span class="st">view</span></button>';
     $('missions').innerHTML=mh;
     var lh2='';
-    LEAPS.forEach(function(l,ix){ var has=!!l[3], prev=ix===0?(done===4):!!S[LEAPS[ix-1][6]], rdy=has&&(prev||A.unlocked), fin=has&&!!S[l[5]], all=has&&!!S[l[6]], href=(fin&&l[4])?l[4]:l[3], st=!has?'locked':(all?'complete':(fin?(l[4]?'take the Chair':'agent half done'):(rdy?'drive ready':(ix===0?'needs clearance':'locked')))); lh2+=(has?'<a class="mission '+(all?'done':(rdy?'open':'nosignal'))+'" href="'+href+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+(fin&&!all&&l[4]?'You have been there. Now you guide the next agent from the Chair.':l[2])+'</span></span><span class="st">'+st+'</span>'+(has?'</a>':'</div>'); });
+    LEAPS.forEach(function(l,ix){ var has=!!l[3], prev=ix===0?(done===4):!!S[LEAPS[ix-1][6]], rdy=has&&(prev||A.unlocked), fin=has&&!!S[l[5]], all=has&&!!S[l[6]], href=(fin&&l[4])?l[4]:l[3], st=!has?'locked':(all?'complete':(fin?(l[4]?(l[8]||'take the Chair'):'agent half done'):(rdy?'drive ready':(ix===0?'needs clearance':'locked')))); lh2+=(has?'<a class="mission '+(all?'done':(rdy?'open':'nosignal'))+'" href="'+href+'">':'<div class="mission locked">')+'<span class="code">'+l[0]+'</span><span class="what"><b>'+l[1]+'</b><span>'+(fin&&!all&&l[4]?(l[7]||'You have been there. Now you guide the next agent from the Chair.'):l[2])+'</span></span><span class="st">'+st+'</span>'+(has?'</a>':'</div>'); });
     $('leaps').innerHTML=lh2;
     $('boardNow').textContent=done===4?'you are cleared. File your report if you have not. Leap 1 is open: Ur, about 2050 BCE.':'you need clearance before your first leap. Start with the check marked "start here."';
     /* reveal */

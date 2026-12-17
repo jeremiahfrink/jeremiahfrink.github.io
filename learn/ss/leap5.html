@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 5 · Your own world</title>
+<!-- The Archive · Leap 5 · v1 (Dec 17, 2026). Needs archive.css and archive.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l5c_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .rec{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.2rem 1rem 1rem;margin:1rem 0}
+  .rec h3{margin-top:.9rem}
+  .facts{border-left:4px solid var(--amber);background:#1a1508;border-radius:0 6px 6px 0;padding:.6rem .9rem;margin:.6rem 0;font-size:.97rem}
+  .facts .sig{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.2rem}
+  .mine{border-left:4px solid var(--line2);padding:.2rem .9rem;margin:.6rem 0;color:var(--muted);font-size:.95rem}
+  .mine b{color:var(--ink)}
+  .turn{border:1px solid var(--line2);border-radius:6px;margin:1.2rem 0;overflow:hidden}
+  .turn-head{background:#070d17;border-bottom:1px solid var(--line);padding:.45rem .9rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:1rem}
+  .turn-body{padding:.4rem 1rem 1rem}
+  .msg{background:#10202a;border:1px solid #1f5560;border-radius:10px 10px 10px 2px;padding:.7rem .9rem;margin:.7rem 3rem .7rem 0}
+  .msg .who{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:.2rem}
+  .msg p{margin:.3rem 0}
+  .msg.reply{border-color:var(--amber-d);background:#1d1808}.msg.reply .who{color:var(--amber)}
+  .delta{font-family:var(--mono);font-size:.82rem;margin:.4rem 0}.delta.up{color:var(--green)}.delta.down{color:var(--red)}.delta.flat{color:var(--muted)}
+  .pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .2rem}
+  .opts{display:flex;flex-direction:column;gap:.4rem;margin:.4rem 0}
+  .opt{font-family:var(--sans);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .opt,.sent .lens{cursor:default;opacity:.75}.sent .opt.sel,.sent .lens.sel{opacity:1}
+  .shelf{position:sticky;top:5.2rem;border:1px solid var(--line2);border-radius:6px;background:#0c1626;padding:.6rem .8rem;max-height:calc(100vh - 6.5rem);overflow:auto;font-size:.92rem}
+  .shelf h3{margin-top:.2rem}
+  .shelf details{border-top:1px dashed var(--line);padding:.4rem 0}.shelf summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start}
+  @media(max-width:900px){.two{grid-template-columns:1fr}.shelf{position:static;max-height:none}}
+  details.temple{border:1px dashed var(--line2);border-radius:6px;padding:.5rem .8rem;margin:.7rem 0;background:#0b1422}
+  details.temple summary{cursor:pointer;color:var(--amber);font-family:var(--mono);font-size:.82rem;letter-spacing:.04em}
+  .ending{border:1px solid var(--amber-d);border-radius:6px;background:#151008;padding:1rem 1.1rem;margin:1rem 0}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber);line-height:1}
+  pre.packet{white-space:pre-wrap;background:#070d17;border:1px solid var(--line);border-radius:6px;padding:.8rem;font-size:.82rem;max-height:14rem;overflow:auto;color:var(--muted)}
+  .lines{border:1px solid var(--line2);border-radius:6px;background:#0b1422;padding:.5rem .7rem;margin:.5rem 0}
+  .lines .qq{font-weight:600;margin:.1rem 0 .4rem}
+  .lines .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#131f33;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.4rem .65rem;margin:.28rem 0;cursor:pointer}
+  .lines .ln:hover{border-color:var(--teal)}.lines .ln.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;color:#fff}
+  .sent .lines .ln{cursor:default;opacity:.7}.sent .lines .ln.sel{opacity:1}
+  .rb{border:1px solid var(--amber);border-radius:6px;background:#1a1508;padding:.6rem .8rem;margin:.6rem 0}
+  .lines .ln.right{border-color:#57d38f;box-shadow:0 0 0 2px #57d38f inset;color:#fff;opacity:1}
+  .lines .ln.wrong{border-color:#ec6a5e;opacity:.6}
+  .lines .res{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:.3rem}
+  .own{border-left:4px solid var(--amber);background:#1a1508;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.5rem 0;font-family:var(--serif);font-size:1.02rem}
+  .own b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--amber);display:block}
+  .fgrid{border:1px solid var(--line2);border-radius:6px;background:#0b1422;padding:.7rem .9rem;margin:.7rem 0}
+  .stampdone{display:inline-block;border:3px solid var(--amber);color:var(--amber);font-family:var(--mono);letter-spacing:.2em;padding:.5rem 1rem;border-radius:6px;transform:rotate(-3deg);margin:.6rem 0}
+</style>
+</head>
+<body>
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="eyebrow">Leap 5 · your own world</div>
+  <h2>The drive is not open yet</h2>
+  <div class="panel"><p>The last leap opens when Leap 4 is finished. Go back to the leap board and finish Mohenjo-daro first.</p></div>
+  <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+</section>
+
+<section class="screen" id="c0">
+  <div class="eyebrow">Leap 5 · first sitting · about 50 minutes</div>
+  <h2>The last leap is not on Terra</h2>
+  <div class="now"><strong>What to do now:</strong> read your orders. Open your World Engine doc in another tab, because you will want it beside you. Then open the roll.</div>
+  <div class="say"><span class="who" data-chair></span>
+    <p>"You have stood on all four rivers. There is one more place the drive can reach, and it is not on Terra at all."</p>
+    <p>"An agent came back last night with a single roll from a world called <strong>Terra magiae</strong>, from a city called <strong>Urbs Agrorum</strong>. The roll is a charter with seven clauses. By their own count the first clause was written in 1622 and the last in 2026. It is signed by the city's founder."</p>
+    <p>"I think you know this place."</p>
+    <p>"Tamsin is standing by to go in. Before I send her, I want the Chair to do to this roll what you learned to do to the king's stone in Babylon and the king's wall at Thebes. <strong>Source it.</strong> Then walk me through the city by the seven features, so she knows what she is walking into."</p>
+    <p>"Everything on these screens is quoted from your own World Engine. Read your own words the way you would read a stranger's. That is harder than it sounds."</p>
+  </div>
+  <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="c1" type="button">Open the roll</button></div>
+</section>
+
+<section class="screen" id="c1">
+  <div class="eyebrow">The Archive · the Chair's desk</div>
+  <h2>The Charter of Urbs Agrorum</h2>
+  <div class="now"><strong>What to do now:</strong> read the seven clauses. Answer four questions by clicking the line that proves your answer. Do one sum. Then set the seals on the Charter, and source one old record again.</div>
+  <div id="charter"></div>
+  <p class="small">The roll came with notes in the founder's own hand. The Archive has copied six of them here.</p>
+  <div id="notes"></div>
+  <div data-pk="a"></div><div data-pk="b"></div><div data-pk="c"></div><div data-pk="d"></div>
+  <div class="panel"><div class="dialrow"><label for="l5c_sum">Clause 1 is dated 1622 and clause 7 is dated 2026. How many years did it take to write this Charter?</label><input type="text" id="l5c_sum" data-key="l5c_sum" inputmode="numeric"><span class="chip" data-chk="sum">not checked</span></div></div>
+  <div class="rec"><h3>Set the seals on the Charter</h3>
+    <label for="l5c_ch_who">Who made it? Give the kind of people, and how long they took.</label><textarea class="short" id="l5c_ch_who" data-key="l5c_ch_who"></textarea>
+    <label for="l5c_ch_for">Who was it made for? Think about who it helps and who has to obey it.</label><textarea class="short" id="l5c_ch_for" data-key="l5c_ch_for"></textarea>
+    <label for="l5c_ch_believe">What do the makers want a reader to believe about Urbs Agrorum?</label><textarea class="short" id="l5c_ch_believe" data-key="l5c_ch_believe"></textarea>
+    <label for="l5c_ch_out">Who does the Charter leave out? Name at least two groups or people from your own world, and say what the Charter does not tell an agent about them.</label><textarea id="l5c_ch_out" data-key="l5c_ch_out"></textarea>
+    <label for="l5c_ch_use">What can this Charter prove to an agent, and what is it useless for?</label><textarea class="short" id="l5c_ch_use" data-key="l5c_ch_use"></textarea>
+  </div>
+  <div class="rec"><h3>One old record, sourced again</h3>
+    <div class="mine"><b>In October you sourced the king's stone of Babylon like this.</b> "Prince Hammurabi wrote it in around 1750 BCE for 'any oppressed man.' It was written as a set of rules and is made to show how cruel Hammurabi was to the less fortunate."</div>
+    <p>You have stood in front of that stone since then, and you carried three pieces of it home.</p>
+    <label for="l5c_hamm">Source the king's stone again, the way you would now. Who made it, who it was for, and what the maker wanted a reader to believe. Three sentences.</label><textarea id="l5c_hamm" data-key="l5c_hamm"></textarea>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="c0" type="button">Back</button><button class="btn" data-go="c2" type="button">Walk the city</button><span class="need" data-need="c1"></span></div>
+</section>
+
+<section class="screen" id="c2">
+  <div class="eyebrow">The Archive · the Chair · briefing the agent</div>
+  <h2>Urbs Agrorum by the seven features</h2>
+  <div class="now"><strong>What to do now:</strong> for each of the seven features, read what your World Engine says. Choose which of your four leaps it is most like. Then say who pays for it in your world.</div>
+  <p>Tamsin is listening on the line and writing it down. She will go in with whatever you tell her here.</p>
+  <div id="feats"></div>
+  <div class="panel">
+    <label for="l5c_same">In your briefing, before your first leap, you wrote that the people who pay are "roughly the same group, often lower class." Look at your seven answers for your own world. Is one group paying for most of them? Name the group, and say whether your Charter mentions them anywhere. Two sentences.</label>
+    <textarea class="short" id="l5c_same" data-key="l5c_same"></textarea>
+  </div>
+  <div class="btns"><button class="btn ghost" data-go="c1" type="button">Back</button><button class="btn amber" data-go="c3" type="button">Send Tamsin in</button><span class="need" data-need="c2"></span></div>
+</section>
+
+<section class="screen" id="c3">
+  <div class="eyebrow">The Archive · the Chair · the drive is open</div>
+  <h2>The surge</h2>
+  <div class="now"><strong>What to do now:</strong> read what happens. Then file your report. This is the end of the first sitting.</div>
+  <div class="say"><span class="who">Tamsin · at the drive</span><p>"Ready when you are, Chair. Urbs Agrorum, on the shore of the diluvium. I have your notes. Opening the drive."</p></div>
+  <p>The drive hums the way it always does. Then the hum changes.</p>
+  <div class="say"><span class="who" data-chair></span><p>"That is not us. Something is pushing back from the other side. Chair, what does your World Engine say about magic in that place?"</p></div>
+  <div class="own"><b>Your World Engine · Part 4</b>"It is often very predictable, but also has times when magic surges, which is when it becomes random."</div>
+  <p>Every light on the console goes white. You hear Tamsin shout something. You feel the Chair tip, and then there is no Chair under you at all. There is wind, and the smell of a river, and a sound like many voices speaking as one.</p>
+  <p>The last thing you see is your First Chair reaching for the cutoff.</p>
+  <p class="small">The surge took the wrong person. Next sitting, you find out where you are.</p>
+  <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a></div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 5, first sitting · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script src="leap5data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val, D=window.Leap5;
+  function $(id){ return document.getElementById(id); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+  $('charter').innerHTML=D.CH.map(function(l){ return '<div class="own"><b>The Charter</b>'+l+'</div>'; }).join('');
+  $('notes').innerHTML=D.FD.map(function(l){ return '<div class="own"><b>Founder\'s note</b>'+l+'</div>'; }).join('');
+
+  var PK={
+    a:{q:'Which clause would be used against someone who told a different story from the scholars?',lines:D.CH,right:[2]},
+    b:{q:'Which clause tells the scholars they do not have to feed anyone while food can still be found?',lines:D.CH,right:[4]},
+    c:{q:'Which clause protects the animals that do the unwanted work?',lines:D.CH.concat(['None of the seven clauses mentions them.']),right:[7]},
+    d:{q:'Which founder\'s note tells an agent how far to trust the city\'s official history?',lines:D.FD,right:[2,3]}
+  };
+  function pkOk(id){ var v=val('l5c_pk_'+id); return v!==''&&PK[id].right.indexOf(+v)>=0; }
+  function drawPk(id){ var p=PK[id], el=document.querySelector('[data-pk="'+id+'"]'), v=val('l5c_pk_'+id), ok=pkOk(id), h='<div class="lines"><div class="qq">'+p.q+'</div>';
+    p.lines.forEach(function(l,ix){ var cls=''; if(v!==''&&+v===ix) cls=ok?' right':' wrong'; h+='<button type="button" class="ln'+cls+'" data-pkid="'+id+'" data-ix="'+ix+'">'+l+'</button>'; });
+    h+='<div class="res">'+(ok?'That line says it.':(v!==''?'That line does not say that. Read them again and pick another.':'Click the line that proves it.'))+'</div></div>'; el.innerHTML=h; }
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-pkid]'); if(!b) return; var id=b.getAttribute('data-pkid'); if(pkOk(id)) return; var ix=+b.getAttribute('data-ix'); if(PK[id].right.indexOf(ix)<0) A.bump('__l5c_miss'); A.set('l5c_pk_'+id,String(ix)); });
+  function num(k){ var m=val(k).replace(/,/g,'').match(/\d+/); return m?+m[0]:null; }
+  function sumOk(){ return num('l5c_sum')===404; }
+  $('l5c_sum').addEventListener('change',function(){ S.__l5c_set_sum=1; if(val('l5c_sum')&&!sumOk()) A.bump('__l5c_miss'); A.save(); update(); });
+
+  var LIKE=['Ur','Babylon','Thebes','Mohenjo-daro','None of the four'];
+  (function(){ var h=''; D.FEAT.forEach(function(f){ var o='<option value="">choose</option>'; LIKE.forEach(function(p){ o+='<option>'+p+'</option>'; });
+    h+='<div class="fgrid"><h3 style="margin-top:.1rem">'+f[1]+'</h3><div class="own"><b>Your World Engine</b>'+f[2]+'</div><label for="l5c_f_'+f[0]+'_like">Which of your four leaps is this most like?</label><select id="l5c_f_'+f[0]+'_like" data-key="l5c_f_'+f[0]+'_like">'+o+'</select><label for="l5c_f_'+f[0]+'_why">What is the same about them? One sentence.</label><textarea class="short" id="l5c_f_'+f[0]+'_why" data-key="l5c_f_'+f[0]+'_why"></textarea><label for="l5c_f_'+f[0]+'_pay">Who pays for this in Urbs Agrorum, and with what? One sentence.</label><textarea class="short" id="l5c_f_'+f[0]+'_pay" data-key="l5c_f_'+f[0]+'_pay"></textarea></div>'; });
+    $('feats').innerHTML=h; })();
+  function featOk(f){ return val('l5c_f_'+f[0]+'_like')&&val('l5c_f_'+f[0]+'_why').length>=15&&val('l5c_f_'+f[0]+'_pay').length>=15; }
+
+  var ORDER=['c0','c1','c2','c3'], cur='c0';
+  function missing(id){ var m=[];
+    if(id==='c1'){ ['a','b','c','d'].forEach(function(k,ix){ if(!pkOk(k)) m.push('Question '+(ix+1)+' needs the right line.'); }); if(!sumOk()) m.push('The sum is not right yet.'); if(val('l5c_ch_who').length<15||val('l5c_ch_for').length<15||val('l5c_ch_believe').length<15||val('l5c_ch_use').length<25) m.push('Finish the seals on the Charter.'); if(val('l5c_ch_out').length<40) m.push('Name who the Charter leaves out.'); if(val('l5c_hamm').length<60) m.push('Source the king\'s stone again.'); }
+    if(id==='c2'){ D.FEAT.forEach(function(f){ if(!featOk(f)) m.push('Finish '+f[1]+'.'); }); if(val('l5c_same').length<30) m.push('Answer the last question about who pays.'); }
+    return m; }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){ if(ORDER.indexOf(id)<0) id='c0'; var why=blocked(id); if(why){ A.toast(why); return false; }
+    if(id==='c3'&&!S.__l5_done){ S.__l5_done=1; A.save(); }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); }); S.__l5_screen=id; A.save(); window.scrollTo(0,0); update(); return true; }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ A.fileReport(); });
+  function update(){ Object.keys(PK).forEach(drawPk);
+    var c=document.querySelector('[data-chk="sum"]'), has=val('l5c_sum')&&S.__l5c_set_sum; c.className='chip'+(sumOk()?' ok':(has?' bad':'')); c.textContent=sumOk()?'right':(has?'not yet':'not checked');
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; }); A.hud(); }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 5:</b> finish Leap 4 first.'; return '<b>Leap 5 · Urbs Agrorum · the Chair.</b> Features briefed: '+D.FEAT.filter(featOk).length+' of 7.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+  A.setReport(function(){ var b=function(k){ return val(k)||'(blank)'; }, today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 5: Urbs Agrorum, first sitting (the Chair)\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## The Charter, sourced\n**Who made it:**\n'+b('l5c_ch_who')+'\n**Who it was made for:**\n'+b('l5c_ch_for')+'\n**What the makers want believed:**\n'+b('l5c_ch_believe')+'\n**Who it leaves out:**\n'+b('l5c_ch_out')+'\n**What it can prove, and what it is useless for:**\n'+b('l5c_ch_use')+'\n**Years between clause 1 and clause 7:** '+b('l5c_sum')+'\n\n## The king\'s stone of Babylon, sourced again\n'+b('l5c_hamm')+'\n\n## Urbs Agrorum by the seven features\n\n';
+    D.FEAT.forEach(function(f){ o+='### '+f[1]+'\n**Most like:** '+b('l5c_f_'+f[0]+'_like')+'\n**What is the same:** '+b('l5c_f_'+f[0]+'_why')+'\n**Who pays, and with what:** '+b('l5c_f_'+f[0]+'_pay')+'\n\n'; });
+    o+='**Is one group paying for most of them, and does the Charter mention them?**\n'+b('l5c_same')+'\n\n## What the console checked\n- Lines pointed to correctly: '+Object.keys(PK).filter(pkOk).length+' of 4 (wrong picks and wrong sums: '+A.count('__l5c_miss')+')\n';
+    return {text:o,name:'archive_leap5_sitting1'}; });
+  A.bind(); A.onChange(update);
+  if(!S.__l4c_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l5_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='c0'; show(st); }
+});
+</script>
+</body>
+</html>

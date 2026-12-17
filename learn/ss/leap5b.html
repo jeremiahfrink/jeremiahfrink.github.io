@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Archive · Leap 5 · Urbs Agrorum</title>
+<!-- The Archive · Leap 5, second sitting · v1 (Dec 17, 2026). Needs archive.css, archive.js and leap5data.js in the same folder.
+     Save key archive_v1. Every field on this page starts with l5b_ . Field names must never change once used. -->
+<link rel="stylesheet" href="archive.css">
+<style>
+  .say{border-left:4px solid var(--teal);background:var(--panel2);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0}
+  .say .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);display:block;margin-bottom:.2rem}
+  .say p{margin:.3rem 0}
+  .scan{border-left:4px solid var(--amber);background:#2a1c10;color:#f3e7cf;border-radius:0 6px 6px 0;padding:.7rem 1rem;margin:1rem 0;font-family:var(--mono);font-size:.92rem}
+  .scan .sig{color:#f2b431;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+  .scan b{color:#fff}.scan p{margin:.35rem 0;font-family:var(--sans);font-size:1rem}
+  .scan .mine{color:#9fe3e6}
+  .urbox{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#efdfc0;position:relative}
+  .urbox svg{display:block;width:100%;height:auto}
+  .ur .k{fill:none;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .ur .k2{fill:none;stroke:#8a6d48;stroke-width:1}
+  .ur .f{fill:#e2cda6;stroke:#3a2716;stroke-width:1.6;stroke-linejoin:round}
+  .ur .w{fill:#9cc3cf;stroke:#2f6f7c;stroke-width:1.4}
+  .ur .hot{cursor:pointer}.ur .hot circle.d{fill:#b7791a;stroke:#fff;stroke-width:2}
+  .ur .hot .h{fill:none;stroke:#b7791a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+  .ur .hot.done circle.d{fill:#1f6f78}.ur .hot.done .h{display:none}
+  .ur .rise{transform-box:view-box;transform:translateY(0)}
+  .flooding .ur .rise{animation:rise2 14s ease-in forwards}
+  @keyframes rise2{from{transform:translateY(0)}to{transform:translateY(-150px)}}
+  .obj{display:grid;grid-template-columns:150px 1fr;gap:1rem;align-items:start}
+  @media(max-width:640px){.obj{grid-template-columns:1fr}}
+  .obj .pic{border:1px solid var(--line2);border-radius:6px;background:radial-gradient(circle at 50% 30%,#4a3620,#22160c 80%);padding:.6rem;text-align:center}
+  .obj .pic svg{width:100%;height:auto;display:block}
+  .tabtext{font-family:var(--mono);font-size:.92rem;background:#2a1c10;color:#f3e7cf;border-radius:6px;padding:.7rem .9rem;margin:.5rem 0;white-space:pre-line}
+  .tag{border:1px dashed var(--line2);border-radius:6px;padding:.3rem 1rem 1rem;margin:1rem 0;background:var(--panel)}
+  .tag h3{margin-top:.9rem}
+  .opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+  .opt{font-family:var(--serif);font-size:1rem;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:6px;padding:.6rem .8rem;cursor:pointer;flex:1 1 15rem}
+  .opt:hover{border-color:var(--teal)}.opt.sel{border-color:var(--amber);background:#fbeecb;box-shadow:0 0 0 2px var(--amber) inset}
+  .opt.used{opacity:.7}.opt small{display:block;color:var(--muted);font-size:.85rem;margin-top:.2rem}
+  .found{border:1px solid var(--line2);border-radius:6px;padding:.6rem .9rem;margin:.5rem 0;background:#fbf4e3}
+  .dialrow{display:grid;grid-template-columns:1fr 9rem 7.5rem;gap:.7rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+  .dialrow:first-of-type{border-top:0}.dialrow label{margin:0;font-weight:500}.dialrow input{text-align:center;font-family:var(--mono)}
+  @media(max-width:640px){.dialrow{grid-template-columns:1fr 1fr}.dialrow label{grid-column:1/-1}}
+  .sat{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:.8rem 0}
+  @media(max-width:700px){.sat{grid-template-columns:repeat(2,1fr)}}
+  .satc{border:2px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem;cursor:pointer;text-align:center;font-family:var(--serif);font-size:.95rem;color:var(--ink)}
+  .satc.sel{border-color:var(--teal);background:#dff0ee;box-shadow:0 0 0 2px var(--teal) inset}
+  .satc b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+  .rev{border:1px solid var(--line2);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0;background:var(--panel)}
+  .rev .stamp2{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border:2px solid;border-radius:4px;padding:.1rem .5rem;margin-right:.5rem}
+  .rev .real{color:#3d7a49;border-color:#3d7a49}.rev .rend{color:#a8402d;border-color:#a8402d}
+  .rev .you{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .gbtn{display:flex;gap:.4rem;margin:.3rem 0 .2rem}
+  .dark{background:#0a111d;color:#dfe7f2;border-radius:6px;padding:1.2rem 1.2rem 1.4rem;border:1px solid #26385a;font-family:var(--sans)}
+  .dark h2{font-family:var(--mono);color:#dfe7f2;font-size:1.4rem}.dark strong{color:#fff}.dark .eyebrow{color:#8b9bb6}
+  .dark .say{background:#131f33;border-left-color:#3cc6cc}.dark .say .who{color:#3cc6cc}
+  .dark .now{background:rgba(242,180,49,.08)}.dark .now strong{color:#f2b431}
+  /* the dark Archive panels sit inside the field skin, so they need their own light text */
+  body.field .dark strong{color:#fff}
+  body.field .dark .now strong{color:#f2b431}
+  body.field .dark .btn.ghost{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens{color:#dfe7f2;border-color:#35507c}
+  body.field .dark .lens.sel{color:#f2b431;border-color:#f2b431}
+  body.field .dark .need{color:#f2b431}
+  body.field .dark a{color:#3cc6cc}
+  .bigscore{font-family:var(--mono);font-size:3rem;color:var(--amber-d);line-height:1}
+  .tam{border-left:4px solid #1f6f78;background:#e4f0ee;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.7rem 0}
+  .tam .who{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#1f6f78;display:block}
+  .pk{border:1px solid var(--line2);border-radius:6px;background:var(--panel);padding:.6rem .9rem;margin:.7rem 0}
+  .pk .qq{font-weight:bold;margin:.2rem 0 .5rem}
+  .pk .ln{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:1rem;background:#fbf4e3;color:var(--ink);border:1px solid var(--line2);border-radius:5px;padding:.45rem .7rem;margin:.3rem 0;cursor:pointer}
+  .pk .ln:hover{border-color:var(--teal)}
+  .pk .ln.sel{border-color:#b7791a;box-shadow:0 0 0 2px #b7791a inset}
+  .turnbox{border:1px solid var(--line2);border-radius:8px;background:var(--panel);padding:.8rem 1rem;margin:1rem 0}
+  .turnbox.sent .ln,.turnbox.sent .opt,.turnbox.sent .lens{cursor:default;opacity:.75}
+  .turnbox.sent .ln.sel,.turnbox.sent .opt.sel,.turnbox.sent .lens.sel{opacity:1}
+  .rb{border:1px solid #b7791a;border-radius:6px;background:#fbf0d2;padding:.6rem .8rem;margin:.6rem 0}
+  .delta2{font-family:var(--mono);font-size:.82rem;margin:.4rem 0}
+  .delta2.up{color:#3d7a49}.delta2.down{color:#a8402d}
+  .own{border-left:4px solid #b7791a;background:#1a1508;color:#efe3bd;border-radius:0 6px 6px 0;padding:.5rem .9rem;margin:.5rem 0;font-family:var(--serif);font-size:1.02rem}
+  .own b{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:#f2b431;display:block}
+  .stampdone{display:inline-block;border:3px solid #f2b431;color:#f2b431;font-family:var(--mono);letter-spacing:.2em;padding:.5rem 1rem;border-radius:6px;transform:rotate(-3deg);margin:.6rem 0}
+  body.field .dark h3{color:#3cc6cc}
+  body.field .dark label{color:#dfe7f2}
+</style>
+</head>
+<body class="field">
+<header id="hud"></header>
+<main>
+
+<section class="screen" id="x0">
+  <div class="dark">
+    <div class="eyebrow">Leap 5 · second sitting</div>
+    <h2>Not yet</h2>
+    <p>This sitting starts where the first one ended. Go back to the leap board and finish the first sitting of Leap 5.</p>
+    <div class="btns"><a class="btn" href="archive.html">Back to the leap board</a></div>
+  </div>
+</section>
+
+<section class="screen" id="w0">
+  <div class="eyebrow">Somewhere cold and dark</div>
+  <h2>Wake up</h2>
+  <div class="now"><strong>What to do now:</strong> read where you are and how this sitting works. Then stand up.</div>
+  <p>Stone under your cheek. A lamp burning somewhere behind a grille. Your head rings as if somebody hit it with a bell.</p>
+  <p>You are not wearing your own clothes. You are in the rough cotton that people wear in the lower streets. Your scanner is gone. Your satchel is gone. The only thing left in your pocket is the Archive's brass drive token, the round one with the mark stamped on it.</p>
+  <p>Outside the grille you can hear a city, and under the noise of it a sound like many voices speaking as one. You know that sound. You invented it.</p>
+  <div class="tam"><span class="who">A voice in your ear, very faint</span>"Chair? Can you hear me? It is Tamsin. Please say something."</div>
+  <div class="tam"><span class="who">Tamsin</span>"Listen. The surge threw you through the drive instead of me. You are in Urbs Agrorum. The First Chair has put me in the Chair, which I am not ready for, and she is working on getting you back. It may take most of a day."</div>
+  <div class="tam"><span class="who">Tamsin</span>"I have your whole Archive open in front of me: the Charter, the founder's notes, and the two chronicles. The line is weak. <strong>I can read you one line at a time.</strong> You have to tell me which record and which line. And Chair, I have been wrong about a lot of things lately. If my idea is bad, say so."</div>
+  <div class="panel"><p><strong>How this sitting works.</strong> Four things happen to you in your own city. Each time, you tell Tamsin which of your own lines to read. She reads it back so you can check it. Then you write what it says and who wrote it, and you choose what to do. You cannot take a choice back.</p><p>Nobody here knows you are the founder. To them you are someone from the lower streets with no name on any record.</p></div>
+  <div class="btns"><a class="btn ghost" href="archive.html">Leap board</a><button class="btn amber" data-go="w1" type="button">Stand up</button></div>
+</section>
+
+<section class="screen" id="w1">
+  <div class="eyebrow">Urbs Agrorum · the holding cells under the scholars' hall · night</div>
+  <h2>The man in the next cell</h2>
+  <div class="now"><strong>What to do now:</strong> read what he asks you. Tell Tamsin which line to read, check it, write your three parts, and choose what to do.</div>
+  <p>There is an old man in the next cell, sitting very straight with his back against the wall. He has been watching you talk to nobody.</p>
+  <p>"They send me to the tundra at first light," he says. "I did not do what they say I did. It does not matter now. What matters is that nobody will write that down. In a year there will be no word of me anywhere. You have a voice in your ear. Does the voice keep a book?"</p>
+  <div data-turn="1"></div>
+  <div class="btns"><button class="btn ghost" data-go="w0" type="button">Back</button><button class="btn" data-go="w2" type="button">First light</button><span class="need" data-need="w1"></span></div>
+</section>
+
+<section class="screen" id="w2">
+  <div class="eyebrow">Urbs Agrorum · the scholars' hall · morning</div>
+  <h2>The thing in your pocket</h2>
+  <div class="now"><strong>What to do now:</strong> the guards have searched you. Tell Tamsin which line to read, check it, write your three parts, and choose what to do.</div>
+  <p>At first light two guards bring you up into the great hall. It is full of people waiting to be heard. One guard turns out your pocket, and the brass drive token rolls across the floor and stops against the foot of the scholar on duty.</p>
+  <p>It is round. It is metal. It is stamped with a mark. The whole hall goes quiet, and you remember exactly which clause this is.</p>
+  <div data-turn="2"></div>
+  <div class="btns"><button class="btn ghost" data-go="w1" type="button">Back</button><button class="btn" data-go="w3" type="button">Out into the street</button><span class="need" data-need="w2"></span></div>
+</section>
+
+<section class="screen" id="w3">
+  <div class="eyebrow">Urbs Agrorum · the square · noon</div>
+  <h2>The tables in the square</h2>
+  <div class="now"><strong>What to do now:</strong> you are hungry and there is food. Tell Tamsin which line to read, check it, write your three parts, and choose what to do.</div>
+  <p>The street outside is more crowded than you ever pictured it. The vox did not come back to the plains this year. People have walked in from every village for days, and the city is holding three times what the land can feed.</p>
+  <p>A bell rings. In the square the scholars have set out long tables, and they are serving something from covered pots. People eat without talking. You have not eaten since the Archive. You ask a man what it is, and he says it is plain, with a little salt, and looks away. Nobody will tell you where it came from.</p>
+  <div data-turn="3"></div>
+  <div class="btns"><button class="btn ghost" data-go="w2" type="button">Back</button><button class="btn" data-go="w4" type="button">A hand on your collar</button><span class="need" data-need="w3"></span></div>
+</section>
+
+<section class="screen" id="w4">
+  <div class="eyebrow">Urbs Agrorum · the timber road · afternoon</div>
+  <h2>The haulers</h2>
+  <div class="now"><strong>What to do now:</strong> you have been put to work. Tell Tamsin which line to read, check it, write your three parts, and choose what to do.</div>
+  <p>A gang boss takes you off the street by the collar. A stranger from the lower streets with nothing to do can carry timber, he says. He puts you at the back of a line.</p>
+  <p>The rest of the line is not people. They are the haulers: big, quick eyed animals in harness, the ones your World Engine says do the unwanted work. Up close they are not what you pictured when you wrote that sentence. When you stumble under your end of a log, the hauler beside you shifts its shoulder and takes your share of the weight without being told. Then it looks at you for a moment, and looks away.</p>
+  <div data-turn="4"></div>
+  <div class="btns"><button class="btn ghost" data-go="w3" type="button">Back</button><button class="btn amber" data-go="w5" type="button">The light goes white again</button><span class="need" data-need="w4"></span></div>
+</section>
+
+<section class="screen" id="w5">
+  <div class="dark">
+    <div class="eyebrow">Orrath · the Archive · home</div>
+    <h2>The founder comes home</h2>
+    <div class="now"><strong>What to do now:</strong> read what your First Chair says. Answer her questions. Write clause 8. Then write your last entry and close the Archive's file on the first civilizations.</div>
+    <div style="text-align:center"><div class="bigscore"><span id="endTrust">0</span></div><div class="small mono">the line between you and Tamsin, out of 100</div></div>
+    <div id="tally" class="tally"></div>
+    <div class="say"><span class="who" data-chair></span>
+      <p>"You were gone most of a day. The surge threw the Chair into the city and the agent into the Chair. That has never happened before, and I would rather it never happened again."</p>
+      <p id="endSay"></p>
+      <p>"One more thing, and then I will let you rest. The roll from Urbs Agrorum is signed. It says: founded by Devan, scholar of the divine. In Ur the king put his name on the laws. In Babylon he put his picture on the stone. At Thebes he covered a wall with himself. <strong>In this world, you are the one on the wall.</strong> Today you found out what it is like to stand underneath it."</p>
+    </div>
+    <div class="own"><b>Your World Engine · Part 7 · what you wrote about your own Charter</b>"The people in power have no restraints in order to spark conflict and show how bad the world would be if the government had no restraints."</div>
+    <div class="say"><span class="who" data-chair></span><p>"You built it that way on purpose. Good. A world like that is worth building. Now you have seen what it shows."</p></div>
+
+    <label for="l5b_two">You have now seen Urbs Agrorum from the Chair and from the cell. Name one thing that looked fine from above and looked different from the ground. Two sentences.</label>
+    <textarea class="short" id="l5b_two" data-key="l5b_two"></textarea>
+    <label for="l5b_rot">The Archive says the rot began because nobody paid attention to who was carrying the weight. In Urbs Agrorum, who carries the weight, and is anybody paying attention to them? Use two of the four things that happened to you today. Three sentences.</label>
+    <textarea id="l5b_rot" data-key="l5b_rot"></textarea>
+
+    <h3 style="margin-top:1.5rem">Clause 8</h3>
+    <p>Every clause in your Charter was written by a scholar. This one is not. Somebody the Charter leaves out is going to write clause 8: the old man sent to the tundra, a family from the lower streets, or one of the haulers, if a hauler could write.</p>
+    <label for="l5b_c8_who">Who is writing clause 8?</label>
+    <textarea class="short" id="l5b_c8_who" data-key="l5b_c8_who"></textarea>
+    <label for="l5b_c8">Write clause 8 the way they would write it, and put a date on it in your world's calendar. One or two sentences.</label>
+    <textarea id="l5b_c8" data-key="l5b_c8"></textarea>
+    <label for="l5b_c8_cost">What would clause 8 cost the scholars? Would they ever allow it? Remember what saved you in the hall this morning. Two sentences.</label>
+    <textarea class="short" id="l5b_c8_cost" data-key="l5b_c8_cost"></textarea>
+
+    <h3 style="margin-top:1.5rem">Your Technology Ledger, entry 4: your own world</h3>
+    <label for="l5b_led">Your Ledger has three inventions in it: writing, written law, and monuments. Urbs Agrorum has its own version of each one. Which of the three does the most to keep the scholars in power, and who pays for it? Three sentences.</label>
+    <textarea id="l5b_led" data-key="l5b_led"></textarea>
+
+    <h3 style="margin-top:1.5rem">The question the whole Archive was built on</h3>
+    <p>Before your first leap, you were asked one question: what does every civilization need, and what does it cost?</p>
+    <label for="l5b_unit">Answer it now. Use one thing you saw in each of two leaps (Ur, Babylon, Thebes, or Mohenjo-daro) and one thing from your own world. For each one, say who paid. Five or six sentences.</label>
+    <textarea id="l5b_unit" data-key="l5b_unit" style="min-height:9rem"></textarea>
+
+    <div id="sealed" style="text-align:center;display:none"><div class="stampdone">FILE CLOSED · THE FIRST CIVILIZATIONS</div><p class="small">Agent <span data-callname></span>, five leaps, four rivers, and one world of your own. The Archive is in better order than you found it.</p></div>
+    <div class="btns"><button class="btn amber" id="repBtn" type="button">File report</button><a class="btn ghost" href="archive.html">Leap board</a><span class="need" data-need="w5"></span></div>
+  </div>
+</section>
+
+</main>
+<div class="footer">The Archive · Global History and Geography I, Unit 2 · Leap 5, second sitting · Your answers save in this browser only.</div>
+
+<script src="archive.js"></script>
+<script src="leap5data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var A=window.Archive, S=A.state, val=A.val, D=window.Leap5;
+  function $(id){ return document.getElementById(id); }
+  function chair(){ return val('chair_name')||'Your First Chair'; }
+  document.querySelectorAll('[data-chair]').forEach(function(e){ e.textContent=chair(); });
+  document.querySelectorAll('[data-callname]').forEach(function(e){ e.textContent=val('callsign')||''; });
+  var REC={ch:{short:'The Charter',lines:D.CH},fd:{short:'The founder\'s notes',lines:D.FD},cr:{short:'The two chronicles',lines:D.CR}};
+
+  var TURNS=[
+    {n:1,title:'The man in the next cell',fits:{fd:[2,3],cr:[2]},
+     tam:'Oh, the poor man. But that is easy. Tell him to ask the scholars for the record of his trial. Every court keeps one. Babylon did. Then he can show where they got it wrong. Yes?',
+     acts:['Tell him to ask the scholars for the record of his trial.','Tell him there is no record that will help him, because the scholars choose what gets written. Then have Tamsin write down his account, in his own words.','Turn to the wall. It is not your business.'],pts:[-10,15,-5],
+     rep:['He calls the guard over and asks to see the record of his trial. The guard laughs out loud. "The record says what the scholars need it to say, old man." The old man turns and looks at you as if you had played a joke on him.','He talks until the lamp burns down, and Tamsin writes. His name. His street. What he was accused of, who accused him, and what he says really happened. "Got it," she says quietly. "That is the only record of him anywhere that a scholar did not write." At first light the guards come for him. He does not look afraid. He looks like a man who has been written down.','You turn to the wall. At first light the guards come for him. Tamsin does not say anything for a long time.']},
+    {n:2,title:'The thing in your pocket',fits:{fd:[5]},half:{ch:[3]},
+     tam:'It is a token, not money! Tell them that. The Charter must have an exception for things that only look like coin. Every law has exceptions. Yes?',
+     acts:['Tell the scholar the Charter has an exception for tokens.','Say it loudly, so the whole hall can hear: a scholar is about to put a stranger to death over a brass button. Then let the people in the hall decide what they think of that.','Hold the token out to the guard as a bribe.'],pts:[-10,15,-10],
+     rep:['The scholar reads clause 4 out loud, slowly. There is no exception in it. You wrote it without one. The guards take you back down to the cell to wait, and you spend a very long hour there before a second scholar decides a brass button is not worth the trouble.','You say it loudly. Heads turn all over the hall. Somebody laughs. Somebody else says "shame," and then several people say it. The scholar looks at all those faces for a while. Then she bends down, picks up the token, and drops it in your hand. "A button," she says. The Charter did not save you. Nothing written saved you. A room full of people who might think less of a scholar saved you.','The guard looks at the token, and then at you. "So it is a coin," he says, "and a bribe." You spend a very long hour in the cell before a second scholar decides you are not worth the trouble.']},
+    {n:3,title:'The tables in the square',fits:{fd:[4],ch:[4]},
+     tam:'They are feeding everybody! That is kind. You need to eat, and I need something good to log about this place. Eat, and I will write that the scholars are generous. Yes?',
+     acts:['Eat, and let Tamsin log the scholars as generous.','Do not eat. Walk the lower streets and count the doors standing open. Have Tamsin log that nobody will say where the food comes from, and who is missing.','Climb on a table and accuse the scholars in front of everyone.'],pts:[-10,15,-10],
+     rep:['You eat. It is plain, with a little salt. An old woman across the table watches you chew, and then she looks at the empty place beside her on the bench. Tamsin logs one word: generous.','You do not eat. You walk the lower streets and count eleven doors standing open with nobody behind them. You ask a woman where her neighbors went. She looks toward the square and does not answer. Tamsin logs it the way you said it. "I am not going to write the rest," she says. "You already know it. You wrote this world."','You get as far as your second sentence. A scholar says one word, "misinformation," and two guards have you by the arms. That is clause 3. They let you go at the edge of the square with a warning, because there are too many people watching.']},
+    {n:4,title:'The haulers',fits:{fd:[1]},
+     tam:'I asked about these. A scholar told the last agent that they were bred to follow orders and do not know any better. So nobody is being forced. I will log it: "No one in Urbs Agrorum works against their will." Yes?',
+     acts:['Yes. Log that nobody here is forced to work.','Have her log what your own note says: they do the work because they have no choice. And have her log that there is no record anywhere in this city in their voice.','Cut the harness and tell them to run.'],pts:[-10,15,-10],
+     rep:['Tamsin logs it. The hauler beside you takes your share of the log again. You carry timber until dark, next to something that has no choice, under a line in the Archive that says nobody is forced.','Tamsin logs it. "That is the fourth one today," she says. "A man with no trial record. A law with no exception. A street of open doors. And now these. I went through all seven clauses, Chair. Not one of them is in the Charter."','You cut one strap. The hauler does not run. It stands exactly where it was, because it was bred to. The gang boss has you by the collar again, and the hauler watches him do it.']}
+  ];
+  function tOf(n){ return TURNS[n-1]; }
+  function sent(t){ return !!S['__l5b_t'+t.n+'_sent']; }
+  function linesFor(t){ var r=val('l5b_t'+t.n+'_rec'); return REC[r]?REC[r].lines:[]; }
+  function ready(t){ var p='l5b_t'+t.n; return val(p+'_rec')!==''&&val(p+'_line')!==''&&val(p+'_found').length>=15&&val(p+'_who').length>=10&&val(p+'_do').length>=10&&val(p+'_act')!==''; }
+  function trust(){ var v=60; TURNS.forEach(function(t){ v+=(+S['__l5b_t'+t.n+'_delta']||0); }); return Math.max(0,Math.min(100,v)); }
+  function good(t){ var k=S['__l5b_t'+t.n+'_kind']; return (k==='fit'||k==='half')&&t.pts[+val('l5b_t'+t.n+'_act')]>0; }
+  function send(t,confirmed){
+    if(sent(t)) return; var p='l5b_t'+t.n;
+    if(!ready(t)){ A.toast(val(p+'_rec')===''?'Tell Tamsin which record to open.':(val(p+'_line')===''?'Click the line you want her to read.':'Write all three parts and choose what to do first.')); return; }
+    if(!confirmed){ S['__l5b_t'+t.n+'_rb']=1; A.save(); update(); return; }
+    var r=val(p+'_rec'), a=+val(p+'_act'), ln=+val(p+'_line'), d, kind;
+    if(t.fits[r]&&t.fits[r].indexOf(ln)>=0){ d=t.pts[a]; kind='fit'; }
+    else if(t.half&&t.half[r]&&t.half[r].indexOf(ln)>=0){ d=Math.round(t.pts[a]/3); kind='half'; }
+    else { d=-8; kind='misread'; }
+    if(S['__l5b_t'+t.n+'_repick']) d-=2;
+    S['__l5b_t'+t.n+'_delta']=d; S['__l5b_t'+t.n+'_kind']=kind; S['__l5b_t'+t.n+'_sent']=1; S['__l5b_t'+t.n+'_rb']=0; S.__trust=trust(); S['__l5b_t'+t.n+'_after']=trust(); A.save(); A.changed();
+  }
+  function buildTurns(){
+    TURNS.forEach(function(t){
+      var p='l5b_t'+t.n, el=document.querySelector('[data-turn="'+t.n+'"]');
+      el.innerHTML='<div class="turnbox" id="tb'+t.n+'"><div class="tam"><span class="who">Tamsin · in the Chair</span>"'+t.tam+'"</div>'+
+        '<label>Which of your own records should she open?</label><div class="pick">'+Object.keys(REC).map(function(k){ return '<button type="button" class="lens" data-rec="'+k+'" data-t="'+t.n+'">'+REC[k].short+'</button>'; }).join('')+'</div>'+
+        '<div data-lines="'+t.n+'"></div>'+
+        '<label for="'+p+'_found">1. What the line says, in your own words. Add nothing the line does not say.</label><textarea class="short" id="'+p+'_found" data-key="'+p+'_found"></textarea>'+
+        '<label for="'+p+'_who">2. Who wrote that line, and whose side were they on when they wrote it?</label><textarea class="short" id="'+p+'_who" data-key="'+p+'_who"></textarea>'+
+        '<label for="'+p+'_do">3. What you are going to do.</label><textarea class="short" id="'+p+'_do" data-key="'+p+'_do"></textarea>'+
+        '<label>Which of these is closest to what you just wrote?</label><div class="opts">'+t.acts.map(function(a,ix){ return '<button type="button" class="opt" data-act="'+ix+'" data-t="'+t.n+'">'+a+'</button>'; }).join('')+'</div>'+
+        '<div data-ask="'+t.n+'"></div><div class="btns" style="margin:.8rem 0 0" data-sendrow="'+t.n+'"><button class="btn" type="button" data-send="'+t.n+'">Do it</button></div><div data-reply="'+t.n+'"></div>'+
+        '<div data-likewrap="'+t.n+'" style="display:none"><label for="'+p+'_like">Which of your four leaps does this remind you of, and what is the same? One or two sentences.</label><textarea class="short" id="'+p+'_like" data-key="'+p+'_like"></textarea></div></div>';
+    });
+  }
+  function clr(t){ S['__l5b_t'+t.n+'_rb']=0; }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-rec]'), t;
+    if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clr(t); S['l5b_t'+t.n+'_line']=''; A.set('l5b_t'+t.n+'_rec',b.getAttribute('data-rec')); return; }
+    b=e.target.closest('[data-line]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clr(t); A.set('l5b_t'+t.n+'_line',b.getAttribute('data-line')); return; }
+    b=e.target.closest('[data-act]'); if(b){ t=tOf(+b.getAttribute('data-t')); if(sent(t)) return; clr(t); A.set('l5b_t'+t.n+'_act',b.getAttribute('data-act')); return; }
+    b=e.target.closest('[data-send]'); if(b){ send(tOf(+b.getAttribute('data-send')),false); return; }
+    b=e.target.closest('[data-confirm]'); if(b){ send(tOf(+b.getAttribute('data-confirm')),true); return; }
+    b=e.target.closest('[data-repick]'); if(b){ t=tOf(+b.getAttribute('data-repick')); if(sent(t)) return; S['__l5b_t'+t.n+'_repick']=1; S['__l5b_t'+t.n+'_rb']=0; A.set('l5b_t'+t.n+'_line',''); A.toast('Read the lines again and click the one you mean.'); return; }
+  });
+
+  var ORDER=['w0','w1','w2','w3','w4','w5'], cur='w0';
+  function missing(id){ var m=[], n=ORDER.indexOf(id);
+    if(n>=1&&n<=4){ var t=tOf(n); if(!sent(t)) m.push('Decide what to do, and do it.'); else if(val('l5b_t'+n+'_like').length<20) m.push('Say which leap this reminds you of.'); }
+    if(id==='w5'){ if(val('l5b_two').length<30) m.push('Answer the question about above and below.'); if(val('l5b_rot').length<50) m.push('Answer the question about the rot.'); if(val('l5b_c8_who').length<5||val('l5b_c8').length<30||val('l5b_c8_cost').length<25) m.push('Finish clause 8.'); if(val('l5b_led').length<50) m.push('Write your Ledger entry.'); if(val('l5b_unit').length<200) m.push('Answer the last question in five or six sentences.'); }
+    return m; }
+  function blocked(id){ if(A.unlocked) return ''; var i=ORDER.indexOf(id); for(var k=1;k<i;k++){ var m=missing(ORDER[k]); if(m.length) return m[0]; } return ''; }
+  function show(id){ if(ORDER.indexOf(id)<0) id='w0'; var why=blocked(id); if(why){ A.toast(why); return false; }
+    cur=id; document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('active',s.id===id); }); S.__l5b_screen=id; A.save(); window.scrollTo(0,0); update(); return true; }
+  document.addEventListener('click',function(e){ var t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); show(t.getAttribute('data-go')); } });
+  $('repBtn').addEventListener('click',function(){ if(!A.unlocked&&missing('w5').length){ A.toast(missing('w5')[0]); return; } if(!S.__l5c_done){ S.__l5c_done=1; A.save(); update(); } A.fileReport(); });
+
+  var KN={fit:'the line said it',half:'the line was true and gave no way out',misread:'the line did not say it'};
+  function update(){
+    TURNS.forEach(function(t){
+      var box=$('tb'+t.n), s=sent(t), p='l5b_t'+t.n, r=val(p+'_rec'), ls=linesFor(t);
+      box.classList.toggle('sent',s);
+      box.querySelectorAll('[data-rec]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-rec')===r); });
+      box.querySelectorAll('[data-act]').forEach(function(b){ b.classList.toggle('sel',b.getAttribute('data-act')===val(p+'_act')); });
+      ['_found','_who','_do'].forEach(function(k){ $(p+k).readOnly=s; });
+      box.querySelector('[data-lines]').innerHTML=ls.length?'<div class="pk"><div class="qq">Click the line you want her to read. Read the whole line first.</div>'+ls.map(function(l,ix){ return '<button type="button" class="ln'+(val(p+'_line')===String(ix)?' sel':'')+'" data-line="'+ix+'" data-t="'+t.n+'">'+l+'</button>'; }).join('')+'</div>':'';
+      var rb=!s&&S['__l5b_t'+t.n+'_rb']&&val(p+'_line')!==''&&ls[+val(p+'_line')];
+      box.querySelector('[data-sendrow]').style.display=(s||rb)?'none':'';
+      box.querySelector('[data-ask]').innerHTML=rb?'<div class="rb"><div class="tam" style="margin:0 0 .5rem"><span class="who">Tamsin · in the Chair</span>"Reading it now. This is the line:"<br><em>'+ls[+val(p+'_line')]+'</em><br>"Is that the one you mean?"</div><div class="btns" style="margin:0"><button class="btn" type="button" data-confirm="'+t.n+'">Yes. That is the line.</button>'+(S['__l5b_t'+t.n+'_repick']?'':'<button class="btn ghost" type="button" data-repick="'+t.n+'">No. Let me pick again (the line weakens by 2)</button>')+'</div></div>':'';
+      var rh=''; if(s){ var k=S['__l5b_t'+t.n+'_kind'], a=+val(p+'_act'), d=+S['__l5b_t'+t.n+'_delta']||0;
+        rh='<div class="found"><p><strong>What happens.</strong> '+(k==='misread'?'Tamsin reads the line you chose. It does not say what you needed it to say, and you both hear that. You have to act without it. ':(k==='half'?'Tamsin reads the line. It is true, and it gives you no way out by itself. ':''))+t.rep[a]+'</p></div><div class="delta2 '+(d>0?'up':'down')+'">The line between you and Tamsin '+(d>0?'grows stronger by '+d:(d<0?'weakens by '+(-d):'holds'))+'. Now '+S['__l5b_t'+t.n+'_after']+' of 100.</div>'; }
+      box.querySelector('[data-reply]').innerHTML=rh;
+      box.querySelector('[data-likewrap]').style.display=s?'':'none';
+    });
+    var v=trust(), g=TURNS.filter(good).length; $('endTrust').textContent=v;
+    var th=''; TURNS.forEach(function(t){ var d=+S['__l5b_t'+t.n+'_delta']||0; th+='<div><span>'+t.n+'. '+t.title+'</span><b>'+(sent(t)?KN[S['__l5b_t'+t.n+'_kind']]+' · '+(d>0?'+':'')+d:'not done')+'</b></div>'; }); $('tally').innerHTML=th;
+    $('endSay').textContent=g===4?'"Tamsin tells me you never once let her log a comfortable story, and that every line you gave her was really there. She also tells me she has stopped asking \'Yes?\' at the end of her sentences. I think today taught her more than it taught you."':(g>=2?'"Tamsin tells me the line held for most of the day. On '+(4-g)+' of the four, the city did to you what it does to anyone from the lower streets who guesses wrong. You wrote those rules. Now you have felt them."':'"Tamsin tells me it was a hard day. The city did to you what it does to anyone from the lower streets. You wrote those rules. Now you have felt them."');
+    $('sealed').style.display=S.__l5c_done?'':'none';
+    document.querySelectorAll('[data-need]').forEach(function(s){ var m=missing(s.getAttribute('data-need')); s.textContent=m.length?'Still to do: '+m[0]+(m.length>1?' (and '+(m.length-1)+' more)':''):'Ready.'; });
+    if(TURNS.some(sent)) S.__trust=v; A.hud();
+  }
+  A.setStatus(function(){ if(cur==='x0') return '<b>Leap 5:</b> finish the first sitting.'; return '<b>Leap 5 · Urbs Agrorum · on the ground.</b> Done: '+TURNS.filter(sent).length+' of 4. The line: '+trust()+'.'; });
+  A.setBar(function(){ return Math.round(100*Math.max(0,ORDER.indexOf(cur))/(ORDER.length-1)); });
+  A.setReport(function(){ var b=function(k){ return val(k)||'(blank)'; }, today=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+    var o='# The Archive, Leap 5: Urbs Agrorum, second sitting (on the ground)\n*Filed '+today+' by agent '+(val('callsign')||'(no callsign)')+'*\n\n## Four things that happened to me in my own city\n\n';
+    TURNS.forEach(function(t){ var p='l5b_t'+t.n, r=val(p+'_rec'), ls=linesFor(t), ln=val(p+'_line'), d=+S['__l5b_t'+t.n+'_delta']||0;
+      o+='### '+t.n+'. '+t.title+'\n**Record I had Tamsin open:** '+(REC[r]?REC[r].short:'(none)')+'\n**Line I had her read:** '+(ln!==''&&ls[+ln]?ls[+ln]:'(none)')+'\n**Changed the line after hearing it read back:** '+(S['__l5b_t'+t.n+'_repick']?'yes':'no')+'\n**1. What the line says:**\n'+b(p+'_found')+'\n**2. Who wrote it, and whose side they were on:**\n'+b(p+'_who')+'\n**3. What I did:**\n'+b(p+'_do')+'\n**Closest choice:** '+(val(p+'_act')!==''?t.acts[+val(p+'_act')]:'(none)')+'\n**Result:** '+(sent(t)?KN[S['__l5b_t'+t.n+'_kind']]+', '+(d>0?'+':'')+d:'not done')+'\n**Which leap it reminded me of:**\n'+b(p+'_like')+'\n\n'; });
+    o+='## Home\n**The line between me and Tamsin:** '+trust()+' of 100\n\n**What looked fine from above and different from the ground:**\n'+b('l5b_two')+'\n\n**Who carries the weight in Urbs Agrorum, and who is paying attention:**\n'+b('l5b_rot')+'\n\n## Clause 8\n**Who is writing it:** '+b('l5b_c8_who')+'\n**The clause:**\n'+b('l5b_c8')+'\n**What it would cost the scholars, and whether they would allow it:**\n'+b('l5b_c8_cost')+'\n\n## Technology Ledger, entry 4: my own world\n'+b('l5b_led')+'\n\n## What does every civilization need, and what does it cost?\n'+b('l5b_unit')+'\n';
+    return {text:o,name:'archive_leap5_sitting2'}; });
+  buildTurns(); A.bind(); A.onChange(update);
+  if(!S.__l5_done&&!A.unlocked){ cur='x0'; $('x0').classList.add('active'); update(); }
+  else { var st=S.__l5b_screen; if(!st||ORDER.indexOf(st)<0||blocked(st)) st='w0'; show(st); }
+});
+</script>
+</body>
+</html>
