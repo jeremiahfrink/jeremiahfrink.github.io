@@ -1,5 +1,14 @@
 # Changelog
 
+## v9 · 2026-12-21
+- Data refreshed: v2 profiles for Wyoming, Alaska, Arkansas and Hawaii from a gap-filling pass (court ruling, official election results, graduation and absence rates, phone and AI policies, budgets). All four still await approval. Uses Follow_Up_List_v64 and decision log v28.
+
+## v8 · 2026-12-18
+- Data refreshed: all 50 states plus DC now have a profile, adding the 23 remaining states (Tier 3) as drafts. New Jersey, West Virginia, Tennessee and Minnesota are approved as is (2026-12-18); the other 19 await approval. Uses Follow_Up_List_v63 and decision log v28.
+
+## v7 · 2026-12-16
+- Data refreshed: 27 state profiles plus the DC companion, adding Arizona, Utah and Idaho (all approved as is on 2026-12-16). Every state on the priority list is now included. Uses Follow_Up_List_v39 and decision log v27.
+
 ## v6 · 2026-12-16
 - Data refreshed: 24 state profiles plus the DC companion, adding Colorado, Kentucky and South Carolina (all approved as is on 2026-12-16). Uses Follow_Up_List_v33 and decision log v24.
 
