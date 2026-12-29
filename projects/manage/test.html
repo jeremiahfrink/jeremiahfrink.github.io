@@ -228,7 +228,7 @@ async function loadPrefs(uid) {
 const TEST_KEY = uid => "taskmanager-projects-test-v1:" + uid;
 function validTestData(d) {
   return d && d.version === 1 && Array.isArray(d.tasks) && d.tasks.every(t => t && typeof t.TaskID === "string" && typeof t.Task === "string" && typeof t.Project === "string") && new Set(d.tasks.map(t => t.TaskID)).size === d.tasks.length &&
-    Array.isArray(d.projects) && new Set(d.projects.map(p => p && p.name)).size === d.projects.length && d.projects.every(p => p && typeof p.name === "string" && Array.isArray(p.categories) && p.categories.every(c => typeof c === "string") && ["", "High", "Medium", "Low"].includes(p.priority) && ["Active", "Planned", "On Hold", "Completed"].includes(p.status) && typeof p.targetDate === "string" && typeof p.notes === "string") &&
+    Array.isArray(d.projects) && new Set(d.projects.map(p => p && p.name)).size === d.projects.length && d.projects.every(p => p && typeof p.name === "string" && Array.isArray(p.categories) && p.categories.every(c => typeof c === "string") && ["", "High", "Medium", "Low"].includes(p.priority) && ["Active", "Planned", "On Hold", "Completed"].includes(p.status) && typeof p.targetDate === "string" && typeof p.notes === "string" && (p.focused === undefined || typeof p.focused === "boolean")) &&
     typeof d.note === "string" && d.starred && typeof d.starred === "object" && !Array.isArray(d.starred);
 }
 async function readLiveCopy(uid) {
@@ -372,7 +372,7 @@ function TaskForm({ task, onSave, onDelete, onClose, projects }) {
               </div>
             ) : (
               <select value={form.Project} onChange={e => { if (e.target.value === "__new__") { setNewProject(true); set("Project", ""); } else { set("Project", e.target.value); } }} style={{ ...inputStyle, cursor: "pointer" }}>
-                <option value="">Select project...</option>
+                <option value="">Unassigned (no project)</option>
                 {projects.map(p => <option key={p} value={p}>{p}</option>)}
                 <option value="__new__">+ New Project...</option>
               </select>
@@ -483,10 +483,18 @@ function WelcomeScreen({ onImport }) {
 /* ============ MAIN APP ============ */
 /* ---- Lightweight project workspace ---- */
 const PROJECT_STATUSES = ["Active", "Planned", "On Hold", "Completed"];
-const PROJECT_DEFAULT = { categories: [], priority: "", status: "Active", targetDate: "", notes: "" };
+const PROJECT_DEFAULT = { categories: [], priority: "", status: "Active", targetDate: "", notes: "", focused: false };
 const CATEGORY_ALL = "";
 const CATEGORY_NONE = "__uncategorized__";
-function projectInfo(records, name) { return records.find(p => p.name === name) || { ...PROJECT_DEFAULT, name }; }
+const UNASSIGNED = "__unassigned_tasks__";
+function hasProject(name) { return typeof name === "string" && !!name.trim(); }
+function matchesProject(t, name) { return name === UNASSIGNED ? !hasProject(t.Project) : t.Project === name; }
+function projectName(name) { return name === UNASSIGNED ? "Unassigned" : name; }
+function taskProjectValue(name) { return name === UNASSIGNED ? "" : name; }
+function canonicalCategories(tags, known) {
+  return parseCategories(tags.join(",")).map(t => known.find(c => c.toLowerCase() === t.toLowerCase()) || t);
+}
+function projectInfo(records, name) { return name === UNASSIGNED ? { ...PROJECT_DEFAULT, name } : { ...PROJECT_DEFAULT, name, ...records.find(p => p.name === name) }; }
 function parseCategories(value) {
   const seen = new Set();
   return value.split(",").map(s => s.trim()).filter(s => {
@@ -499,7 +507,7 @@ function inCategory(records, name, category) {
   return category === CATEGORY_NONE ? tags.length === 0 : tags.some(t => t.toLowerCase() === category.toLowerCase());
 }
 function projectCounts(tasks, name) {
-  const all = tasks.filter(t => t.Project === name);
+  const all = tasks.filter(t => matchesProject(t, name));
   const current = all.filter(t => t.Archived !== "yes");
   const relevant = current.length ? current : all;
   const done = relevant.filter(t => t.Status === "Done").length;
@@ -509,9 +517,30 @@ const projectInput = { width: "100%", minWidth: 0, padding: "9px 12px", border: 
 const projectBtn = { border: "none", borderRadius: 9, padding: "9px 13px", font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer", background: "#eef2ff", color: "#4338ca" };
 const projectPrimary = { ...projectBtn, background: "#4f46e5", color: "#fff" };
 const projectLabel = { display: "block", marginBottom: 5, fontSize: 12, fontWeight: 700, color: "#475569" };
-function ProjectEditor({ initial, isNew, names, onSave, onCancel }) {
+function CategoryPicker({ value, known, onChange, entry, onPendingChange }) {
+  const all = canonicalCategories([...known, ...value], known).sort((a,b) => a.localeCompare(b));
+  const chosen = t => value.some(c => c.toLowerCase() === t.toLowerCase());
+  function toggle(t) { onChange(chosen(t) ? value.filter(c => c.toLowerCase() !== t.toLowerCase()) : [...value,t]); }
+  function add() {
+    onChange(canonicalCategories([...value, ...parseCategories(entry)], known)); onPendingChange("");
+  }
+  return <div>
+    <span style={projectLabel}>Categories / keywords</span>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+      {all.map(t => <button key={t.toLowerCase()} type="button" aria-pressed={chosen(t)} onClick={() => toggle(t)} style={{ ...projectBtn, background: chosen(t) ? "#e0e7ff" : "#f1f5f9", color: chosen(t) ? "#3730a3" : "#64748b", border: "1px solid " + (chosen(t) ? "#a5b4fc" : "#e2e8f0"), padding: "6px 10px", fontWeight: chosen(t) ? 700 : 500 }}>{chosen(t) ? "✓ " : "+ "}{t}</button>)}
+      {!all.length && <span style={{ fontSize: 12, color: "#64748b" }}>Add your first keyword below.</span>}
+    </div>
+    <div style={{ display: "flex", gap: 6 }}>
+      <input aria-label="New category keyword" value={entry} onChange={e => { onPendingChange(e.target.value); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); if (entry.trim()) add(); } }} style={projectInput} placeholder="Add keyword (or comma-separated keywords)" />
+      <button type="button" style={projectBtn} disabled={!entry.trim()} onClick={add}>Add</button>
+    </div>
+    <p style={{ fontSize: 11, color: "#64748b", marginTop: 5 }}>Select existing keywords or add new ones. New text is included when you save.</p>
+  </div>;
+}
+function ProjectEditor({ initial, isNew, names, categories, onSave, onCancel }) {
   const [form, setForm] = useState({ ...initial });
-  const [tags, setTags] = useState(initial.categories.join(", "));
+  const [tags, setTags] = useState(initial.categories);
+  const [pendingTag, setPendingTag] = useState("");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const set = (key, val) => { setSaved(false); setForm(f => ({ ...f, [key]: val })); };
@@ -519,13 +548,13 @@ function ProjectEditor({ initial, isNew, names, onSave, onCancel }) {
     e.preventDefault();
     const name = form.name.trim();
     if (!name) { setError("Enter a project name."); return; }
-    if (isNew && (["all", "__new__"].includes(name.toLowerCase()) || names.some(n => n.toLowerCase() === name.toLowerCase()))) { setError("Choose a unique project name."); return; }
-    onSave({ ...form, name: isNew ? name : initial.name, categories: parseCategories(tags) }); setSaved(true);
+    if (isNew && (["all", "__new__", "unassigned", UNASSIGNED].includes(name.toLowerCase()) || names.some(n => n.toLowerCase() === name.toLowerCase()))) { setError("Choose a unique project name."); return; }
+    onSave({ ...form, name: isNew ? name : initial.name, categories: canonicalCategories([...tags, ...parseCategories(pendingTag)], categories) }); setTags(canonicalCategories([...tags, ...parseCategories(pendingTag)], categories)); setPendingTag(""); setSaved(true);
   }
   return (
     <form onSubmit={submit} style={{ display: "grid", gap: 13 }}>
       {isNew && <label><span style={projectLabel}>Project name *</span><input autoFocus required value={form.name} onChange={e => set("name", e.target.value)} style={projectInput} placeholder="Project name" /></label>}
-      <label><span style={projectLabel}>Categories (separate with commas)</span><input value={tags} onChange={e => {setSaved(false); setTags(e.target.value);}} style={projectInput} placeholder="Home, Family, Repairs" /></label>
+      <CategoryPicker value={tags} known={categories} entry={pendingTag} onChange={v => { setSaved(false); setTags(v); }} onPendingChange={v => { setSaved(false); setPendingTag(v); }} />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))", gap: 12 }}>
         <label><span style={projectLabel}>Priority</span><select value={form.priority} onChange={e => set("priority", e.target.value)} style={projectInput}>{PRIORITIES.map(p => <option key={p} value={p}>{p || "None"}</option>)}</select></label>
         <label><span style={projectLabel}>Status</span><select value={form.status} onChange={e => set("status", e.target.value)} style={projectInput}>{PROJECT_STATUSES.map(s => <option key={s}>{s}</option>)}</select></label>
@@ -540,34 +569,57 @@ function ProjectEditor({ initial, isNew, names, onSave, onCancel }) {
     </form>
   );
 }
-function ProjectWorkspace({ names, records, tasks, category, selected, onSelect, onNew, onSave, onAddTask, onEditTask, onToggleDone, onToggleStar, starred, onTaskList }) {
+function projectAttention(p, work) {
+  if (p.archived || p.status === "Completed" || p.name === UNASSIGNED) return [];
+  const reasons = [];
+  if (p.targetDate && isOverdue(p.targetDate)) reasons.push("Target date overdue");
+  if (p.overdue) reasons.push(p.overdue + " overdue task" + (p.overdue === 1 ? "" : "s"));
+  if (p.status === "Active" && !work.some(t => t.Status !== "Done" && t.Status !== "Waiting")) reasons.push(work.some(t => t.Status === "Waiting") ? "Waiting on tasks" : "No open next task");
+  return reasons;
+}
+function nextProjectTask(tasks, name, starred) {
+  const rank = { High: 0, Medium: 1, Low: 2, "": 3 };
+  return tasks.filter(t => matchesProject(t,name) && t.Archived !== "yes" && t.Status !== "Done" && t.Status !== "Waiting").sort((a,b) =>
+    Number(!!starred[b.TaskID])-Number(!!starred[a.TaskID]) || (a["Due Date"] || "9999").localeCompare(b["Due Date"] || "9999") || (rank[a.Priority] ?? 3)-(rank[b.Priority] ?? 3))[0];
+}
+function ProjectWorkspace({ names, records, tasks, categories, category, onCategory, selected, onSelect, onNew, onSave, onFocus, onAddTask, onEditTask, onToggleDone, onToggleStar, starred, onTaskList }) {
   const [status, setStatus] = useState("Open");
+  const [lens, setLens] = useState("all");
   const [sort, setSort] = useState("priority");
   const [showDone, setShowDone] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const rank = { High: 0, Medium: 1, Low: 2, "": 3 };
-  const rows = names.filter(n => inCategory(records, n, category)).map(name => ({ ...projectInfo(records, name), ...projectCounts(tasks, name) }))
-    .filter(p => status === "All" || (status === "Open" ? p.status !== "Completed" && !p.archived : status === "Archived" ? p.archived : !p.archived && p.status === status))
+  const projectRows = names.filter(n => inCategory(records, n, category)).map(name => {
+    const p = { ...projectInfo(records, name), ...projectCounts(tasks, name) };
+    return { ...p, attention: projectAttention(p, tasks.filter(t => matchesProject(t,name) && t.Archived !== "yes")), next: nextProjectTask(tasks,name,starred) };
+  });
+  const openRows = projectRows.filter(p => !p.archived && p.status !== "Completed");
+  const rows = projectRows
+    .filter(p => lens === "focus" ? !p.archived && p.status !== "Completed" && p.focused : lens === "attention" ? p.attention.length > 0 : status === "All" || (status === "Open" ? p.status !== "Completed" && !p.archived : status === "Archived" ? p.archived : !p.archived && p.status === status))
     .sort((a,b) => (sort === "priority" ? (rank[a.priority] ?? 3) - (rank[b.priority] ?? 3) : sort === "date" ? (a.targetDate || "9999").localeCompare(b.targetDate || "9999") : 0) || a.name.localeCompare(b.name));
+  const unassigned = projectCounts(tasks,UNASSIGNED);
+  const showUnassigned = lens === "all" && (category === CATEGORY_ALL || category === CATEGORY_NONE) && ["All","Open","Active"].includes(status);
+  const lensOptions = [["all","All projects",openRows.length],["focus","My focus",openRows.filter(p=>p.focused).length],["attention","Needs attention",openRows.filter(p=>p.attention.length).length]];
   if (selected) {
     const p = projectInfo(records, selected);
     const counts = projectCounts(tasks, selected);
-    const all = tasks.filter(t => t.Project === selected);
+    const all = tasks.filter(t => matchesProject(t, selected));
     const visible = all.filter(t => (showDone || t.Status !== "Done") && (showArchived || t.Archived !== "yes")).sort((a,b) => Number(!!starred[b.TaskID]) - Number(!!starred[a.TaskID]) || Number(a.Status === "Done") - Number(b.Status === "Done"));
     return <div style={{ display: "grid", gap: 14 }}>
       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
         <button style={projectBtn} onClick={() => onSelect("")}>← All projects</button>
-        <h2 style={{ fontSize: 22, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{selected}</h2>
+        <h2 style={{ fontSize: 22, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{projectName(selected)}</h2>
+        {selected !== UNASSIGNED && <button style={projectBtn} aria-pressed={!!p.focused} onClick={() => onFocus(selected)}>{p.focused ? "★ In my focus" : "☆ Add to my focus"}</button>}
         <button style={projectBtn} onClick={() => onTaskList(selected)}>Open in task list</button>
       </div>
-      <section style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 14, padding: 18 }}>
-        <ProjectEditor key={selected} initial={p} names={names} onSave={onSave} />
-      </section>
+      {selected !== UNASSIGNED ? <section style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 14, padding: 18 }}>
+        <ProjectEditor key={selected} initial={p} names={names} categories={categories} onSave={onSave} />
+      </section> : <p style={{ color: "#64748b", fontSize: 13 }}>Tasks with no project. Open a task to assign it to a project, or leave it here as a standalone task.</p>}
       <section style={{ display: "grid", gap: 9 }}>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
           <h3 style={{ fontSize: 17 }}>Tasks</h3>
           <span style={{ fontSize: 13, color: "#64748b", flex: 1 }}>{counts.done}/{counts.total} complete{counts.overdue ? " · " + counts.overdue + " overdue" : ""}</span>
-          {!counts.archived && <button style={projectPrimary} onClick={() => onAddTask(selected)}>+ Add task</button>}
+          {(!counts.archived || selected === UNASSIGNED) && <button style={projectPrimary} onClick={() => onAddTask(selected)}>+ Add task</button>}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, fontSize: 13, color: "#475569" }}>
           <label><input type="checkbox" checked={showDone} onChange={e => setShowDone(e.target.checked)} /> Show completed</label>
@@ -590,19 +642,30 @@ function ProjectWorkspace({ names, records, tasks, category, selected, onSelect,
       <h2 style={{ fontSize: 22, flex: 1 }}>Projects <span style={{ fontSize: 13, color: "#64748b", fontWeight: 500 }}>({rows.length})</span></h2>
       <button onClick={onNew} style={projectPrimary}>+ New project</button>
     </div>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      {lensOptions.map(([key,label,count]) => <button key={key} aria-pressed={lens === key} onClick={() => {setLens(key); if(key === "all") setStatus("Open");}} style={lens === key ? projectPrimary : projectBtn}>{label}{key !== "all" ? " ("+count+")" : ""}</button>)}
+    </div>
+    {lens === "focus" && <p style={{ color: "#64748b", fontSize: 13 }}>Star projects in All projects to choose what you're actively concentrating on. Task priority and stars stay independent.</p>}
+    {lens === "attention" && <p style={{ color: "#64748b", fontSize: 13 }}>Overdue project targets, overdue tasks, and active projects with no actionable tasks.</p>}
+    {showUnassigned && <button onClick={() => onSelect(UNASSIGNED)} style={{ ...projectBtn, background: "#fff", color: "#4338ca", border: "1px solid #e2e8f0", textAlign: "left", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "12px 14px" }}><span style={{ flex: 1 }}>Unassigned</span><span style={{ color: "#64748b", fontSize: 12 }}>{unassigned.remaining} open · {unassigned.done} completed</span><span aria-hidden="true">→</span></button>}
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-      <label style={{ fontSize: 12, color: "#475569" }}>Status <select value={status} onChange={e => setStatus(e.target.value)} style={{ ...projectInput, width: "auto", padding: "7px 10px" }}>{["Open", "All", ...PROJECT_STATUSES, "Archived"].map(s => <option key={s}>{s}</option>)}</select></label>
+      {lens === "all" && <label style={{ fontSize: 12, color: "#475569" }}>Status <select value={status} onChange={e => setStatus(e.target.value)} style={{ ...projectInput, width: "auto", padding: "7px 10px" }}>{["Open", "All", ...PROJECT_STATUSES, "Archived"].map(s => <option key={s}>{s}</option>)}</select></label>}
       <label style={{ fontSize: 12, color: "#475569" }}>Sort by <select value={sort} onChange={e => setSort(e.target.value)} style={{ ...projectInput, width: "auto", padding: "7px 10px" }}><option value="priority">Priority</option><option value="name">Name</option><option value="date">Target date</option></select></label>
     </div>
     <div style={{ overflowX: "auto", border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff" }}>
       <table className="project-overview" style={{ width: "100%", minWidth: 610, borderCollapse: "collapse", fontSize: 13, textAlign: "left" }}>
-        <thead><tr style={{ background: "#f1f5f9", color: "#64748b" }}>{["Project", "Priority", "Status", "Target", "Progress"].map(h => <th key={h} style={{ padding: "10px 14px", whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
+        <thead><tr style={{ background: "#f1f5f9", color: "#64748b" }}>{["Project", "Priority", "Status", "Target", "Progress", ...(lens === "focus" ? ["Next task"] : lens === "attention" ? ["Review"] : [])].map(h => <th key={h} style={{ padding: "10px 14px", whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
         <tbody>{rows.map(p => <tr key={p.name} style={{ borderTop: "1px solid #e2e8f0" }}>
-          <td style={{ padding: "12px 14px" }}><button onClick={() => onSelect(p.name)} style={{ border: "none", background: "none", font: "inherit", fontWeight: 700, color: "#4338ca", cursor: "pointer", textAlign: "left" }}>{p.name}</button><div style={{ fontSize: 11, color: "#64748b", marginTop: 4 }}>{p.categories.join(" · ") || "Uncategorized"}</div></td>
+          <td style={{ padding: "12px 14px" }}><div style={{ display: "flex", alignItems: "center", gap: 7 }}>
+            <button aria-label={p.focused ? "Remove "+p.name+" from focus" : "Add "+p.name+" to focus"} aria-pressed={!!p.focused} onClick={() => onFocus(p.name)} style={{ border: "none", background: "none", cursor: "pointer", padding: 3, display: "flex" }}><IconStar size={19} color={p.focused ? "#d97706" : "#94a3b8"} filled={!!p.focused} /></button>
+            <button onClick={() => onSelect(p.name)} style={{ border: "none", background: "none", font: "inherit", fontWeight: 700, color: "#4338ca", cursor: "pointer", textAlign: "left" }}>{p.name}</button></div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 5, marginLeft: 29 }}>{(p.categories.length ? p.categories : [CATEGORY_NONE]).map(c => <button key={c} onClick={() => onCategory(c)} style={{ ...projectBtn, padding: "3px 7px", fontSize: 11, fontWeight: 600, color: "#4338ca" }}>{c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}</div></td>
           <td data-label="Priority" style={{ padding: "12px 14px" }}><PriorityDot priority={p.priority} />{!p.priority && "—"}</td>
           <td data-label="Status" style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>{p.archived ? "Archived" : p.status}</td>
           <td data-label="Target" style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>{p.targetDate ? toDisplay(p.targetDate) : "—"}</td>
           <td data-label="Progress" style={{ padding: "12px 14px", minWidth: 105 }}><div style={{ fontSize: 12, color: "#475569" }}>{p.done}/{p.total} done{p.overdue > 0 && <span style={{ color: "#dc2626" }}> · {p.overdue} late</span>}</div><div style={{ height: 5, background: "#e2e8f0", borderRadius: 6, marginTop: 5 }}><div style={{ height: 5, background: "#6366f1", borderRadius: 6, width: (p.total ? 100*p.done/p.total : 0) + "%" }} /></div></td>
+          {lens === "focus" && <td data-label="Next task" style={{ padding: "12px 14px", minWidth: 135 }}>{p.next ? <button onClick={() => onEditTask(p.next)} style={{ border: "none", background: "none", color: "#4338ca", cursor: "pointer", font: "inherit", textAlign: "left" }}>{p.next.Task}</button> : <span style={{ color: "#64748b" }}>No actionable task</span>}</td>}
+          {lens === "attention" && <td data-label="Review" style={{ padding: "12px 14px", color: "#b45309", minWidth: 145 }}>{p.attention.join(" · ")}</td>}
         </tr>)}</tbody>
       </table>
       {!rows.length && <p style={{ padding: 22, color: "#64748b", fontSize: 14 }}>No projects match these filters.</p>}
@@ -672,10 +735,14 @@ function TaskManager({ user }) {
     finally { setResetBusy(false); }
   }
   function saveProject(record) {
-    setProjectRecords(prev => [...prev.filter(p => p.name !== record.name), record]);
+    setProjectRecords(prev => [...prev.filter(p => p.name !== record.name), { ...record, focused: !!projectInfo(prev, record.name).focused }]);
     setNewProjectOpen(false); setSelectedProject(record.name);
   }
-  const projects = useMemo(() => [...new Set([...tasks.map(t => t.Project), ...projectRecords.map(p => p.name)].filter(Boolean))].sort(), [tasks, projectRecords]);
+  function toggleProjectFocus(name) {
+    if (name === UNASSIGNED) return;
+    setProjectRecords(prev => [...prev.filter(p => p.name !== name), { ...projectInfo(prev,name), focused: !projectInfo(prev,name).focused }]);
+  }
+  const projects = useMemo(() => [...new Set([...tasks.map(t => t.Project), ...projectRecords.map(p => p.name)].filter(n => hasProject(n) && n !== UNASSIGNED))].sort(), [tasks, projectRecords]);
   const activeProjects = useMemo(() => projects.filter(p => !projectCounts(tasks,p).archived), [projects, tasks]);
   const categories = useMemo(() => {
     const tags = new Map();
@@ -683,7 +750,7 @@ function TaskManager({ user }) {
     return [...tags.values()].sort((a,b) => a.localeCompare(b));
   }, [projectRecords]);
   useEffect(() => { if (category && category !== CATEGORY_NONE && !categories.some(c => c.toLowerCase() === category.toLowerCase())) setCategory(CATEGORY_ALL); }, [categories, category]);
-  function changeCategory(value) { setCategory(value); setProjectFilter("All"); setSelectedProject(""); setSelectedIds({}); }
+  function changeCategory(value) { setCategory(categories.find(c => value && c.toLowerCase() === value.toLowerCase()) || value); setProjectFilter("All"); setSelectedProject(""); setSelectedIds({}); }
   const archivedProjects = useMemo(() => projects.filter(p => tasks.filter(t => t.Project === p).length > 0 && tasks.filter(t => t.Project === p).every(t => t.Archived === "yes")), [projects, tasks]);
   const isArchivedProject = useMemo(() => { var m = {}; archivedProjects.forEach(p => m[p] = true); return m; }, [archivedProjects]);
 
@@ -694,7 +761,7 @@ function TaskManager({ user }) {
     } else if (isArchivedProject[projectFilter]) {
       f = tasks.filter(t => t.Project === projectFilter);
     } else {
-      f = tasks.filter(t => t.Project === projectFilter && t.Archived !== "yes");
+      f = tasks.filter(t => matchesProject(t, projectFilter) && t.Archived !== "yes");
     }
     f = f.filter(t => inCategory(projectRecords, t.Project, category));
     if (view === "list" && sortCol) {
@@ -876,6 +943,7 @@ function TaskManager({ user }) {
     URL.revokeObjectURL(url);
   }
   function handleSave(form) {
+    if (!hasProject(form.Project)) form = { ...form, Project: "" };
     if (modal.mode === "add") setTasks(prev => [...prev, { ...form, TaskID: nextTaskID(prev) }]);
     else setTasks(prev => prev.map(t => t.TaskID === form.TaskID ? form : t));
     setModal(null);
@@ -1022,7 +1090,7 @@ function TaskManager({ user }) {
               </div>
             )}
           </div>
-          <button onClick={() => setModal({ mode: "add", project: view === "projects" ? selectedProject : projectFilter !== "All" ? projectFilter : "" })} style={{ ...btnBase, background: "#4f46e5", color: "#fff" }}><IconPlus size={16} /> Add Task</button>
+          <button onClick={() => setModal({ mode: "add", project: taskProjectValue(view === "projects" ? selectedProject : projectFilter !== "All" ? projectFilter : "") })} style={{ ...btnBase, background: "#4f46e5", color: "#fff" }}><IconPlus size={16} /> Add Task</button>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: 4, paddingLeft: 12, borderLeft: "1.5px solid #f1f5f9" }}>
             <span title={user.email || ""} style={{ fontSize: 12, color: "#94a3b8", fontWeight: 600, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.email}</span>
             <button onClick={() => { if (confirm("Sign out?")) auth.signOut(); }} title="Sign out" style={{ ...btnBase, background: "#f1f5f9", color: "#475569", padding: "8px 12px" }}>
@@ -1039,12 +1107,13 @@ function TaskManager({ user }) {
       </div>
       {storageError && <div role="alert" style={{ color: "#b91c1c", background: "#fee2e2", padding: "10px 24px" }}>{storageError}</div>}
       <div className="no-print" style={{ padding: "12px 24px 0", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <label style={{ fontSize: 13, fontWeight: 700, color: "#475569" }}>Category <select aria-label="Category filter" value={category} onChange={e => changeCategory(e.target.value)} style={{ ...projectInput, width: "auto", maxWidth: "100%", padding: "7px 10px", marginLeft: 5 }}><option value="">All categories</option>{categories.map(c => <option key={c} value={c}>{c}</option>)}<option value={CATEGORY_NONE}>Uncategorized</option></select></label>
+        <span style={{ fontSize: 13, fontWeight: 700, color: "#475569" }}>Category</span>
+        {[CATEGORY_ALL, ...categories, CATEGORY_NONE].map(c => <button key={c || "all-categories"} aria-pressed={category.toLowerCase() === c.toLowerCase()} onClick={() => changeCategory(c)} style={{ ...(category.toLowerCase() === c.toLowerCase() ? projectPrimary : projectBtn), padding: "6px 10px", fontSize: 12 }}>{c === CATEGORY_ALL ? "All categories" : c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}
       </div>
       {view === "projects" ? (
         <div style={{ padding: "16px 24px" }}>
-          <ProjectWorkspace names={projects} records={projectRecords} tasks={tasks} category={category} selected={selectedProject} onSelect={setSelectedProject} onNew={() => setNewProjectOpen(true)} onSave={saveProject}
-            onAddTask={p => setModal({ mode: "add", project: p })} onEditTask={t => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} onToggleStar={toggleStar} starred={starred}
+          <ProjectWorkspace names={projects} records={projectRecords} tasks={tasks} categories={categories} category={category} onCategory={changeCategory} selected={selectedProject} onSelect={setSelectedProject} onNew={() => setNewProjectOpen(true)} onSave={saveProject} onFocus={toggleProjectFocus}
+            onAddTask={p => setModal({ mode: "add", project: taskProjectValue(p) })} onEditTask={t => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} onToggleStar={toggleStar} starred={starred}
             onTaskList={p => { setCategory(CATEGORY_ALL); setProjectFilter(p); setSelectedIds({}); setView("list"); }} />
         </div>
       ) : loaded && tasks.length === 0 && projects.length === 0 ? (
@@ -1054,6 +1123,7 @@ function TaskManager({ user }) {
           {/* Project pills + stats */}
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
             <ProjectPill name="All" count={tasks.filter(t => t.Status !== "Done" && t.Archived !== "yes" && inCategory(projectRecords,t.Project,category)).length} active={projectFilter === "All"} onClick={() => { setProjectFilter("All"); setShowArchived(false); }} />
+            {(!category || category === CATEGORY_NONE) && <ProjectPill name="Unassigned" count={tasks.filter(t => matchesProject(t,UNASSIGNED) && t.Status !== "Done" && t.Archived !== "yes").length} active={projectFilter === UNASSIGNED} onClick={() => setProjectFilter(UNASSIGNED)} />}
             {activeProjects.filter(p => inCategory(projectRecords,p,category)).map(p => (
               <div key={p} style={{ display: "flex", alignItems: "center", gap: 2 }}>
                 <ProjectPill name={p} count={tasks.filter(t => t.Project === p && t.Status !== "Done" && t.Archived !== "yes").length} active={projectFilter === p} onClick={() => setProjectFilter(p)} />
@@ -1367,11 +1437,11 @@ function TaskManager({ user }) {
         </div>
       )}
 
-      {newProjectOpen && <Modal onClose={() => setNewProjectOpen(false)}><h2 style={{ fontSize: 20, marginBottom: 16 }}>New project</h2><ProjectEditor isNew initial={{ ...PROJECT_DEFAULT, name: "", categories: category && category !== CATEGORY_NONE ? [category] : [] }} names={projects} onSave={saveProject} onCancel={() => setNewProjectOpen(false)} /></Modal>}
+      {newProjectOpen && <Modal onClose={() => setNewProjectOpen(false)}><h2 style={{ fontSize: 20, marginBottom: 16 }}>New project</h2><ProjectEditor isNew initial={{ ...PROJECT_DEFAULT, name: "", categories: category && category !== CATEGORY_NONE ? [category] : [] }} names={projects} categories={categories} onSave={saveProject} onCancel={() => setNewProjectOpen(false)} /></Modal>}
       {/* Edit/Add Modal */}
       {modal && (
         <Modal onClose={() => setModal(null)}>
-          <TaskForm task={modal.mode === "edit" ? modal.task : { Project: modal.project || "" }} onSave={handleSave} onDelete={handleDelete} onClose={() => setModal(null)} projects={activeProjects} />
+          <TaskForm task={modal.mode === "edit" ? { ...modal.task, Project: hasProject(modal.task.Project) ? modal.task.Project : "" } : { Project: modal.project || "" }} onSave={handleSave} onDelete={handleDelete} onClose={() => setModal(null)} projects={activeProjects} />
         </Modal>
       )}
 
