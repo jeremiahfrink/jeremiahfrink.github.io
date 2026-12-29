@@ -971,22 +971,20 @@ function TaskManager({ user }) {
               <button onClick={() => unarchiveProject(projectFilter)} style={{ background: "#fff", border: "1px solid #fde68a", borderRadius: 8, padding: "4px 12px", fontSize: 12, fontWeight: 600, color: "#92400e", cursor: "pointer", fontFamily: "inherit" }}>Unarchive</button>
             </div>
           )}
-          <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 16, display: "flex", gap: 16 }}>
+          <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 16, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
             <span>{stats.total - stats.done} active</span>
             {stats.overdue > 0 && <span style={{ color: "#dc2626", fontWeight: 600 }}>! {stats.overdue} overdue</span>}
             <span style={{ color: STATUS_COLORS["In Progress"].dot }}>● {stats.inProgress} in progress</span>
             <span style={{ color: STATUS_COLORS["Waiting"].dot }}>● {stats.waiting} waiting</span>
             <span style={{ color: STATUS_COLORS["Done"].dot }}>✓ {stats.done} done</span>
+            <button className="no-print" aria-pressed={hideCompleted} onClick={() => { setHideCompleted(v => !v); setSelectedIds({}); }} style={{ background: hideCompleted ? "#eef2ff" : "#f1f5f9", color: hideCompleted ? "#4338ca" : "#475569", border: "1px solid " + (hideCompleted ? "#c7d2fe" : "#e2e8f0"), borderRadius: 8, padding: "7px 12px", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6, marginLeft: "auto" }}>
+              <IconCheck size={13} /> {hideCompleted ? "Show completed tasks" : "Hide completed tasks"}
+            </button>
           </div>
 
           {/* LIST VIEW */}
           {view === "list" && (
             <div>
-              <div className="no-print" style={{ display: "flex", justifyContent: "flex-end", marginBottom: 10 }}>
-                <button onClick={() => setHideCompleted(!hideCompleted)} style={{ background: hideCompleted ? "#eef2ff" : "#f1f5f9", color: hideCompleted ? "#4f46e5" : "#64748b", border: "none", borderRadius: 8, padding: "5px 14px", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6, transition: "all .15s" }}>
-                  <IconCheck size={13} /> {hideCompleted ? "Completed hidden" : "Showing completed"}
-                </button>
-              </div>
               {selectedCount > 0 && (
                 <div className="no-print" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: "#eef2ff", border: "1.5px solid #c7d2fe", borderRadius: 12, padding: "10px 14px", marginBottom: 10 }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: "#3730a3" }}>{selectedCount} selected</span>
@@ -1068,7 +1066,9 @@ function TaskManager({ user }) {
           {view === "kanban" && (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14, alignItems: "start" }}>
               {STATUSES.map(status => {
-                const cards = filtered.filter(t => t.Status === status);
+                const allCards = filtered.filter(t => t.Status === status);
+                const completedHidden = hideCompleted && status === "Done";
+                const cards = completedHidden ? [] : allCards;
                 const sc = STATUS_COLORS[status];
                 return (
                   <div key={status} style={{ background: "#fff", borderRadius: 14, border: "1.5px solid #f1f5f9", minHeight: 200 }}>
@@ -1077,11 +1077,11 @@ function TaskManager({ user }) {
                         <div style={{ width: 10, height: 10, borderRadius: "50%", background: sc.dot }} />
                         <span style={{ fontWeight: 700, fontSize: 13, color: "#334155" }}>{status}</span>
                       </div>
-                      <span style={{ background: sc.bg, color: sc.text, padding: "1px 8px", borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{cards.length}</span>
+                      <span style={{ background: sc.bg, color: sc.text, padding: "1px 8px", borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{allCards.length}</span>
                     </div>
                     <div style={{ padding: 10 }}>
                       {starredFirst(cards).map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />)}
-                      {cards.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#cbd5e1", fontSize: 13 }}>No tasks</div>}
+                      {cards.length === 0 && <div style={{ padding: 20, textAlign: "center", color: "#94a3b8", fontSize: 13 }}>{completedHidden ? (allCards.length ? allCards.length + " completed hidden" : "Completed tasks hidden") : "No tasks"}</div>}
                     </div>
                   </div>
                 );
@@ -1133,9 +1133,9 @@ function TaskManager({ user }) {
               {TIME_ORDER.map(bucket => {
                 const bucketTasks = filtered.filter(t => t["Time Estimate"] === bucket);
                 const active = bucketTasks.filter(t => t.Status !== "Done");
-                const done = bucketTasks.filter(t => t.Status === "Done");
+                const done = hideCompleted ? [] : bucketTasks.filter(t => t.Status === "Done");
                 const tc = TIME_COLORS[bucket];
-                if (bucketTasks.length === 0) return null;
+                if (active.length === 0 && done.length === 0) return null;
                 const isOpen = !collapsed[bucket];
                 return (
                   <div key={bucket} style={{ background: "#fff", borderRadius: 14, border: "1.5px solid #f1f5f9", overflow: "hidden" }}>
@@ -1175,6 +1175,12 @@ function TaskManager({ user }) {
                   </div>
                 );
               })}
+              {!hideCompleted && filtered.some(t => t.Status === "Done" && !TIME_ORDER.includes(t["Time Estimate"])) && (
+                <section style={{ background: "#fff", border: "1.5px solid #f1f5f9", borderRadius: 14, padding: 14, display: "grid", gap: 6 }}>
+                  <span style={{ color: "#64748b", fontSize: 13, fontWeight: 700 }}>Completed · no standard time estimate</span>
+                  {filtered.filter(t => t.Status === "Done" && !TIME_ORDER.includes(t["Time Estimate"])).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />))}
+                </section>
+              )}
               {activeTasks.length === 0 && filtered.filter(t => t.Status === "Done").length > 0 && (
                 <div style={{ textAlign: "center", padding: 40, color: "#22c55e", fontSize: 18, fontWeight: 700 }}>All tasks complete!</div>
               )}
@@ -1235,11 +1241,16 @@ function TaskManager({ user }) {
                         </div>
                       );
                     })}
-                    {doneTasks.length > 0 && (
+                    {doneTasks.length > 0 && (hideCompleted ? (
                       <div style={{ textAlign: "center", padding: 12, color: "#94a3b8", fontSize: 13 }}>
                         <span style={{ color: STATUS_COLORS["Done"].dot }}>✓</span> {doneTasks.length} completed task{doneTasks.length !== 1 ? "s" : ""} hidden
                       </div>
-                    )}
+                    ) : (
+                      <section style={{ background: "#fff", border: "1.5px solid #f1f5f9", borderRadius: 14, padding: 14, display: "grid", gap: 6 }}>
+                        <span style={{ fontWeight: 700, fontSize: 14, color: "#166534" }}>Completed ({doneTasks.length})</span>
+                        {sortUpcomingTasks(doneTasks).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />))}
+                      </section>
+                    ))}
                     {filtered.filter(t => t.Status !== "Done").length === 0 && doneTasks.length > 0 && (
                       <div style={{ textAlign: "center", padding: 40, color: "#22c55e", fontSize: 18, fontWeight: 700 }}>All tasks complete!</div>
                     )}
@@ -1422,9 +1433,15 @@ function SignIn() {
       "auth/weak-password": "Use at least 6 characters for your password.",
       "auth/popup-closed-by-user": "Google sign-in was cancelled.",
       "auth/popup-blocked": "Your browser blocked the popup. Allow popups and retry.",
-      "auth/network-request-failed": "Network problem. Check your connection."
+      "auth/network-request-failed": "Could not complete Google sign-in. Check your connection, or try email and password.",
+      "auth/unauthorized-domain": "This website is not authorized in Firebase Authentication. Add its hostname in Firebase Authentication settings.",
+      "auth/operation-not-allowed": "This sign-in method is disabled in Firebase Authentication.",
+      "auth/account-exists-with-different-credential": "This email uses a different sign-in method. Sign in with the existing method.",
+      "auth/web-storage-unsupported": "This browser cannot save sign-in information. Try a regular browser tab or email and password.",
+      "auth/invalid-api-key": "The Firebase configuration is invalid. Contact the app administrator.",
+      "auth/cancelled-popup-request": "Another Google sign-in was started. Try again once."
     };
-    return map[code] || "Something went wrong. Try again.";
+    return (map[code] || "Something went wrong. Try again.") + (code ? " (" + code + ")" : "");
   }
 
   async function doEmail() {
@@ -1436,18 +1453,18 @@ function SignIn() {
     } catch (e) { setErr(friendlyError(e.code)); }
     setBusy(false);
   }
-  useEffect(() => {
-    // Complete a redirect-based Google sign-in and surface any error it returned.
-    auth.getRedirectResult().catch(e => setErr(friendlyError(e.code)));
-  }, []);
-
   async function doGoogle() {
     setBusy(true); setErr("");
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
-      await auth.signInWithRedirect(provider); // redirects away; nothing after this runs
-    } catch (e) { setErr(friendlyError(e.code)); setBusy(false); }
+      // Popup keeps the app on its original page and avoids the redirect storage loop.
+      await auth.signInWithPopup(provider);
+    } catch (e) {
+      setErr(friendlyError(e.code));
+    } finally {
+      setBusy(false);
+    }
   }
 
   const inputStyle = { width: "100%", padding: "11px 13px", border: "1.5px solid #e2e8f0", borderRadius: 10, fontSize: 14, fontFamily: "inherit", color: "#1e293b", background: "#fafbff", outline: "none", boxSizing: "border-box" };
