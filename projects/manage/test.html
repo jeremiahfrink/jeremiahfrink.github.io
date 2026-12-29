@@ -625,17 +625,20 @@ function ProjectEditor({ initial, isNew, names, categories, onSave, onCancel }) 
   const [pendingTag, setPendingTag] = useState("");
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
-  const set = (key, val) => { setSaved(false); setForm(f => ({ ...f, [key]: val })); };
+  const set = (key, val) => { setSaved(false); setError(""); setForm(f => ({ ...f, [key]: val })); };
   function submit(e) {
     e.preventDefault();
     const name = form.name.trim();
     if (!name) { setError("Enter a project name."); return; }
-    if (isNew && (["all", "__new__", "unassigned", UNASSIGNED].includes(name.toLowerCase()) || names.some(n => n.toLowerCase() === name.toLowerCase()))) { setError("Choose a unique project name."); return; }
-    onSave({ ...form, name: isNew ? name : initial.name, categories: canonicalCategories([...tags, ...parseCategories(pendingTag)], categories) }); setTags(canonicalCategories([...tags, ...parseCategories(pendingTag)], categories)); setPendingTag(""); setSaved(true);
+    const previousName = isNew ? null : initial.name;
+    if (name !== previousName && (["all", "__new__", "unassigned", UNASSIGNED].includes(name.toLowerCase()) || names.some(n => n !== previousName && n.toLowerCase() === name.toLowerCase()))) { setError("Choose a unique project name."); return; }
+    const nextTags = canonicalCategories([...tags, ...parseCategories(pendingTag)], categories);
+    onSave({ ...form, name, categories: nextTags }, previousName);
+    setForm(f => ({ ...f, name })); setTags(nextTags); setPendingTag(""); setError(""); setSaved(true);
   }
   return (
     <form onSubmit={submit} style={{ display: "grid", gap: 13 }}>
-      {isNew && <label><span style={projectLabel}>Project name *</span><input autoFocus required value={form.name} onChange={e => set("name", e.target.value)} style={projectInput} placeholder="Project name" /></label>}
+      <label><span style={projectLabel}>Project name *</span><input aria-label="Project name" autoFocus={!!isNew} required value={form.name} onChange={e => set("name", e.target.value)} style={projectInput} placeholder="Project name" />{!isNew && <span style={{ display: "block", color: "#64748b", fontSize: 11, marginTop: 4 }}>Renaming and saving updates every associated task, including completed and archived tasks.</span>}</label>
       <CategoryPicker value={tags} known={categories} entry={pendingTag} onChange={v => { setSaved(false); setTags(v); }} onPendingChange={v => { setSaved(false); setPendingTag(v); }} />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))", gap: 12 }}>
         <label><span style={projectLabel}>Priority</span><select value={form.priority} onChange={e => set("priority", e.target.value)} style={projectInput}>{PRIORITIES.map(p => <option key={p} value={p}>{p || "None"}</option>)}</select></label>
@@ -845,9 +848,27 @@ function TaskManager({ user }) {
     try { applyTestData(await readLiveCopy(uid)); setProjectBoardSelection(null); setExpandedProject(null); setLastProjectMove(null); } catch (e) { alert("Couldn't refresh the test copy. Your current test data is unchanged."); }
     finally { setResetBusy(false); }
   }
-  function saveProject(record) {
-    setProjectRecords(prev => [...prev.filter(p => p.name !== record.name), { ...record, focused: !!projectInfo(prev, record.name).focused }]);
-    setNewProjectOpen(false); setSelectedProject(record.name);
+  function saveProject(record, previousName = null) {
+    const oldName = previousName === null ? record.name : previousName;
+    const newName = record.name;
+    const renaming = previousName !== null && oldName !== newName;
+    // Rename the project and all its tasks in the same React event. Task-specific
+    // keywords, IDs, completion/archival flags and every other task field are unchanged.
+    setProjectRecords(prev => [...prev.filter(p => p.name !== oldName && p.name !== newName), { ...record, focused: !!projectInfo(prev, oldName).focused }]);
+    if (renaming) {
+      setTasks(prev => prev.map(t => t.Project === oldName ? { ...t, Project: newName } : t));
+      setProjectFilter(prev => prev !== "All" && prev === oldName ? newName : prev);
+      setProjectBoardSelection(prev => prev === null ? null : [...new Set(prev.map(p => p === oldName ? newName : p))]);
+      setExpandedProject(prev => prev === oldName ? newName : prev);
+      setHiddenProjects(prev => {
+        if (!Object.prototype.hasOwnProperty.call(prev, oldName)) return prev;
+        const next = { ...prev };
+        delete next[oldName];
+        return { ...next, [newName]: prev[oldName] };
+      });
+      setLastProjectMove(prev => prev ? { ...prev, from: prev.from === oldName ? newName : prev.from, to: prev.to === oldName ? newName : prev.to } : prev);
+    }
+    setNewProjectOpen(false); setSelectedProject(newName);
   }
   function toggleProjectFocus(name) {
     if (name === UNASSIGNED) return;
