@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const C=require('../sync-core.js');
+let s={version:1,week:'2026-12-07',ui:{shopMode:'store'},profiles:[{id:'p1'}],rules:'rules',pantry:'stock',householdDefaultsApplied:true,weeks:{'2026-12-07':{notes:'busy'}},plans:{'2026-12-07':{meals:[{id:'dinner'}]}},manual:{},checks:{'2026-12-07':{grocery:{a:'Buy',b:'Buy'}}},groceryEdits:{},library:[{id:'r1',title:'recipe'}],favorites:[],feedback:[],requests:[],standard:[],recipeReviews:{r1:{one:{rating:5,notes:'great'}}}};
+let before=C.pack(s);assert(C.equal(C.unpack(before,s),s));
+assert(!('week' in before.core)&&!('ui' in before.core));
+let a=C.clone(before),b=C.clone(before);a['week-2026-12-07'].checks.grocery.a='Bought';b['week-2026-12-07'].checks.grocery.b='Have';
+let merged=C.applyDocChanges(before,a,b);assert(C.equal(merged['week-2026-12-07'].checks.grocery,{a:'Bought',b:'Have'}));
+let c=C.clone(before);c['week-2026-12-07'].checks.grocery.a='Have';
+assert.throws(()=>C.applyDocChanges(before,a,c),/Concurrent edit/);
+let d=C.clone(before);d['review-r1'].value.two={rating:4,notes:'more garlic'};let e=C.clone(before);e['review-r1'].value.one.notes='less salt';
+assert.equal(C.applyDocChanges(before,d,e)['review-r1'].value.two.rating,4);
+assert.equal(C.applyDocChanges(before,d,e)['review-r1'].value.one.notes,'less salt');
+let f=C.clone(before);delete f['library-r1'];assert.equal(C.applyDocChanges(before,f,b)['library-r1'],undefined);
+let g=C.clone(before);g['library-r1'].value.title='new name';assert.throws(()=>C.applyDocChanges(before,f,g),/Concurrent edit/);
+console.log('PASS: state round-trip, local-only preferences, independent concurrent checkoffs, same-field conflict, per-person reviews, deletion handling');

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function householdMember() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider in ['google.com', 'password']
+        && 'google.com' in request.auth.token.firebase.identities
+        && request.auth.token.email in [
+          'REPLACE_WITH_YOUR_GOOGLE_EMAIL',
+          'REPLACE_WITH_SPOUSE_GOOGLE_EMAIL'
+        ];
+    }
+    function stamped() {
+      return request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+    }
+    match /households/family-kitchen/records/{recordId} {
+      allow read: if householdMember();
+      allow create, update: if householdMember() && stamped() &&
+        ((recordId == '_meta'
+           && request.resource.data.keys().hasOnly(['revision','updatedAt','updatedBy'])
+           && request.resource.data.revision is int
+           && request.resource.data.revision > 0)
+         || (recordId != '_meta'
+           && request.resource.data.keys().hasOnly(['payload','updatedAt','updatedBy'])
+           && request.resource.data.payload is string
+           && request.resource.data.payload.size() < 850000));
+      allow delete: if householdMember() && recordId != '_meta';
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

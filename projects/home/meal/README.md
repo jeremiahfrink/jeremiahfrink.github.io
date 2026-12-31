@@ -1,14 +1,23 @@
-# Family Kitchen 1.3
-Static GitHub Pages application. Back up your existing data via More → Import, export & backup before replacing index.html, app.js, style.css and README.md in the same location. The storage key remains `family-kitchen-v1`; same origin and browser are required. No API, login or shared sync yet.
+# Family Kitchen 1.4.1 — Firebase + linked email login
 
-## Everyday use
-Home shows today's meals and prep in the selected week. Menu gives the complete week, with print and direct recipe access. Shop has List review and In the store modes, category sections, search, jump buttons, undo, and optional quantities/notes. All items restores hidden Have/Purchased entries. The week selector applies across views.
+This static GitHub Pages release preserves version 1.4's shared household, file-based AI planning, recipe reviews, shopping and backup workflows. It adds email/password login linked to the same Google user, password reset, and a separate recipe-library export.
 
-## Grocery imports
-Add multiple groceries using a multiline text area or semicolons (e.g. `Ramen; Tomatoes; Cottage cheese`). Optional fields use `name | amount | category`. JSON arrays of objects with name, amount and category also work. Preview before adding. Existing exact manual duplicates are skipped; possible overlaps with recipe ingredients are flagged, not merged. Categorization is heuristic, not AI.
+## Install on the existing site
 
-## Recipe library
-Recipes → AI recipe template downloads the exact JSON contract and AI instructions. Give it and a recipe URL to an external AI. Import the resulting version 1 recipe-library JSON; recipes are saved separately from weekly plans. Manual create/edit, source links, favorites, recipe search, and adding to a selected week are supported. Directions open immediately; ingredients can be collapsed for standalone recipes. Scheduled recipes scale ingredient amounts, but original directions must be reviewed for embedded quantities. No automatic dietary clearance. Existing weekly meal history remains available. Meals we'd like (More) is exported with the AI planning context.
+1. From the existing site, download a full household backup and keep it private. Do not clear browser data.
+2. Keep the existing configured `firebase-config.js` from the earlier package. This ZIP intentionally does not overwrite it. If necessary, copy `firebase-config.example.js` to `firebase-config.js`, and paste the API key from Firebase Console > Project settings > Your apps. Confirm all values against the console. Never add an AI key or service-account credentials to this file.
+3. Upload/replace only these files in the same GitHub Pages folder: `index.html`, `app.js`, `style.css`, `sync-core.js`, `firebase-sync.js`, plus your configured `firebase-config.js` if not already uploaded. Do not change the URL, or the existing browser-local data may not be visible.
+4. Open https://www.impactedvisors.org/projects/home/meal/ after GitHub publishes the update. Confirm the header says v1.4.1.
+5. See FIREBASE-SETUP.md for authentication rules and first-time migration.
 
-## Limitations
-Data is local per browser/device. No authentication, backend, API, or Drive synchronization. Existing v1 meal-plan JSON remains compatible. Grocery unit conversion is not automatic. Recipe ingredients and source URLs need verification; the template does not fetch websites itself. Use backup to transfer data. Do not publish private backups or meal plans to GitHub. 
+## Use either login method
+On a computer, sign in with Google first. After successfully connecting to the shared household, click **Set up email sign-in** near the top. Enter and confirm a new Family Kitchen password (not your Google password). The app links the password to the existing Google user, not a separate registration. Then on iPhone choose **Email sign-in** and enter the same email and the new password. Use **Forgot password?** if needed. Each household member establishes their own password.
+
+## Data portability
+More > Import, export & backup includes full household JSON backup, current selected week export, recipe library export and planning-context export. Standalone recipe exports are importable in the version 1 recipe-library format; the full backup additionally captures all ratings, notes, history, plans, shopping and household information. Restore a full backup in local mode; to migrate to a new empty Firebase household, restore locally first and then initialize the new household from existing data. Replacing an existing live shared household from a backup is deliberately not enabled; it requires a tested destructive-restore workflow. Keep backup files private. Local and shared data are distinct; when signed out, the original browser-local copy returns.
+
+## Everyday usage
+Home shows today's meals and prep in the selected week. Menu gives the complete week, print and direct recipe access. Shop has List review and In the store modes, categories, search, quantity adjustments and notes. Week selector applies across views. Recipes supports separate recipe imports, source links, favorites, ratings and notes. Add other groceries through multiline text, semicolons, or supported JSON.
+
+## AI and testing
+External AI remains fully supported via planning-context/meal-plan JSON, recipe template/library imports and grocery imports. Embedded AI is not enabled. The Firebase project, authorization and real-device linkage must be tested against the live project by the household. Syntax checks, mock auth tests and sync-core unit tests are included; the actual live Firebase API and Firestore rules were not exercised in this packaging environment.
