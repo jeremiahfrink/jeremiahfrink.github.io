@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Task Manager</title>
+<title>Manage | Tasks, Projects &amp; Focus</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
@@ -18,7 +18,74 @@
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9px; }
   input:focus, select:focus, textarea:focus { border-color: #6366f1 !important; box-shadow: 0 0 0 3px rgba(99,102,241,.1); outline: none; }
-  @media print { .no-print { display: none !important; } body { background: #fff; } }
+  /* Keep the page width independent of wide toolbars and tables. */
+  html, body, #root { width: 100%; max-width: 100%; min-width: 0; }
+  .task-app, .task-header, .task-header-nav, .task-header-actions, .task-content { min-width: 0; max-width: 100%; }
+  .task-header-actions { flex-wrap: wrap; align-items: center; }
+  .task-header-tabs { min-width: 0; max-width: 100%; }
+  .task-account { min-width: 0; max-width: 100%; }
+  .task-account > span { min-width: 0; }
+  .task-account > button { flex-shrink: 0; }
+  .project-pill { max-width: 100%; overflow-wrap: anywhere; }
+  .task-project-pills > div { min-width: 0; max-width: 100%; }
+  .task-list-container { max-width: 100%; min-width: 0; }
+  .mobile-list-controls, .mobile-task-meta { display: none; }
+  @media screen and (max-width: 900px) {
+    .task-header { padding: 12px 14px !important; }
+    .task-header-actions { width: 100%; gap: 6px !important; }
+    .task-header-nav { width: 100%; }
+  }
+  @media screen and (max-width: 650px) {
+    .task-header { position: static !important; gap: 9px !important; padding: 12px !important; }
+    .task-header-nav { gap: 9px !important; flex-direction: column; align-items: stretch !important; }
+    .task-header-nav h1 { font-size: 19px !important; }
+    .task-header-tabs { width: 100%; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .task-header-tabs > button { min-width: 0; justify-content: center; text-align: center; flex-wrap: wrap; padding: 8px 3px !important; font-size: 12px !important; gap: 4px !important; }
+    .task-header-tabs > button svg { flex-shrink: 0; }
+    .task-header-actions > button, .task-header-actions > div > button { padding: 8px 10px !important; white-space: nowrap; min-height: 36px; }
+    .task-account { flex: 1 1 100%; margin: 0 !important; padding: 0 !important; border: 0 !important; gap: 6px !important; }
+    .task-account > span { flex: 1 1 auto; max-width: none !important; }
+    .task-account > button { min-height: 32px !important; }
+    .project-visibility-menu { position: fixed !important; top: 12px !important; right: 12px !important; left: auto; max-width: calc(100vw - 24px); z-index: 100 !important; }
+    .task-content { padding: 12px !important; }
+    .project-pill { white-space: normal !important; text-align: left; padding: 6px 10px !important; }
+    .task-list-container { overflow: visible !important; }
+    .mobile-list-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 10px; border-bottom: 1px solid #e2e8f0; background: #f8f9fc; border-radius: 14px 14px 0 0; color: #64748b; font-size: 12px; }
+    .mobile-list-controls label { display: flex; align-items: center; gap: 5px; }
+    .mobile-list-controls select { max-width: 135px; min-width: 0; font: inherit; padding: 5px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; }
+    .task-list-table { display: block; min-width: 0 !important; width: 100% !important; }
+    .task-list-table thead { display: none; }
+    .task-list-table tbody { display: block; }
+    .task-list-row { display: grid; grid-template-columns: 27px 27px 29px minmax(0, 1fr); align-items: start; gap: 4px; padding: 10px 8px; }
+    .task-list-row > td { min-width: 0; padding: 0 !important; }
+    .task-list-row > td:nth-child(-n+3) { grid-row: 1; padding-top: 2px !important; }
+    .task-list-row > td:nth-child(1) { grid-column: 1; }
+    .task-list-row > td:nth-child(2) { grid-column: 2; }
+    .task-list-row > td:nth-child(3) { grid-column: 3; }
+    .task-list-row > td:nth-child(5) { grid-column: 4; grid-row: 1; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+    .task-list-row > td:nth-child(4), .task-list-row > td:nth-child(n+6):not(.mobile-task-meta) { display: none; }
+    .task-list-row > .mobile-task-meta { display: flex; grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 4px !important; overflow-wrap: anywhere; }
+    .mobile-task-meta > span { max-width: 100%; }
+    .task-form-grid { grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+    .task-modal { width: calc(100% - 20px) !important; max-height: 90vh !important; max-height: 90dvh !important; padding: 18px !important; }
+    .task-modal input, .task-modal select, .task-modal textarea { font-size: 16px !important; min-width: 0; }
+  }
+  @media (max-width: 620px) {
+    .project-overview { min-width: 0 !important; }
+    .project-overview thead { display: none; }
+    .project-overview tbody { display: block; }
+    .project-overview tr { display: grid; grid-template-columns: 1fr 1fr; padding: 9px 12px; gap: 2px 8px; }
+    .project-overview td { display: block; min-width: 0 !important; padding: 5px 0 !important; white-space: normal !important; }
+    .project-overview td:first-child { grid-column: 1 / -1; }
+    .project-overview td:not(:first-child)::before { content: attr(data-label) ": "; color: #64748b; font-size: 11px; }
+  }
+  .plan-daily-grid { display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:12px;align-items:start; }
+  .plan-week-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start; }
+  .plan-task-card { cursor:grab; }
+  .plan-time-inputs label { display:flex;align-items:center;gap:4px; }
+  .focus-quick select { vertical-align:middle; }
+  @media screen and (max-width:700px) { .plan-daily-grid,.plan-week-grid{grid-template-columns:minmax(0,1fr)} .plan-time-inputs input {font-size:16px!important} }
+  @media print { .no-print, .mobile-list-controls, .mobile-task-meta { display: none !important; } body { background: #fff; } }
 </style>
 </head>
 <body>
@@ -111,7 +178,7 @@ function parseCSVRaw(text) {
   const rows = lines.slice(1).filter(l => l.trim()).map(line => parseCSVLine(line));
   return { headers, rows };
 }
-var STD_FIELDS = ["TaskID", "Project", "Task", "Priority", "Time Estimate", "Due Date", "Status", "Notes", "Archived"];
+var STD_FIELDS = ["TaskID", "Project", "Task", "Priority", "Time Estimate", "Due Date", "Status", "Notes", "Archived", "Task Categories", "Focus Week", "Focus Level"];
 function headersMatchStandard(headers) {
   // Considered a match if every header is one of our standard fields
   return headers.length > 0 && headers.every(h => STD_FIELDS.indexOf(h) !== -1) && headers.indexOf("Task") !== -1;
@@ -141,11 +208,11 @@ function flexParseDate(raw) {
 }
 function escCSV(v) { const s = (v || "").toString(); return s.includes(",") || s.includes('"') || s.includes("\n") ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function generateCSV(tasks) {
-  const cols = ["TaskID", "Project", "Task", "Priority", "Time Estimate", "Due Date", "Status", "Notes", "Archived"];
+  const cols = STD_FIELDS;
   return [cols.join(","), ...tasks.map(t => cols.map(c => escCSV(t[c])).join(","))].join("\n");
 }
-function nextTaskID(tasks) {
-  const nums = tasks.map(t => parseInt((t.TaskID || "").replace("T-", ""), 10)).filter(n => !isNaN(n));
+function nextTaskID(tasks, plans = {}) {
+  const nums = [...tasks.map(t => t.TaskID),...Object.values(plans).flatMap(p => (p.items || []).map(i => i.taskId || ""))].map(id => parseInt((id || "").replace("T-", ""),10)).filter(n => !isNaN(n));
   return "T-" + String((nums.length ? Math.max(...nums) : 0) + 1).padStart(3, "0");
 }
 
@@ -164,16 +231,17 @@ function toDisplay(d) {
   return d;
 }
 function normalizeTaskDates(tasks) {
-  return tasks.map(t => ({ ...t, "Due Date": toInternal(t["Due Date"]) }));
+  return tasks.map(t => ({ ...t, "Due Date": toInternal(t["Due Date"]), "Task Categories": taskOwnCategories(t) }));
 }
 function isOverdue(d) {
   if (!d) return false;
   var today = new Date().toISOString().slice(0, 10);
   return d < today;
 }
-var MAP_TARGETS = ["Task", "Project", "Priority", "Time Estimate", "Due Date", "Status", "Notes", "__skip__", "__notes__"];
+var MAP_TARGETS = ["Task", "Project", "Priority", "Time Estimate", "Due Date", "Status", "Notes", "Task Categories", "__skip__", "__notes__"];
 function guessTarget(header) {
   var h = header.toLowerCase().trim();
+  if (/(categor|keyword|tags?)/.test(h)) return "Task Categories";
   if (/(^|[^a-z])(task|subject|title|name|to.?do|item)([^a-z]|$)/.test(h)) return "Task";
   if (/(project|list|group|folder|bucket)/.test(h)) return "Project";
   if (/(priority|importance|urgent)/.test(h)) return "Priority";
@@ -215,51 +283,47 @@ async function loadPrefs(uid) {
   const snap = await prefsDoc(uid).get();
   return snap.exists ? snap.data() : null;
 }
-// Diff the new tasks array against what Firestore last held and write only what changed.
-// `baseline` is a { TaskID: json } map of the last-synced state; returns the next baseline.
-async function syncTasks(uid, newTasks, baseline) {
+// Live data: reuse the existing tasks and settings/prefs document.
+function equalJSON(a,b) { return JSON.stringify(a) === JSON.stringify(b); }
+function taskBaseline(tasks) { return new Map(tasks.map(t => [t.TaskID, t])); }
+async function writeTaskChanges(uid, snapshot, baseline) {
   const col = tasksCol(uid);
-  const next = {};
+  const next = taskBaseline(snapshot);
   let batch = db.batch(), ops = 0;
-  async function flushIfFull() { if (ops >= 450) { await batch.commit(); batch = db.batch(); ops = 0; } }
-  for (const t of newTasks) {
-    const json = JSON.stringify(t);
-    next[t.TaskID] = json;
-    if (baseline[t.TaskID] !== json) { batch.set(col.doc(t.TaskID), t); ops++; await flushIfFull(); }
+  async function flush() { if (ops) { await batch.commit(); batch = db.batch(); ops = 0; } }
+  for (const task of snapshot) {
+    const old = baseline.get(task.TaskID);
+    if (!old) { batch.set(col.doc(task.TaskID),task); ops++; }
+    else {
+      const changes = Object.fromEntries(Object.entries(task).filter(([k,v]) => !equalJSON(v,old[k])));
+      // Only fields actually edited here are written, preserving other fields.
+      if (Object.keys(changes).length) { batch.set(col.doc(task.TaskID),changes,{mergeFields:Object.keys(changes)}); ops++; }
+    }
+    if (ops >= 400) await flush();
   }
-  for (const id in baseline) {
-    if (!(id in next)) { batch.delete(col.doc(id)); ops++; await flushIfFull(); }
+  for (const id of baseline.keys()) {
+    if (!next.has(id)) { batch.delete(col.doc(id)); ops++; if (ops >= 400) await flush(); }
   }
-  if (ops > 0) await batch.commit();
+  await flush();
   return next;
 }
-function savePrefs(uid, scratchpad, starred) {
-  return prefsDoc(uid).set({ scratchpad: scratchpad, starred: starred }, { merge: true });
+async function writeSettingsChanges(uid, next, old) {
+  const doc = prefsDoc(uid);
+  const patch = {};
+  for (const k of ["scratchpad","starred","projectRecords","routineTemplates"]) if (!equalJSON(next[k],old[k])) patch[k] = next[k];
+  if (Object.keys(patch).length) await doc.set(patch,{mergeFields:Object.keys(patch)});
+  // Merge changed dates only; separate dates changed on other devices are not overwritten.
+  for (const [date,plan] of Object.entries(next.planningDays)) {
+    if (!equalJSON(plan,old.planningDays[date])) await doc.set({planningDays:{[date]:plan}},{merge:true});
+  }
+  return next;
 }
-
-/* ---- One-time migration from the old localStorage version ---- */
-// If this browser still holds data from the pre-Firebase build and the account has
-// none yet, pull it in once so nothing appears lost. CSV export/import remains the
-// reliable cross-device migration path; this is just a convenience safety net.
-const OLD_TASKS_KEY = "taskmanager-tasks-v2";
-const MIGRATED_FLAG = "taskmanager-migrated-to-firebase";
-function readLegacyLocal() {
-  try {
-    const tasksRaw = localStorage.getItem(OLD_TASKS_KEY);
-    const tasks = tasksRaw ? JSON.parse(tasksRaw) : null;
-    const note = localStorage.getItem("taskmanager-scratchpad") || "";
-    const starRaw = localStorage.getItem("taskmanager-starred");
-    const starred = starRaw ? JSON.parse(starRaw) : {};
-    return { tasks: tasks, note: note, starred: starred };
-  } catch (e) { return { tasks: null, note: "", starred: {} }; }
-}
-
 /* ---- Sub-components ---- */
 function ProjectPill({ name, count, active, onClick }) {
   const c = name === "All" ? { bg: active ? "#1e293b" : "#f1f5f9", text: active ? "#fff" : "#475569" } : getProjectColor(name);
   const style = name === "All" ? { background: c.bg, color: c.text } : { background: active ? c.text : c.bg, color: active ? "#fff" : c.text };
   return (
-    <button onClick={onClick} style={{ ...style, border: "none", borderRadius: 20, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", transition: "all .15s", fontFamily: "inherit" }}>
+    <button className="project-pill" onClick={onClick} style={{ ...style, border: "none", borderRadius: 20, padding: "6px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap", transition: "all .15s", fontFamily: "inherit" }}>
       {name} <span style={{ opacity: 0.7, fontWeight: 400, marginLeft: 3 }}>{count}</span>
     </button>
   );
@@ -283,7 +347,7 @@ function TimeBadge({ time, short: isShort }) {
 function Modal({ children, onClose }) {
   return (
     <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.45)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 999, backdropFilter: "blur(2px)" }}>
-      <div onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, padding: 28, width: "100%", maxWidth: 520, maxHeight: "90vh", overflow: "auto", boxShadow: "0 24px 48px rgba(0,0,0,.15)", fontFamily: "inherit" }}>
+      <div className="task-modal" onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: 16, padding: 28, width: "100%", maxWidth: 520, maxHeight: "90vh", overflow: "auto", boxShadow: "0 24px 48px rgba(0,0,0,.15)", fontFamily: "inherit" }}>
         {children}
       </div>
     </div>
@@ -364,10 +428,13 @@ function MappingModal({ headers, rows, onConfirm, onCancel }) {
   );
 }
 
-function TaskForm({ task, onSave, onDelete, onClose, projects }) {
+function TaskForm({ task, onSave, onDelete, onClose, projects, projectRecords, categories }) {
   const isNew = !task.TaskID;
   const [form, setForm] = useState({ Project: "", Task: "", Priority: "", "Time Estimate": "", "Due Date": "", Status: "Not Started", Notes: "", ...task });
   const [newProject, setNewProject] = useState(false);
+  const [pendingTag, setPendingTag] = useState("");
+  const ownTags = taskOwnCategories(form);
+  const addTags = () => { set("Task Categories", canonicalCategories([...ownTags, ...parseCategories(pendingTag)], categories)); setPendingTag(""); };
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
   // If task's project isn't in the active list (e.g. typed manually before), start in new-project mode
   const projectInList = !form.Project || projects.indexOf(form.Project) !== -1;
@@ -381,7 +448,7 @@ function TaskForm({ task, onSave, onDelete, onClose, projects }) {
         <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", padding: 4 }}><IconX size={20} /></button>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+        <div className="task-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
           <div>
             <label style={labelStyle}>Project</label>
             {showNewInput ? (
@@ -391,7 +458,7 @@ function TaskForm({ task, onSave, onDelete, onClose, projects }) {
               </div>
             ) : (
               <select value={form.Project} onChange={e => { if (e.target.value === "__new__") { setNewProject(true); set("Project", ""); } else { set("Project", e.target.value); } }} style={{ ...inputStyle, cursor: "pointer" }}>
-                <option value="">Select project...</option>
+                <option value="">Unassigned (no project)</option>
                 {projects.map(p => <option key={p} value={p}>{p}</option>)}
                 <option value="__new__">+ New Project...</option>
               </select>
@@ -406,7 +473,18 @@ function TaskForm({ task, onSave, onDelete, onClose, projects }) {
           <label style={labelStyle}>Task</label>
           <input value={form.Task} onChange={e => set("Task", e.target.value)} style={inputStyle} placeholder="What needs to be done?" />
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
+        <div>
+          <label style={labelStyle}>Categories <span style={{ fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>· filled = project, outlined = task</span></label>
+          <div style={{ display: "flex", gap: 5, flexWrap: "wrap", alignItems: "center" }}>
+            {taskCategoryEntries(projectRecords, form).map(c => c.manual ?
+              <button key={c.name.toLowerCase()} type="button" title={c.inherited ? "Remove task keyword (project keyword remains)" : "Remove task keyword"} aria-label={"Remove task keyword " + c.name} onClick={() => set("Task Categories", ownTags.filter(t => t.toLowerCase() !== c.name.toLowerCase()))} style={{ ...taskTagStyle(true), cursor: "pointer" }}>{c.name} ×</button> :
+              <span key={c.name.toLowerCase()} style={taskTagStyle(false)} title="Inherited from project">{c.name}</span>)}
+            <input aria-label="Task category" list="task-category-options" value={pendingTag} onChange={e => setPendingTag(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addTags(); } }} placeholder="Add keyword…" style={{ ...inputStyle, flex: "1 1 130px", width: "auto", minWidth: 100, padding: "6px 9px", fontSize: 12 }} />
+            <datalist id="task-category-options">{categories.filter(c => !ownTags.some(t => t.toLowerCase() === c.toLowerCase())).map(c => <option key={c} value={c} />)}</datalist>
+            <button type="button" onClick={addTags} style={{ ...projectBtn, padding: "6px 10px", fontSize: 12 }}>Add</button>
+          </div>
+        </div>
+        <div className="task-form-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 14 }}>
           <div>
             <label style={labelStyle}>Priority</label>
             <select value={form.Priority} onChange={e => set("Priority", e.target.value)} style={{ ...inputStyle, cursor: "pointer" }}>{PRIORITIES.map(p => <option key={p} value={p}>{p || "None"}</option>)}</select>
@@ -429,14 +507,14 @@ function TaskForm({ task, onSave, onDelete, onClose, projects }) {
         <div>{!isNew && <button onClick={() => onDelete(task.TaskID)} style={{ background: "none", border: "1.5px solid #fca5a5", color: "#dc2626", borderRadius: 10, padding: "9px 16px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit", display: "flex", alignItems: "center", gap: 6 }}><IconTrash size={15} /> Delete</button>}</div>
         <div style={{ display: "flex", gap: 10 }}>
           <button onClick={onClose} style={{ background: "#f1f5f9", color: "#475569", border: "none", borderRadius: 10, padding: "9px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Cancel</button>
-          <button onClick={() => { if (form.Task.trim()) onSave(form); }} style={{ background: "#4f46e5", color: "#fff", border: "none", borderRadius: 10, padding: "9px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Save</button>
+          <button onClick={() => { if (form.Task.trim()) onSave({ ...form, "Task Categories": canonicalCategories([...ownTags, ...parseCategories(pendingTag)], categories) }); }} style={{ background: "#4f46e5", color: "#fff", border: "none", borderRadius: 10, padding: "9px 20px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Save</button>
         </div>
       </div>
     </>
   );
 }
 
-function KanbanCard({ task, onClick, isStarred, onToggleStar, onMove, onDragStart, onDragEnd, dragging, timeMode = false, projectMode = false, moveProjects = [], onToggleDone }) {
+function KanbanCard({ task, onClick, isStarred, onToggleStar, onMove, onDragStart, onDragEnd, dragging, timeMode = false, projectMode = false, moveProjects = [], onToggleDone, categoryEntries, onCategory }) {
   const pc = getProjectColor(task.Project || "");
   const isDone = task.Status === "Done";
   return (
@@ -446,7 +524,7 @@ function KanbanCard({ task, onClick, isStarred, onToggleStar, onMove, onDragStar
       onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,.08)"; }}
       onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 1px 3px rgba(0,0,0,.04)"; }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-        <span style={{ background: pc.bg, color: pc.text, padding: "2px 8px", borderRadius: 8, fontSize: 11, fontWeight: 700 }}>{projectMode ? projectBucketLabel(projectBucket(task)) : task.Project}</span>
+        <span style={{ background: pc.bg, color: pc.text, padding: "2px 8px", borderRadius: 8, fontSize: 11, fontWeight: 700 }}>{projectBucketLabel(projectBucket(task))}</span>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {(timeMode || projectMode) && <button type="button" aria-label={isDone ? "Reopen " + task.Task : "Complete " + task.Task} onClick={e => { e.stopPropagation(); onToggleDone(task.TaskID); }} draggable={false} onDragStart={e => { e.stopPropagation(); e.preventDefault(); }} style={{ width: 20, height: 20, border: isDone ? "none" : "1.5px solid #cbd5e1", background: isDone ? "#22c55e" : "#fff", borderRadius: 5, padding: 0, cursor: "pointer", display: "grid", placeItems: "center" }}>{isDone && <IconCheck size={13} color="#fff" />}</button>}
           <PriorityDot priority={task.Priority} />
@@ -455,7 +533,7 @@ function KanbanCard({ task, onClick, isStarred, onToggleStar, onMove, onDragStar
           </div>
         </div>
       </div>
-      <div style={{ fontSize: 13, fontWeight: 500, color: "#1e293b", lineHeight: 1.4, marginBottom: 6, textDecoration: isDone ? "line-through" : "none" }}>{task.Task}</div>
+      <div style={{ fontSize: 13, fontWeight: 500, color: "#1e293b", lineHeight: 1.4, marginBottom: 6, textDecoration: isDone ? "line-through" : "none" }}>{task.Task} <TaskCategoryTags entries={categoryEntries} onCategory={onCategory} /> <FocusQuick task={task}/></div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>{(timeMode || projectMode) && <StatusBadge status={task.Status} />}{!timeMode && task["Time Estimate"] && <TimeBadge time={task["Time Estimate"]} short />}</div>
         {task["Due Date"] && <div style={{ fontSize: 11, color: (task.Status !== "Done" && isOverdue(task["Due Date"])) ? "#dc2626" : "#94a3b8", fontWeight: (task.Status !== "Done" && isOverdue(task["Due Date"])) ? 700 : 400 }}>{(task.Status !== "Done" && isOverdue(task["Due Date"])) ? "Overdue: " : "Due: "}{toDisplay(task["Due Date"])}</div>}
@@ -491,7 +569,7 @@ function timePlanningTotal(bucket, count) {
   const total = maxMinutes * count;
   return "up to " + (total >= 60 ? Math.floor(total / 60) + "h" : "") + (total % 60 ? (total >= 60 ? " " : "") + (total % 60) + "m" : "");
 }
-function FocusCard({ task, onClick, onToggleDone, isStarred, onToggleStar }) {
+function FocusCard({ task, onClick, onToggleDone, isStarred, onToggleStar, categoryEntries = [], onCategory }) {
   const pc = getProjectColor(task.Project || "");
   const isDone = task.Status === "Done";
   return (
@@ -508,7 +586,8 @@ function FocusCard({ task, onClick, onToggleDone, isStarred, onToggleStar }) {
       <div onClick={onClick} style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13, fontWeight: 500, color: "#1e293b", textDecoration: isDone ? "line-through" : "none", marginBottom: 3 }}>{task.Task}</div>
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <span style={{ background: pc.bg, color: pc.text, padding: "1px 7px", borderRadius: 6, fontSize: 11, fontWeight: 600 }}>{task.Project}</span>
+          <span style={{ background: pc.bg, color: pc.text, padding: "1px 7px", borderRadius: 6, fontSize: 11, fontWeight: 600 }}>{hasProject(task.Project) ? task.Project : "Unassigned"}</span>
+          <TaskCategoryTags entries={categoryEntries} onCategory={onCategory} showEmpty /><FocusQuick task={task}/>
           {task.Priority && <PriorityDot priority={task.Priority} />}
           <StatusBadge status={task.Status} />
           {task["Due Date"] && <span style={{ fontSize: 11, color: (task.Status !== "Done" && isOverdue(task["Due Date"])) ? "#dc2626" : "#94a3b8", fontWeight: (task.Status !== "Done" && isOverdue(task["Due Date"])) ? 700 : 400 }}>{(task.Status !== "Done" && isOverdue(task["Due Date"])) ? "Overdue: " : "Due: "}{toDisplay(task["Due Date"])}</span>}
@@ -530,17 +609,457 @@ function WelcomeScreen({ onImport }) {
 }
 
 /* ============ MAIN APP ============ */
+/* ---- Lightweight project workspace ---- */
+const PROJECT_STATUSES = ["Active", "Planned", "On Hold", "Completed"];
+const PROJECT_DEFAULT = { categories: [], priority: "", status: "Active", targetDate: "", notes: "", focused: false };
+const CATEGORY_ALL = "";
+const CATEGORY_NONE = "__uncategorized__";
+const UNASSIGNED = "__unassigned_tasks__";
+function hasProject(name) { return typeof name === "string" && !!name.trim(); }
+function matchesProject(t, name) { return name === UNASSIGNED ? !hasProject(t.Project) : t.Project === name; }
+function projectName(name) { return name === UNASSIGNED ? "Unassigned" : name; }
+function taskProjectValue(name) { return name === UNASSIGNED ? "" : name; }
+function canonicalCategories(tags, known) {
+  return parseCategories(tags.join(",")).map(t => known.find(c => c.toLowerCase() === t.toLowerCase()) || t);
+}
+function projectInfo(records, name) { return name === UNASSIGNED ? { ...PROJECT_DEFAULT, name } : { ...PROJECT_DEFAULT, name, ...records.find(p => p.name === name) }; }
+function parseCategories(value) {
+  const seen = new Set();
+  return value.split(",").map(s => s.trim()).filter(s => {
+    const k = s.toLowerCase(); if (!s || seen.has(k) || k === CATEGORY_NONE) return false; seen.add(k); return true;
+  });
+}
+function inCategory(records, name, category) {
+  if (!category) return true;
+  const tags = projectInfo(records, name).categories;
+  return category === CATEGORY_NONE ? tags.length === 0 : tags.some(t => t.toLowerCase() === category.toLowerCase());
+}
+// Only manually assigned task keywords are stored; inherited keywords are derived.
+function taskOwnCategories(task) {
+  const value = task["Task Categories"];
+  return parseCategories(Array.isArray(value) ? value.filter(v => typeof v === "string").join(",") : typeof value === "string" ? value : "");
+}
+function taskCategoryEntries(records, task) {
+  const entries = new Map();
+  const inherited = hasProject(task.Project) ? projectInfo(records, task.Project).categories : [];
+  inherited.forEach(name => entries.set(name.toLowerCase(), {name, inherited: true, manual: false}));
+  taskOwnCategories(task).forEach(name => {
+    const k = name.toLowerCase(), previous = entries.get(k);
+    entries.set(k, {name: previous ? previous.name : name, inherited: !!previous, manual: true});
+  });
+  return [...entries.values()];
+}
+function taskInCategory(records, task, category) {
+  if (!category) return true;
+  const entries = taskCategoryEntries(records, task);
+  return category === CATEGORY_NONE ? entries.length === 0 : entries.some(c => c.name.toLowerCase() === category.toLowerCase());
+}
+function projectMatchesCategory(records, tasks, name, category) {
+  if (!category || inCategory(records, name, category)) return true;
+  return tasks.some(t => matchesProject(t, name) && taskInCategory(records, t, category));
+}
+function taskTagStyle(manual) {
+  return { display: "inline-block", verticalAlign: "middle", background: manual ? "transparent" : "#eef2ff", color: "#4338ca", border: "1px solid " + (manual ? "#818cf8" : "transparent"), borderRadius: 6, fontSize: 11, fontWeight: 600, fontFamily: "inherit", padding: "1px 7px", lineHeight: 1.4, textDecoration: "none", maxWidth: "100%", overflowWrap: "anywhere" };
+}
+function TaskCategoryTags({ entries = [], onCategory, showEmpty = false }) {
+  const tags = entries.length ? entries : showEmpty ? [{name: CATEGORY_NONE, manual: false, inherited: false}] : [];
+  if (!tags.length) return null;
+  return <span style={{ display: "inline-flex", flexWrap: "wrap", gap: 4, alignItems: "center", verticalAlign: "middle" }}>{tags.map(c => {
+    const name = c.name === CATEGORY_NONE ? "Uncategorized" : c.name;
+    const origin = c.manual ? (c.inherited ? "Task and project keyword" : "Task keyword") : c.inherited ? "Project keyword" : "No keywords";
+    return onCategory ? <button type="button" key={c.name.toLowerCase()} onClick={e => { e.stopPropagation(); onCategory(c.name); }} title={origin + " · Filter by " + name} style={{ ...taskTagStyle(c.manual), cursor: "pointer" }}>{name}</button> : <span key={c.name.toLowerCase()} title={origin} style={taskTagStyle(c.manual)}>{name}</span>;
+  })}</span>;
+}
+function projectCounts(tasks, name) {
+  const all = tasks.filter(t => matchesProject(t, name));
+  const current = all.filter(t => t.Archived !== "yes");
+  const relevant = current.length ? current : all;
+  const done = relevant.filter(t => t.Status === "Done").length;
+  return { total: relevant.length, done, remaining: relevant.length - done, overdue: relevant.filter(t => t.Status !== "Done" && isOverdue(t["Due Date"])).length, archived: all.length > 0 && current.length === 0 };
+}
+const projectInput = { width: "100%", minWidth: 0, padding: "9px 12px", border: "1.5px solid #e2e8f0", borderRadius: 9, background: "#fff", color: "#1e293b", font: "inherit", fontSize: 14 };
+const projectBtn = { border: "none", borderRadius: 9, padding: "9px 13px", font: "inherit", fontSize: 13, fontWeight: 700, cursor: "pointer", background: "#eef2ff", color: "#4338ca" };
+const projectPrimary = { ...projectBtn, background: "#4f46e5", color: "#fff" };
+const projectLabel = { display: "block", marginBottom: 5, fontSize: 12, fontWeight: 700, color: "#475569" };
+function CategoryPicker({ value, known, onChange, entry, onPendingChange }) {
+  const all = canonicalCategories([...known, ...value], known).sort((a,b) => a.localeCompare(b));
+  const chosen = t => value.some(c => c.toLowerCase() === t.toLowerCase());
+  function toggle(t) { onChange(chosen(t) ? value.filter(c => c.toLowerCase() !== t.toLowerCase()) : [...value,t]); }
+  function add() {
+    onChange(canonicalCategories([...value, ...parseCategories(entry)], known)); onPendingChange("");
+  }
+  return <div>
+    <span style={projectLabel}>Categories / keywords</span>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
+      {all.map(t => <button key={t.toLowerCase()} type="button" aria-pressed={chosen(t)} onClick={() => toggle(t)} style={{ ...projectBtn, background: chosen(t) ? "#e0e7ff" : "#f1f5f9", color: chosen(t) ? "#3730a3" : "#64748b", border: "1px solid " + (chosen(t) ? "#a5b4fc" : "#e2e8f0"), padding: "6px 10px", fontWeight: chosen(t) ? 700 : 500 }}>{chosen(t) ? "✓ " : "+ "}{t}</button>)}
+      {!all.length && <span style={{ fontSize: 12, color: "#64748b" }}>Add your first keyword below.</span>}
+    </div>
+    <div style={{ display: "flex", gap: 6 }}>
+      <input aria-label="New category keyword" value={entry} onChange={e => { onPendingChange(e.target.value); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); if (entry.trim()) add(); } }} style={projectInput} placeholder="Add keyword (or comma-separated keywords)" />
+      <button type="button" style={projectBtn} disabled={!entry.trim()} onClick={add}>Add</button>
+    </div>
+    <p style={{ fontSize: 11, color: "#64748b", marginTop: 5 }}>Select existing keywords or add new ones. New text is included when you save.</p>
+  </div>;
+}
+function ProjectEditor({ initial, isNew, names, categories, onSave, onCancel }) {
+  const [form, setForm] = useState({ ...initial });
+  const [tags, setTags] = useState(initial.categories);
+  const [pendingTag, setPendingTag] = useState("");
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+  const set = (key, val) => { setSaved(false); setError(""); setForm(f => ({ ...f, [key]: val })); };
+  function submit(e) {
+    e.preventDefault();
+    const name = form.name.trim();
+    if (!name) { setError("Enter a project name."); return; }
+    const previousName = isNew ? null : initial.name;
+    if (name !== previousName && (["all", "__new__", "unassigned", UNASSIGNED].includes(name.toLowerCase()) || names.some(n => n !== previousName && n.toLowerCase() === name.toLowerCase()))) { setError("Choose a unique project name."); return; }
+    const nextTags = canonicalCategories([...tags, ...parseCategories(pendingTag)], categories);
+    onSave({ ...form, name, categories: nextTags }, previousName);
+    setForm(f => ({ ...f, name })); setTags(nextTags); setPendingTag(""); setError(""); setSaved(true);
+  }
+  return (
+    <form onSubmit={submit} style={{ display: "grid", gap: 13 }}>
+      <label><span style={projectLabel}>Project name *</span><input aria-label="Project name" autoFocus={!!isNew} required value={form.name} onChange={e => set("name", e.target.value)} style={projectInput} placeholder="Project name" />{!isNew && <span style={{ display: "block", color: "#64748b", fontSize: 11, marginTop: 4 }}>Renaming and saving updates every associated task, including completed and archived tasks.</span>}</label>
+      <CategoryPicker value={tags} known={categories} entry={pendingTag} onChange={v => { setSaved(false); setTags(v); }} onPendingChange={v => { setSaved(false); setPendingTag(v); }} />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))", gap: 12 }}>
+        <label><span style={projectLabel}>Priority</span><select value={form.priority} onChange={e => set("priority", e.target.value)} style={projectInput}>{PRIORITIES.map(p => <option key={p} value={p}>{p || "None"}</option>)}</select></label>
+        <label><span style={projectLabel}>Status</span><select value={form.status} onChange={e => set("status", e.target.value)} style={projectInput}>{PROJECT_STATUSES.map(s => <option key={s}>{s}</option>)}</select></label>
+        <label><span style={projectLabel}>Target date</span><input type="date" value={form.targetDate} onChange={e => set("targetDate", e.target.value)} style={projectInput} /></label>
+      </div>
+      <label><span style={projectLabel}>Project notes</span><textarea rows={4} value={form.notes} onChange={e => set("notes", e.target.value)} placeholder="Plans, links, decisions, and useful information…" style={{ ...projectInput, resize: "vertical", lineHeight: 1.5 }} /></label>
+      {error && <p role="alert" style={{ color: "#b91c1c", fontSize: 13 }}>{error}</p>}
+      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+        {onCancel && <button type="button" onClick={onCancel} style={{ ...projectBtn, background: "#f1f5f9", color: "#475569" }}>Cancel</button>}
+        {saved && !isNew && <span role="status" style={{ alignSelf: "center", color: "#166534", fontSize: 12 }}>Saved</span>}<button type="submit" style={projectPrimary}>{isNew ? "Create project" : "Save project"}</button>
+      </div>
+    </form>
+  );
+}
+function projectAttention(p, work) {
+  if (p.archived || p.status === "Completed" || p.name === UNASSIGNED) return [];
+  const reasons = [];
+  if (p.targetDate && isOverdue(p.targetDate)) reasons.push("Target date overdue");
+  if (p.overdue) reasons.push(p.overdue + " overdue task" + (p.overdue === 1 ? "" : "s"));
+  if (p.status === "Active" && !work.some(t => t.Status !== "Done" && t.Status !== "Waiting")) reasons.push(work.some(t => t.Status === "Waiting") ? "Waiting on tasks" : "No open next task");
+  return reasons;
+}
+function nextProjectTask(tasks, name, starred) {
+  const rank = { High: 0, Medium: 1, Low: 2, "": 3 };
+  return tasks.filter(t => matchesProject(t,name) && t.Archived !== "yes" && t.Status !== "Done" && t.Status !== "Waiting").sort((a,b) =>
+    Number(!!starred[b.TaskID])-Number(!!starred[a.TaskID]) || (a["Due Date"] || "9999").localeCompare(b["Due Date"] || "9999") || (rank[a.Priority] ?? 3)-(rank[b.Priority] ?? 3))[0];
+}
+function ProjectWorkspace({ names, records, tasks, categories, category, onCategory, selected, onSelect, onNew, onSave, onFocus, onAddTask, onEditTask, onToggleDone, onToggleStar, starred, onTaskList, showDone, setShowDone }) {
+  const [status, setStatus] = useState("Open");
+  const [lens, setLens] = useState("all");
+  const [sort, setSort] = useState("priority");
+  const [showArchived, setShowArchived] = useState(false);
+  const rank = { High: 0, Medium: 1, Low: 2, "": 3 };
+  const projectRows = names.filter(n => projectMatchesCategory(records, tasks, n, category)).map(name => {
+    const p = { ...projectInfo(records, name), ...projectCounts(tasks, name) };
+    return { ...p, attention: projectAttention(p, tasks.filter(t => matchesProject(t,name) && t.Archived !== "yes")), next: nextProjectTask(tasks,name,starred) };
+  });
+  const openRows = projectRows.filter(p => !p.archived && p.status !== "Completed");
+  const rows = projectRows
+    .filter(p => lens === "focus" ? !p.archived && p.status !== "Completed" && p.focused : lens === "attention" ? p.attention.length > 0 : status === "All" || (status === "Open" ? p.status !== "Completed" && !p.archived : status === "Archived" ? p.archived : !p.archived && p.status === status))
+    .sort((a,b) => (sort === "priority" ? (rank[a.priority] ?? 3) - (rank[b.priority] ?? 3) : sort === "date" ? (a.targetDate || "9999").localeCompare(b.targetDate || "9999") : 0) || a.name.localeCompare(b.name));
+  const unassigned = projectCounts(tasks.filter(t => taskInCategory(records,t,category)),UNASSIGNED);
+  const showUnassigned = lens === "all" && (!category || tasks.some(t => matchesProject(t,UNASSIGNED) && taskInCategory(records,t,category))) && ["All","Open","Active"].includes(status);
+  const lensOptions = [["all","All projects",openRows.length],["focus","My focus",openRows.filter(p=>p.focused).length],["attention","Needs attention",openRows.filter(p=>p.attention.length).length]];
+  if (selected) {
+    const p = projectInfo(records, selected);
+    const counts = projectCounts(tasks, selected);
+    const all = tasks.filter(t => matchesProject(t, selected));
+    const visible = all.filter(t => taskInCategory(records,t,category) && (showDone || t.Status !== "Done") && (showArchived || t.Archived !== "yes")).sort((a,b) => Number(!!starred[b.TaskID]) - Number(!!starred[a.TaskID]) || Number(a.Status === "Done") - Number(b.Status === "Done"));
+    return <div style={{ display: "grid", gap: 14 }}>
+      <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+        <button style={projectBtn} onClick={() => onSelect("")}>← All projects</button>
+        <h2 style={{ fontSize: 22, flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>{projectName(selected)}</h2>
+        {selected !== UNASSIGNED && <button style={projectBtn} aria-pressed={!!p.focused} onClick={() => onFocus(selected)}>{p.focused ? "★ In my focus" : "☆ Add to my focus"}</button>}
+        <button style={projectBtn} onClick={() => onTaskList(selected)}>Open in task list</button>
+      </div>
+      {selected !== UNASSIGNED ? <section style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 14, padding: 18 }}>
+        <ProjectEditor key={selected} initial={p} names={names} categories={categories} onSave={onSave} />
+      </section> : <p style={{ color: "#64748b", fontSize: 13 }}>Tasks with no project. Open a task to assign it to a project, or leave it here as a standalone task.</p>}
+      <section style={{ display: "grid", gap: 9 }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+          <h3 style={{ fontSize: 17 }}>Tasks</h3>
+          <span style={{ fontSize: 13, color: "#64748b", flex: 1 }}>{counts.done}/{counts.total} complete{counts.overdue ? " · " + counts.overdue + " overdue" : ""}</span>
+          {(!counts.archived || selected === UNASSIGNED) && <button style={projectPrimary} onClick={() => onAddTask(selected)}>+ Add task</button>}
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, fontSize: 13, color: "#475569" }}>
+          <label><input type="checkbox" checked={showDone} onChange={e => setShowDone(e.target.checked)} /> Show completed</label>
+          {all.some(t => t.Archived === "yes") && <label><input type="checkbox" checked={showArchived} onChange={e => setShowArchived(e.target.checked)} /> Show archived tasks</label>}
+        </div>
+        {visible.map(t => <div key={t.TaskID} style={{ display: "flex", alignItems: "center", gap: 10, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "11px 12px" }}>
+          <button aria-label={t.Status === "Done" ? "Reopen task" : "Complete task"} onClick={() => onToggleDone(t.TaskID)} style={{ ...projectBtn, padding: 5, background: "transparent", color: t.Status === "Done" ? "#16a34a" : "#64748b", border: "1px solid #cbd5e1", width: 29, height: 29, flexShrink: 0 }}>{t.Status === "Done" ? "✓" : ""}</button>
+          <button aria-label={starred[t.TaskID] ? "Unstar task" : "Star task"} onClick={() => onToggleStar(t.TaskID)} style={{ ...projectBtn, padding: 3, background: "transparent" }}><IconStar size={18} color={starred[t.TaskID] ? "#eab308" : "#94a3b8"} filled={!!starred[t.TaskID]} /></button>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <button onClick={() => onEditTask(t)} style={{ textAlign: "left", border: "none", background: "none", cursor: "pointer", padding: 0, color: "#1e293b", font: "inherit" }}>
+            <div style={{ fontSize: 14, fontWeight: 600, overflowWrap: "anywhere", textDecoration: t.Status === "Done" ? "line-through" : "none" }}>{t.Task}</div></button>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 5 }}><StatusBadge status={t.Status} /><PriorityDot priority={t.Priority} /><TimeBadge time={t["Time Estimate"]} short />{t["Due Date"] && <span style={{ fontSize: 12, color: t.Status !== "Done" && isOverdue(t["Due Date"]) ? "#dc2626" : "#64748b" }}>{toDisplay(t["Due Date"])}</span>}{t.Archived === "yes" && <span style={{ fontSize: 12, color: "#64748b" }}>Archived</span>}<TaskCategoryTags entries={taskCategoryEntries(records,t)} onCategory={onCategory} /><FocusQuick task={t}/></div>
+          </div>
+        </div>)}
+        {!visible.length && <div style={{ background: "#fff", borderRadius: 10, padding: 20, color: "#64748b", fontSize: 14 }}>{all.length ? "No tasks match these filters." : "No tasks yet. Add your first task when you're ready."}</div>}
+      </section>
+    </div>;
+  }
+  return <div style={{ display: "grid", gap: 14 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+      <h2 style={{ fontSize: 22, flex: 1 }}>Projects <span style={{ fontSize: 13, color: "#64748b", fontWeight: 500 }}>({rows.length})</span></h2>
+      <button onClick={onNew} style={projectPrimary}>+ New project</button>
+    </div>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      {lensOptions.map(([key,label,count]) => <button key={key} aria-pressed={lens === key} onClick={() => {setLens(key); if(key === "all") setStatus("Open");}} style={lens === key ? projectPrimary : projectBtn}>{label}{key !== "all" ? " ("+count+")" : ""}</button>)}
+    </div>
+    {lens === "focus" && <p style={{ color: "#64748b", fontSize: 13 }}>Star projects in All projects to choose what you're actively concentrating on. Task priority and stars stay independent.</p>}
+    {lens === "attention" && <p style={{ color: "#64748b", fontSize: 13 }}>Overdue project targets, overdue tasks, and active projects with no actionable tasks.</p>}
+    {showUnassigned && <button onClick={() => onSelect(UNASSIGNED)} style={{ ...projectBtn, background: "#fff", color: "#4338ca", border: "1px solid #e2e8f0", textAlign: "left", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "12px 14px" }}><span style={{ flex: 1 }}>Unassigned</span><span style={{ color: "#64748b", fontSize: 12 }}>{unassigned.remaining} open · {unassigned.done} completed</span><span aria-hidden="true">→</span></button>}
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      {lens === "all" && <label style={{ fontSize: 12, color: "#475569" }}>Status <select value={status} onChange={e => setStatus(e.target.value)} style={{ ...projectInput, width: "auto", padding: "7px 10px" }}>{["Open", "All", ...PROJECT_STATUSES, "Archived"].map(s => <option key={s}>{s}</option>)}</select></label>}
+      <label style={{ fontSize: 12, color: "#475569" }}>Sort by <select value={sort} onChange={e => setSort(e.target.value)} style={{ ...projectInput, width: "auto", padding: "7px 10px" }}><option value="priority">Priority</option><option value="name">Name</option><option value="date">Target date</option></select></label>
+    </div>
+    <div style={{ overflowX: "auto", border: "1px solid #e2e8f0", borderRadius: 13, background: "#fff" }}>
+      <table className="project-overview" style={{ width: "100%", minWidth: 610, borderCollapse: "collapse", fontSize: 13, textAlign: "left" }}>
+        <thead><tr style={{ background: "#f1f5f9", color: "#64748b" }}>{["Project", "Priority", "Status", "Target", "Progress", ...(lens === "focus" ? ["Next task"] : lens === "attention" ? ["Review"] : [])].map(h => <th key={h} style={{ padding: "10px 14px", whiteSpace: "nowrap" }}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map(p => <tr key={p.name} style={{ borderTop: "1px solid #e2e8f0" }}>
+          <td style={{ padding: "12px 14px" }}><div style={{ display: "flex", alignItems: "center", gap: 7 }}>
+            <button aria-label={p.focused ? "Remove "+p.name+" from focus" : "Add "+p.name+" to focus"} aria-pressed={!!p.focused} onClick={() => onFocus(p.name)} style={{ border: "none", background: "none", cursor: "pointer", padding: 3, display: "flex" }}><IconStar size={19} color={p.focused ? "#d97706" : "#94a3b8"} filled={!!p.focused} /></button>
+            <button onClick={() => onSelect(p.name)} style={{ border: "none", background: "none", font: "inherit", fontWeight: 700, color: "#4338ca", cursor: "pointer", textAlign: "left" }}>{p.name}</button></div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 5, marginLeft: 29 }}>{(p.categories.length ? p.categories : [CATEGORY_NONE]).map(c => <button key={c} onClick={() => onCategory(c)} style={{ ...projectBtn, padding: "3px 7px", fontSize: 11, fontWeight: 600, color: "#4338ca" }}>{c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}</div></td>
+          <td data-label="Priority" style={{ padding: "12px 14px" }}><PriorityDot priority={p.priority} />{!p.priority && "—"}</td>
+          <td data-label="Status" style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>{p.archived ? "Archived" : p.status}</td>
+          <td data-label="Target" style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>{p.targetDate ? toDisplay(p.targetDate) : "—"}</td>
+          <td data-label="Progress" style={{ padding: "12px 14px", minWidth: 105 }}><div style={{ fontSize: 12, color: "#475569" }}>{p.done}/{p.total} done{p.overdue > 0 && <span style={{ color: "#dc2626" }}> · {p.overdue} late</span>}</div><div style={{ height: 5, background: "#e2e8f0", borderRadius: 6, marginTop: 5 }}><div style={{ height: 5, background: "#6366f1", borderRadius: 6, width: (p.total ? 100*p.done/p.total : 0) + "%" }} /></div></td>
+          {lens === "focus" && <td data-label="Next task" style={{ padding: "12px 14px", minWidth: 135 }}>{p.next ? <button onClick={() => onEditTask(p.next)} style={{ border: "none", background: "none", color: "#4338ca", cursor: "pointer", font: "inherit", textAlign: "left" }}>{p.next.Task}</button> : <span style={{ color: "#64748b" }}>No actionable task</span>}</td>}
+          {lens === "attention" && <td data-label="Review" style={{ padding: "12px 14px", color: "#b45309", minWidth: 145 }}>{p.attention.join(" · ")}</td>}
+        </tr>)}</tbody>
+      </table>
+      {!rows.length && <p style={{ padding: 22, color: "#64748b", fontSize: 14 }}>No projects match these filters.</p>}
+    </div>
+  </div>;
+}
+
+/* ---- Focus and planning data (local calendar dates; not UTC day buckets) ---- */
+function localDay(d = new Date()) { return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function shiftDay(day,n) { const [y,m,d]=day.split("-").map(Number); const date=new Date(y,m-1,d); date.setDate(date.getDate()+n); return localDay(date); }
+function validDay(day) { return typeof day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(day) && shiftDay(day,0)===day; }
+function monday(day) { const [y,m,d]=day.split("-").map(Number); return shiftDay(day,-((new Date(y,m-1,d).getDay()+6)%7)); }
+function prettyDay(day) { const [y,m,d]=day.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); }
+function durationText(n) { const m=Math.max(0,Math.round(n||0)); return m>=60?Math.floor(m/60)+"h"+(m%60?" "+m%60+"m":""):m+"m"; }
+function planMinutes(t) { return [15,60,120,240][TIME_ORDER.indexOf(t["Time Estimate"])] ?? 0; }
+function boundedMinutes(n) { return Math.min(1440,Math.max(0,Math.round(Number(n)||0))); }
+function validStart(t) { return typeof t==="string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+function clockMinute(t) { if (!validStart(t)) return null; const [h,m]=t.split(":").map(Number); return h*60+m; }
+function displayClock(n) { if(n===null)return ""; const h=Math.floor(n/60)%24,m=n%60; return ((h+11)%12+1)+":"+String(m).padStart(2,"0")+(h>=12?" PM":" AM")+(n>=1440?" +1d":""); }
+function levelLabel(level) { return level==="must"?"★1 Must":"★2 Flex"; }
+const DEFAULT_ROUTINES = [];
+function cleanRoutine(r) { return {id:String(r.id),name:String(r.name||"Routine"),minutes:boundedMinutes(r.minutes),start:validStart(r.start)?r.start:"",level:r.level==="flex"?"flex":"must"}; }
+function liveSettings(prefs) {
+  const p=prefs||{};
+  const records=Array.isArray(p.projectRecords)?p.projectRecords.filter(r=>r && hasProject(r.name)).map(r=>({...PROJECT_DEFAULT,...r,categories:Array.isArray(r.categories)?r.categories.filter(c=>typeof c==="string"):[]})):[];
+  const routineTemplates=Array.isArray(p.routineTemplates)?p.routineTemplates.filter(r=>r && r.id && typeof r.name==="string").map(cleanRoutine):DEFAULT_ROUTINES;
+  const planningDays={};
+  for(const [date,v] of Object.entries(p.planningDays||{})) if(validDay(date)&&v&&Array.isArray(v.items)) {
+    planningDays[date]={budgetMinutes:v.budgetMinutes===null||v.budgetMinutes===undefined?null:boundedMinutes(v.budgetMinutes),items:v.items.filter(i=>i&&typeof i.id==="string"&&(i.kind==="routine"||typeof i.taskId==="string")).map(i=>({...i,kind:i.kind==="routine"?"routine":"task",level:i.level==="flex"?"flex":"must",start:validStart(i.start)?i.start:"",minutes:boundedMinutes(i.minutes)}))};
+  }
+  return {scratchpad:typeof p.scratchpad==="string"?p.scratchpad:"",starred:p.starred&&typeof p.starred==="object"?p.starred:{},projectRecords:records,planningDays,routineTemplates};
+}
+function normalizeImportedTasks(rows) {
+  const used=new Set(); let n=0;
+  rows.forEach(t=>{const num=parseInt(String(t.TaskID||"").replace("T-",""),10);if(Number.isFinite(num))n=Math.max(n,num);});
+  return normalizeTaskDates(rows.filter(t=>typeof t.Task==="string"&&t.Task.trim())).map(t=>{
+    let id=String(t.TaskID||"").trim();if(!id||used.has(id)||id.includes("/"))id="T-"+String(++n).padStart(3,"0");used.add(id);
+    return {...t,TaskID:id,Project:typeof t.Project==="string"?t.Project:"",Status:STATUSES.includes(t.Status)?t.Status:"Not Started",Priority:PRIORITIES.includes(t.Priority)?t.Priority:"","Focus Week":validDay(t["Focus Week"])?monday(t["Focus Week"]):"","Focus Level":["must","flex"].includes(t["Focus Level"])?t["Focus Level"]:""};
+  });
+}
+function routineItem(t) { return {id:"routine:"+t.id,kind:"routine",templateId:t.id,name:t.name,minutes:t.minutes,start:t.start,level:t.level,done:false}; }
+function dayPlan(days,date,templates) { return days[date]||{budgetMinutes:null,items:templates.map(routineItem)}; }
+function taskPlanItem(task,level) { return {id:"task:"+task.TaskID,kind:"task",taskId:task.TaskID,level,start:"",minutes:planMinutes(task)}; }
+function patchDay(days,date,templates,fn) { const before=dayPlan(days,date,templates);return {...days,[date]:fn(before)}; }
+const FocusContext=React.createContext(null);
+const focusChip=(level,week=false)=>({display:"inline-flex",alignItems:"center",borderRadius:6,fontSize:10,fontWeight:700,padding:"2px 5px",background:week?"#e0e7ff":level==="must"?"#fee2e2":"#fef3c7",color:week?"#4338ca":level==="must"?"#991b1b":"#92400e"});
+function FocusQuick({task}) {
+  const ctx=React.useContext(FocusContext);
+  if(!ctx||!task.TaskID||task.Archived==="yes"||task.Status==="Done") return null;
+  const today=localDay(),tomorrow=shiftDay(today,1),week=monday(today);
+  const w=task["Focus Week"],lvl=task["Focus Level"];
+  const daily=(date)=>ctx.planningDays[date]?.items?.find(i=>i.kind==="task"&&i.taskId===task.TaskID);
+  const d1=daily(today),d2=daily(tomorrow);
+  return <span className="focus-quick" onClick={e=>e.stopPropagation()} onDragStart={e=>{e.stopPropagation();e.preventDefault();}} style={{display:"inline-flex",alignItems:"center",flexWrap:"wrap",gap:4,verticalAlign:"middle"}}>
+    {w&&lvl&&<span title={"Week of "+w} style={focusChip(lvl,true)}>{lvl==="must"?"★1":"★2"} {w<week?"Carry week":w===week?"Week":prettyDay(w)}</span>}
+    {d1&&<span style={focusChip(d1.level)}>{d1.level==="must"?"★1":"★2"} Today</span>}
+    {d2&&<span style={focusChip(d2.level)}>{d2.level==="must"?"★1":"★2"} Tomorrow</span>}
+    <select aria-label={"Focus for "+task.Task} title="Assign focus without changing due date or priority" value="" onChange={e=>{
+      const value=e.target.value;
+      if(value==="week-must"||value==="week-flex")ctx.assignWeek(task.TaskID,week,value.slice(5));
+      if(value==="next-must"||value==="next-flex")ctx.assignWeek(task.TaskID,shiftDay(week,7),value.slice(5));
+      if(value==="today-must"||value==="today-flex")ctx.assignDay(task.TaskID,today,value.slice(6));
+      if(value==="tomorrow-must"||value==="tomorrow-flex")ctx.assignDay(task.TaskID,tomorrow,value.slice(9));
+      if(value==="clear-week")ctx.assignWeek(task.TaskID,"","");
+      if(value==="clear-today")ctx.removeDayItem(today,"task:"+task.TaskID);
+      if(value==="clear-tomorrow")ctx.removeDayItem(tomorrow,"task:"+task.TaskID);
+    }} style={{border:"1px solid #cbd5e1",background:"#fff",borderRadius:6,padding:"2px 4px",fontSize:11,color:"#475569",maxWidth:105,fontFamily:"inherit",cursor:"pointer"}}>
+      <option value="">Focus…</option><optgroup label="Daily"><option value="today-must">★1 Today (must)</option><option value="today-flex">★2 Today (flex)</option><option value="tomorrow-must">★1 Tomorrow (must)</option><option value="tomorrow-flex">★2 Tomorrow (flex)</option></optgroup><optgroup label="Weekly"><option value="week-must">★1 This week (must)</option><option value="week-flex">★2 This week (flex)</option><option value="next-must">★1 Next week (must)</option><option value="next-flex">★2 Next week (flex)</option></optgroup>{(w||d1||d2)&&<optgroup label="Remove">{w&&<option value="clear-week">Clear week</option>}{d1&&<option value="clear-today">Remove today</option>}{d2&&<option value="clear-tomorrow">Remove tomorrow</option>}</optgroup>}
+    </select>
+  </span>;
+}
+const planPanel={background:"#fff",border:"1px solid #e2e8f0",borderRadius:13,padding:12,minWidth:0};
+const planControl={border:"1px solid #cbd5e1",borderRadius:7,padding:"7px 8px",font:"inherit",fontSize:12,color:"#334155",background:"#fff",minWidth:0,maxWidth:"100%"};
+function PlanWorkspace({tasks,records,category,hideCompleted,setHideCompleted,date,setDate,mode,setMode,templates,setTemplates,days,updateDay,assignWeek,assignDay,removeDayItem,moveDayToWeek,carryDay,editTask,toggleDone}) {
+  const [showRoutines,setShowRoutines]=useState(false);
+  const [routineName,setRoutineName]=useState("");
+  const [routineMins,setRoutineMins]=useState(15);
+  const [search,setSearch]=useState("");
+  const [chooseTask,setChooseTask]=useState("");
+  const [drop,setDrop]=useState("");
+  const drag=useRef(null);
+  const today=localDay(),tomorrow=shiftDay(today,1),week=monday(date),weekEnd=shiftDay(week,6);
+  const current=dayPlan(days,date,templates),byId=new Map(tasks.map(t=>[t.TaskID,t]));
+  const active=t=>t&&t.Archived!=="yes"&&t.Status!=="Done";
+  const inFilter=t=>taskInCategory(records,t,category);
+  const weekTasks=tasks.filter(t=>t.Archived!=="yes"&&t["Focus Week"]===week&&["must","flex"].includes(t["Focus Level"])&&inFilter(t)&&(!hideCompleted||t.Status!=="Done"));
+  const planDates=id=>Object.entries(days).filter(([d,p])=>d>=week&&d<=weekEnd&&p.items.some(i=>i.kind==="task"&&i.taskId===id)).map(([d])=>d).sort();
+  const pastWeek=tasks.filter(t=>active(t)&&inFilter(t)&&validDay(t["Focus Week"])&&t["Focus Week"]<week&&["must","flex"].includes(t["Focus Level"]));
+  const items=current.items.filter(i=>i.kind==="routine"||(byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes"));
+  const completed=i=>i.kind==="routine"?!!i.done:byId.get(i.taskId)?.Status==="Done";
+  const shown=items.filter(i=>!hideCompleted||!completed(i));
+  const projectMins=items.filter(i=>i.kind==="task").reduce((n,i)=>n+i.minutes,0);
+  const mustMins=items.filter(i=>i.kind==="task"&&i.level==="must").reduce((n,i)=>n+i.minutes,0);
+  const routineTotalMins=items.filter(i=>i.kind==="routine").reduce((n,i)=>n+i.minutes,0);
+  const noEstimate=items.filter(i=>i.kind==="task"&&!i.minutes&&!completed(i)).length;
+  const budget=current.budgetMinutes,delta=budget===null?null:budget-projectMins;
+  const over=delta!==null&&delta<0;
+  const overlaps=new Set();
+  const timed=items.map(i=>({i,start:clockMinute(i.start)})).filter(x=>x.start!==null&&x.i.minutes>0);
+  timed.forEach((a,idx)=>timed.slice(idx+1).forEach(b=>{if(a.start<b.start+b.i.minutes&&b.start<a.start+a.i.minutes){overlaps.add(a.i.id);overlaps.add(b.i.id);}}));
+  const carry=new Map();
+  Object.entries(days).sort(([a],[b])=>b.localeCompare(a)).forEach(([d,p])=>{
+    if(d>=date)return;
+    p.items.forEach(i=>{if(i.kind==="task"&&active(byId.get(i.taskId))&&inFilter(byId.get(i.taskId))&&!items.some(x=>x.taskId===i.taskId)&&!carry.has(i.taskId)&&!Object.entries(days).some(([later,v])=>later>=date&&v.items.some(x=>x.taskId===i.taskId)))carry.set(i.taskId,{date:d,item:i});});
+  });
+  const candidates=tasks.filter(t=>active(t)&&inFilter(t)&&(!search||((t.Task||"")+" "+(t.Project||"")).toLowerCase().includes(search.toLowerCase())));
+  function patchItem(id,changes) {updateDay(date,p=>({...p,items:p.items.map(i=>i.id===id?{...i,...changes}:i)}));}
+  function reorder(id,other) {
+    if(id===other)return;
+    updateDay(date,p=>{const arr=[...p.items],idx=arr.findIndex(i=>i.id===id);if(idx<0)return p;const [item]=arr.splice(idx,1);const target=arr.findIndex(i=>i.id===other);if(target<0)return p;arr.splice(target,0,item);return {...p,items:arr};});
+  }
+  function step(id,n) {updateDay(date,p=>{const arr=[...p.items],i=arr.findIndex(x=>x.id===id),j=i+n;if(i<0||j<0||j>=arr.length)return p;[arr[i],arr[j]]=[arr[j],arr[i]];return {...p,items:arr};});}
+  function startDrag(e,payload){drag.current=payload;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",payload.taskId||payload.itemId||"plan-item");}
+  function finishDrag(){drag.current=null;setDrop("");}
+  function dragOver(e,id){if(drag.current){e.preventDefault();e.dataTransfer.dropEffect="move";setDrop(id);}}
+  function dropOn(e,target){
+    if(!drag.current)return;e.preventDefault();e.stopPropagation();const p=drag.current;finishDrag();
+    if(target==="day:must"||target==="day:flex"){
+      const level=target.split(":")[1];
+      if(p.kind==="row"){patchItem(p.itemId,{level});}
+      else if(p.kind==="carry"){carryDay(p.from,date,p.taskId,level);}
+      else if(p.taskId)assignDay(p.taskId,date,level);
+    }else if(target==="week:must"||target==="week:flex"){
+      const level=target.split(":")[1];
+      if(p.kind==="row"&&p.taskId)moveDayToWeek(date,p.taskId,week,level);
+      else if(p.taskId)assignWeek(p.taskId,week,level);
+    }else if(target.startsWith("row:")&&p.kind==="row")reorder(p.itemId,target.slice(4));
+  }
+  const dropProps=id=>({onDragOver:e=>dragOver(e,id),onDragLeave:e=>{if(!e.currentTarget.contains(e.relatedTarget))setDrop(prev=>prev===id?"":prev);},onDrop:e=>dropOn(e,id)});
+  const dropStyle=id=>drop===id?{background:"#eef2ff",borderColor:"#818cf8"}:{};
+  function weeklyCard(t){
+    const dates=planDates(t.TaskID);
+    return <div key={t.TaskID} draggable onDragStart={e=>startDrag(e,{kind:"task",taskId:t.TaskID})} onDragEnd={finishDrag} className="plan-task-card" style={{...planPanel,padding:9,display:"grid",gap:5,opacity:t.Status==="Done"?.55:1}}>
+      <button onClick={()=>editTask(t)} style={{border:0,background:"none",textAlign:"left",font:"inherit",fontWeight:650,color:"#1e293b",padding:0,cursor:"pointer",overflowWrap:"anywhere"}}>{t.Task}</button>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:5,fontSize:11,color:"#64748b"}}><span>{projectBucketLabel(projectBucket(t))} · {planMinutes(t)?durationText(planMinutes(t)):"No estimate"}</span><PriorityDot priority={t.Priority}/></div>
+      {!!dates.length&&<span style={{fontSize:11,color:"#4338ca"}}>Planned: {dates.map(prettyDay).join(", ")}</span>}
+      {active(t)&&<select aria-label={"Plan "+t.Task} value="" onChange={e=>{const v=e.target.value;if(v==="must"||v==="flex")assignDay(t.TaskID,date,v);if(v==="wm"||v==="wf")assignWeek(t.TaskID,week,v==="wm"?"must":"flex");if(v==="clear")assignWeek(t.TaskID,"","");}} style={planControl}><option value="">Move / assign…</option><option value="must">★1 {prettyDay(date)}</option><option value="flex">★2 {prettyDay(date)}+</option><option value="wm">★1 Week</option><option value="wf">★2 Week+</option><option value="clear">Remove weekly focus</option></select>}
+    </div>;
+  }
+  function lane(level,full){
+    const list=weekTasks.filter(t=>t["Focus Level"]===level&&(full||!planDates(t.TaskID).length));
+    const target="week:"+level;
+    return <div {...dropProps(target)} style={{...planPanel,background:"#f8fafc",display:"grid",gap:7,alignContent:"start",...dropStyle(target)}}><div style={{display:"flex",justifyContent:"space-between",gap:6,fontSize:12,fontWeight:700,color:level==="must"?"#4338ca":"#92400e"}}>{level==="must"?"★1 Must this week":"★2 This week or next"}<span>{list.length}</span></div>{list.map(weeklyCard)}{!list.length&&<div style={{fontSize:12,color:"#94a3b8",padding:"8px 0"}}>Drop tasks here</div>}</div>;
+  }
+  function addRoutine(){
+    const n=routineName.trim();if(!n)return;
+    setTemplates(prev=>[...prev,{id:"r-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:n,minutes:boundedMinutes(routineMins),start:"",level:"must"}]);setRoutineName("");setRoutineMins(15);
+  }
+  return <div className="plan-workspace" style={{display:"grid",gap:12}}>
+    <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+      <h2 style={{fontSize:22,margin:0,flex:1}}>Focus &amp; Plan</h2>
+      <div style={{display:"flex",gap:3,background:"#eef2f7",padding:3,borderRadius:9}}>{[["daily","Daily review"],["weekly","Weekly review"]].map(([v,l])=><button key={v} onClick={()=>setMode(v)} aria-pressed={mode===v} style={{...(mode===v?projectPrimary:projectBtn),padding:"7px 10px",fontSize:12}}>{l}</button>)}</div>
+      <button style={projectBtn} aria-pressed={hideCompleted} onClick={()=>setHideCompleted(!hideCompleted)}>{hideCompleted?"Show completed tasks":"Hide completed tasks"}</button>
+    </div>
+    <div style={{...planPanel,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+      <button style={projectBtn} onClick={()=>setDate(today)}>Today</button><button style={projectBtn} onClick={()=>setDate(tomorrow)}>Tomorrow</button>
+      <button style={projectBtn} aria-label="Previous planning period" onClick={()=>setDate(shiftDay(date,mode==="weekly"?-7:-1))}>←</button>
+      <input type="date" aria-label="Planning date" value={date} onChange={e=>{if(validDay(e.target.value))setDate(e.target.value);}} style={planControl}/>
+      <button style={projectBtn} aria-label="Next planning period" onClick={()=>setDate(shiftDay(date,mode==="weekly"?7:1))}>→</button>
+      <span style={{fontSize:12,fontWeight:650,color:"#475569"}}>{mode==="weekly"?prettyDay(week)+" – "+prettyDay(weekEnd):prettyDay(date)}</span>
+    </div>
+    {category&&<div style={{fontSize:12,color:"#64748b"}}>Category filter applies to available tasks and weekly commitments. Your daily plan always shows all scheduled work.</div>}
+    <div style={{...planPanel,display:"flex",alignItems:"center",flexWrap:"wrap",gap:7}}>
+      <input aria-label="Search planning tasks" placeholder="Find a task…" value={search} onChange={e=>setSearch(e.target.value)} style={{...planControl,flex:"1 1 110px"}}/>
+      <select aria-label="Choose planning task" value={chooseTask} onChange={e=>setChooseTask(e.target.value)} style={{...planControl,flex:"2 1 170px"}}><option value="">Select task</option>{candidates.map(t=><option key={t.TaskID} value={t.TaskID}>{t.Task} · {projectBucketLabel(projectBucket(t))}</option>)}</select>
+      <button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignWeek(chooseTask,week,"must")}>★1 Week</button><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignWeek(chooseTask,week,"flex")}>★2 Week+</button>
+      {mode==="daily"&&<><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignDay(chooseTask,date,"must")}>★1 Day</button><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignDay(chooseTask,date,"flex")}>★2 Day+</button></>}
+    </div>
+    {mode==="weekly"?<><div className="plan-week-grid">{lane("must",true)}{lane("flex",true)}</div>{!!pastWeek.length&&<section style={planPanel}><h3 style={{fontSize:15,marginBottom:8}}>Unfinished earlier weeks</h3><div className="plan-week-grid">{pastWeek.map(t=><div key={t.TaskID}><span style={{fontSize:11,color:"#b45309"}}>Week of {prettyDay(t["Focus Week"])}</span>{weeklyCard(t)}</div>)}</div></section>}</>:<div className="plan-daily-grid">
+      <section style={{...planPanel,display:"grid",gap:9,alignContent:"start"}}><h3 style={{fontSize:16}}>Weekly commitments</h3><div style={{fontSize:12,color:"#64748b"}}>Unscheduled this week · {prettyDay(week)} – {prettyDay(weekEnd)}</div>{lane("must",false)}{lane("flex",false)}
+        {!!carry.size&&<div style={{...planPanel,background:"#fffbeb",borderColor:"#fde68a",display:"grid",gap:7}}><h4 style={{fontSize:13,color:"#92400e"}}>Unfinished earlier plans</h4>{[...carry.entries()].map(([id,c])=><div key={id} draggable onDragStart={e=>startDrag(e,{kind:"carry",taskId:id,from:c.date})} onDragEnd={finishDrag} style={{...planPanel,padding:8,fontSize:12,display:"grid",gap:5}}><strong>{byId.get(id).Task}</strong><span style={{color:"#64748b"}}>{prettyDay(c.date)} · {durationText(c.item.minutes)}</span><button style={{...projectBtn,padding:"5px 7px",fontSize:11}} onClick={()=>carryDay(c.date,date,id,c.item.level)}>Carry to {prettyDay(date)}</button></div>)}</div>}
+      </section>
+      <section style={{...planPanel,display:"grid",gap:10,alignContent:"start"}}>
+        <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}><h3 style={{fontSize:18,flex:1}}>Plan my day · {prettyDay(date)}</h3><button style={projectBtn} onClick={()=>setShowRoutines(v=>!v)}>Daily defaults</button></div>
+        <div style={{...planPanel,background:"#f8fafc",display:"grid",gap:6}}>
+          <label style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap",fontSize:13,fontWeight:650}}>Available project time <input aria-label="Available project hours" type="number" min="0" max="24" step=".25" placeholder="Hours" value={budget===null?"":budget/60} onChange={e=>updateDay(date,p=>({...p,budgetMinutes:e.target.value===""?null:boundedMinutes(Number(e.target.value)*60)}))} style={{...planControl,width:78}}/> hrs</label>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap",fontSize:13,fontWeight:700}}><span>{durationText(projectMins)} planned</span><span style={{color:over?"#b45309":"#166534"}}>{delta===null?"Set available time":over?durationText(-delta)+" over capacity":durationText(delta)+" available"}</span></div>
+          {budget!==null&&<div style={{height:8,background:"#e2e8f0",borderRadius:6,overflow:"hidden"}}><div style={{height:"100%",borderRadius:6,width:Math.min(100,budget?projectMins/budget*100:projectMins?100:0)+"%",background:over?"#f59e0b":"#6366f1"}}/></div>}
+          <div style={{fontSize:11,color:"#64748b"}}>Must-do project work: {durationText(mustMins)} · Routines: {durationText(routineTotalMins)} separately. Completed work remains in the total.</div>
+          {!!noEstimate&&<span style={{fontSize:11,color:"#92400e"}}>{noEstimate} planned task(s) have no duration yet.</span>}
+          {over&&<span style={{fontSize:12,color:"#92400e"}}>Overplanned is okay. Add or schedule work as needed.</span>}
+        </div>
+        {showRoutines&&<div style={{...planPanel,display:"grid",gap:8}}><strong style={{fontSize:13}}>Daily routine templates</strong><p style={{fontSize:11,color:"#64748b"}}>Defaults appear in new day plans. Editing templates won't change existing days. Routines can be reordered, timed and completed separately.</p>
+          {templates.map(t=><div key={t.id} style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}><input aria-label="Routine name" value={t.name} onChange={e=>setTemplates(prev=>prev.map(r=>r.id===t.id?{...r,name:e.target.value}:r))} style={{...planControl,flex:1}}/><input aria-label={"Duration for "+t.name} type="number" min="0" max="1440" value={t.minutes} onChange={e=>setTemplates(prev=>prev.map(r=>r.id===t.id?{...r,minutes:boundedMinutes(e.target.value)}:r))} style={{...planControl,width:65}}/><span style={{fontSize:11}}>min</span><button style={projectBtn} onClick={()=>setTemplates(prev=>prev.filter(r=>r.id!==t.id))}>Remove</button></div>)}
+          <div style={{display:"flex",flexWrap:"wrap",gap:6}}><input aria-label="New daily routine" placeholder="e.g. End-of-day review" value={routineName} onChange={e=>setRoutineName(e.target.value)} style={{...planControl,flex:1}}/><input aria-label="New routine minutes" type="number" min="0" max="1440" value={routineMins} onChange={e=>setRoutineMins(e.target.value)} style={{...planControl,width:65}}/><button style={projectBtn} onClick={addRoutine} disabled={!routineName.trim()}>Add default</button></div>
+          <button style={projectBtn} onClick={()=>updateDay(date,p=>({...p,items:[...p.items,...templates.filter(t=>!p.items.some(i=>i.id==="routine:"+t.id)).map(routineItem)]}))}>Add missing defaults to this day</button>
+        </div>}
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{["must","flex"].map(level=><div key={level} {...dropProps("day:"+level)} style={{border:"1.5px dashed #cbd5e1",borderRadius:9,padding:10,background:level==="must"?"#fef2f2":"#fffbeb",textAlign:"center",fontSize:12,fontWeight:700,color:level==="must"?"#991b1b":"#92400e",...dropStyle("day:"+level)}}>{level==="must"?"★1 Must do":"★2 Can flex"}<div style={{fontSize:10,fontWeight:400}}>Drop tasks here</div></div>)}</div>
+        <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}><span style={{fontSize:12,color:"#64748b",flex:1}}>Working order · optional start times</span><button style={{...projectBtn,fontSize:11,padding:"5px 8px"}} onClick={()=>updateDay(date,p=>({...p,items:[...p.items].sort((a,b)=>(clockMinute(a.start)??9999)-(clockMinute(b.start)??9999))}))}>Sort by start time</button></div>
+        {!!overlaps.size&&<p style={{fontSize:12,color:"#b45309"}}>Some scheduled blocks overlap. You can still save this plan.</p>}
+        {shown.map(i=>{
+          const task=i.kind==="task"?byId.get(i.taskId):null,title=task?task.Task:i.name,done=completed(i),start=clockMinute(i.start),end=start===null?null:start+i.minutes;
+          const idx=current.items.findIndex(x=>x.id===i.id);
+          return <div key={i.id} draggable onDragStart={e=>startDrag(e,{kind:"row",itemId:i.id,taskId:i.taskId})} onDragEnd={finishDrag} {...dropProps("row:"+i.id)} style={{...planPanel,padding:9,display:"grid",gap:7,borderColor:overlaps.has(i.id)?"#fbbf24":"#e2e8f0",opacity:done?.65:1,...dropStyle("row:"+i.id)}}>
+            <div style={{display:"flex",alignItems:"flex-start",gap:7}}><span title="Drag to reorder" style={{color:"#94a3b8",cursor:"grab",flexShrink:0}}>⋮⋮</span><input aria-label={"Complete "+title} type="checkbox" checked={done} onChange={()=>task?toggleDone(task.TaskID):patchItem(i.id,{done:!done})} style={{marginTop:3,accentColor:"#4f46e5",flexShrink:0}}/>
+              <div style={{flex:1,minWidth:0}}>{task?<button style={{border:"none",background:"none",font:"inherit",fontWeight:650,cursor:"pointer",textAlign:"left",padding:0,color:"#1e293b",overflowWrap:"anywhere"}} onClick={()=>editTask(task)}>{title}</button>:<strong style={{overflowWrap:"anywhere"}}>{title}</strong>}<div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center",fontSize:11,color:"#64748b",marginTop:3}}>{task?projectBucketLabel(projectBucket(task)):"Daily routine"}<span style={focusChip(i.level)}>{levelLabel(i.level)}</span>{task&&task["Focus Week"]&&<span style={focusChip(task["Focus Level"],true)}>{levelLabel(task["Focus Level"])} week</span>}</div></div>
+              <div style={{display:"flex",gap:2}}><button style={{...projectBtn,padding:"3px 6px"}} aria-label={"Move "+title+" up"} disabled={idx===0} onClick={()=>step(i.id,-1)}>↑</button><button style={{...projectBtn,padding:"3px 6px"}} aria-label={"Move "+title+" down"} disabled={idx===current.items.length-1} onClick={()=>step(i.id,1)}>↓</button></div>
+            </div>
+            <div className="plan-time-inputs" onDragStart={e=>{e.stopPropagation();e.preventDefault();}} style={{display:"flex",gap:7,flexWrap:"wrap",alignItems:"center",fontSize:11,color:"#64748b"}}>
+              <label>Start <input type="time" aria-label={"Start time for "+title} value={i.start} onChange={e=>patchItem(i.id,{start:e.target.value})} style={planControl}/></label>
+              <label>Minutes <input type="number" aria-label={"Planned minutes for "+title} min="0" max="1440" step="5" value={i.minutes} onChange={e=>patchItem(i.id,{minutes:boundedMinutes(e.target.value)})} style={{...planControl,width:67}}/></label>
+              {end!==null&&i.minutes>0&&<span>Ends {displayClock(end)}</span>}
+              {i.start&&<button style={{...projectBtn,padding:"3px 5px",fontSize:10}} onClick={()=>patchItem(i.id,{start:""})}>Clear time</button>}
+              {overlaps.has(i.id)&&<span style={{color:"#92400e",fontWeight:650}}>Overlap</span>}
+            </div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}><select aria-label={"Daily commitment for "+title} value={i.level} onChange={e=>patchItem(i.id,{level:e.target.value})} style={{...planControl,padding:"4px 6px"}}><option value="must">★1 Must do</option><option value="flex">★2 Can flex</option></select>
+              {task&&<select aria-label={"Move planned "+title} value="" onChange={e=>{if(e.target.value==="must"||e.target.value==="flex")moveDayToWeek(date,task.TaskID,week,e.target.value);if(e.target.value==="next")carryDay(date,shiftDay(date,1),task.TaskID,i.level);}} style={{...planControl,padding:"4px 6px"}}><option value="">Move…</option><option value="must">★1 Back to week</option><option value="flex">★2 Back to week</option><option value="next">Next day</option></select>}
+              <button style={{...projectBtn,padding:"4px 6px",fontSize:11,color:"#64748b",background:"#f1f5f9",marginLeft:"auto"}} onClick={()=>removeDayItem(date,i.id)}>Remove from day</button></div>
+          </div>;
+        })}
+        {!shown.length&&<div style={{padding:16,textAlign:"center",color:"#64748b",fontSize:13}}>No visible items. Drag a weekly task into the day or add a daily default.</div>}
+      </section>
+    </div>}
+  </div>;
+}
+
 function TaskManager({ user }) {
   const uid = user.uid;
   const [tasks, setTasks] = useState([]);
   const [view, setView] = useState("list");
   const [projectFilter, setProjectFilter] = useState("All");
   const [boardLayout, setBoardLayout] = useState(() => {
-    try { return localStorage.getItem("taskmanager-board-layout:" + uid) === "projects" ? "projects" : "status"; } catch (e) { return "status"; }
+    try { return localStorage.getItem("taskmanager-manage-board-layout:" + uid) === "projects" ? "projects" : "status"; } catch (e) { return "status"; }
   });
   const [projectBoardSelection, setProjectBoardSelection] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("taskmanager-project-board:" + uid));
+      const saved = JSON.parse(localStorage.getItem("taskmanager-manage-project-board:" + uid));
       return Array.isArray(saved) ? [...new Set(saved.filter(p => typeof p === "string"))].slice(0,4) : null;
     } catch (e) { return null; }
   });
@@ -549,8 +1068,20 @@ function TaskManager({ user }) {
   const [lastProjectMove, setLastProjectMove] = useState(null);
   function chooseBoardLayout(layout) {
     setBoardLayout(layout); setExpandedProject(null); setLastProjectMove(null); finishBoardDrag();
-    try { localStorage.setItem("taskmanager-board-layout:" + uid,layout); } catch (e) {}
+    try { localStorage.setItem("taskmanager-manage-board-layout:" + uid,layout); } catch (e) {}
   }
+  const [projectRecords, setProjectRecords] = useState([]);
+  const [category, setCategory] = useState(CATEGORY_ALL);
+  const [selectedProject, setSelectedProject] = useState("");
+  const [newProjectOpen, setNewProjectOpen] = useState(false);
+  const [syncError, setSyncError] = useState("");
+  const [syncing, setSyncing] = useState(false);
+  const [syncRetry, setSyncRetry] = useState(0);
+  const [pwModal, setPwModal] = useState(false);
+  const [planningDays, setPlanningDays] = useState({});
+  const [routineTemplates, setRoutineTemplates] = useState([]);
+  const [planDate, setPlanDate] = useState(() => localDay());
+  const [planMode, setPlanMode] = useState("daily");
   const [modal, setModal] = useState(null);
   const [confirmImportData, setConfirmImportData] = useState(null);
   const [rawImport, setRawImport] = useState(null);
@@ -560,13 +1091,13 @@ function TaskManager({ user }) {
   const [collapsed, setCollapsed] = useState({ "unestimated": true, "Quick (< 15 min)": true, "Short (< 1 hr)": true, "Medium (1-2 hrs)": true, "Long (2-4 hrs)": true });
   const [focusSort, setFocusSort] = useState("priority");
   const [focusLayout, setFocusLayout] = useState(() => {
-    try { return localStorage.getItem("taskmanager-focus-layout:" + uid) === "board" ? "board" : "list"; } catch (e) { return "list"; }
+    try { return localStorage.getItem("taskmanager-manage-focus-layout:" + uid) === "board" ? "board" : "list"; } catch (e) { return "list"; }
   });
   // null = overview, "" = Unestimated, other values = existing time bucket.
   const [expandedTimeBucket, setExpandedTimeBucket] = useState(null);
   function chooseFocusLayout(layout) {
     setFocusLayout(layout); setExpandedTimeBucket(null); finishBoardDrag();
-    try { localStorage.setItem("taskmanager-focus-layout:" + uid, layout); } catch (e) {}
+    try { localStorage.setItem("taskmanager-manage-focus-layout:" + uid, layout); } catch (e) {}
   }
   const [upcomingSort, setUpcomingSort] = useState("priority");
   const [upcomingCollapsed, setUpcomingCollapsed] = useState({ "overdue": false, "todayTomorrow": false, "thisWeek": true, "nextFewWeeks": true, "later": true, "noDate": true });
@@ -582,78 +1113,117 @@ function TaskManager({ user }) {
   const [dropStatus, setDropStatus] = useState(null);
   const dragTaskRef = useRef(null);
   const [bulkShift, setBulkShift] = useState("");
-  const [pwModal, setPwModal] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState("");
   const [loadError, setLoadError] = useState(null);
   const fileRef = useRef(null);
-  const baselineRef = useRef({}); // { TaskID: json } — last state known to be in Firestore
+  const baselineRef = useRef(new Map());
+  const settingsBaselineRef = useRef(null);
   const syncQueueRef = useRef(Promise.resolve());
-
-  // Load everything for this user once, on sign-in.
+  const pendingSyncRef = useRef(0);
+  const syncFailedRef = useRef(false);
+  // Never import the project test copy: the live Firebase tasks are authoritative.
   useEffect(() => {
     let cancelled = false;
-    setLoaded(false); setLoadError(null);
     (async () => {
       try {
-        const [fireTasks, prefs] = await Promise.all([loadTasks(uid), loadPrefs(uid)]);
+        const [fireTasks, prefs] = await Promise.all([loadTasks(uid),loadPrefs(uid)]);
         if (cancelled) return;
-
-        let initialTasks = fireTasks;
-        let initialNote = prefs && typeof prefs.scratchpad === "string" ? prefs.scratchpad : "";
-        let initialStar = prefs && prefs.starred ? prefs.starred : {};
-
-        // One-time migration from the old localStorage build on this browser.
-        const noRemoteYet = fireTasks.length === 0 && !prefs;
-        if (noRemoteYet && !localStorage.getItem(MIGRATED_FLAG)) {
-          const legacy = readLegacyLocal();
-          if (legacy.tasks && legacy.tasks.length) {
-            initialTasks = legacy.tasks;
-            initialNote = legacy.note || initialNote;
-            initialStar = legacy.starred || initialStar;
-          }
-        }
-        try { localStorage.setItem(MIGRATED_FLAG, "1"); } catch (e) {}
-
-        // Baseline reflects what Firestore actually holds, so any migrated tasks
-        // get written up on the first sync below.
-        const base = {};
-        fireTasks.forEach(t => { base[t.TaskID] = JSON.stringify(t); });
-        baselineRef.current = base;
-
-        setTasks(initialTasks);
-        setNoteText(initialNote);
-        setStarred(initialStar);
+        const settings = liveSettings(prefs);
+        baselineRef.current = taskBaseline(fireTasks);
+        settingsBaselineRef.current = settings;
+        setTasks(fireTasks); setNoteText(settings.scratchpad); setStarred(settings.starred);
+        setProjectRecords(settings.projectRecords); setPlanningDays(settings.planningDays); setRoutineTemplates(settings.routineTemplates);
         setLoaded(true);
-      } catch (e) {
-        console.error("Load failed", e);
-        if (!cancelled) { setLoadError("Couldn't load your tasks. Check your connection and reload."); setLoaded(true); }
-      }
+      } catch(e) { console.error(e); if (!cancelled) { setLoadError("Couldn't load your tasks. Check your connection and reload."); setLoaded(true); } }
     })();
     return () => { cancelled = true; };
   }, [uid]);
-
-  // Push task changes to Firestore (diffed, only what changed).
   useEffect(() => {
-    if (!loaded) return;
-    // Apply successive board moves in order, using the last committed baseline.
-    syncQueueRef.current = syncQueueRef.current
-      .then(() => syncTasks(uid, tasks, baselineRef.current))
-      .then(next => { baselineRef.current = next; })
-      .catch(e => console.error("Task sync failed", e));
-  }, [tasks, loaded, uid]);
-
-  // Push scratchpad + starred to Firestore (debounced so typing doesn't hammer it).
+    if (!loaded || loadError || !settingsBaselineRef.current) return;
+    const settings = {scratchpad:noteText,starred,projectRecords,planningDays,routineTemplates};
+    const savedTasks = baselineRef.current;
+    if (!pendingSyncRef.current && !syncFailedRef.current && tasks.length === savedTasks.size && tasks.every(t => equalJSON(t,savedTasks.get(t.TaskID))) && equalJSON(settings,settingsBaselineRef.current)) return;
+    pendingSyncRef.current++; setSyncing(true);
+    syncQueueRef.current = syncQueueRef.current.then(async () => {
+      if (auth.currentUser && auth.currentUser.uid !== uid) return;
+      try {
+        baselineRef.current = await writeTaskChanges(uid,tasks,baselineRef.current);
+        settingsBaselineRef.current = await writeSettingsChanges(uid,settings,settingsBaselineRef.current);
+        syncFailedRef.current = false; setSyncError("");
+      } catch(e) { console.error("Sync failed",e); syncFailedRef.current = true; setSyncError("Some changes have not synced. Keep this page open and retry."); }
+    }).finally(() => { pendingSyncRef.current--; if (!pendingSyncRef.current) setSyncing(false); });
+  },[tasks,noteText,starred,projectRecords,planningDays,routineTemplates,loaded,loadError,uid,syncRetry]);
   useEffect(() => {
-    if (!loaded) return;
-    const h = setTimeout(() => {
-      savePrefs(uid, noteText, starred).catch(e => console.error("Prefs save failed", e));
-    }, 600);
-    return () => clearTimeout(h);
-  }, [noteText, starred, loaded, uid]);
-
-  const projects = useMemo(() => [...new Set(tasks.map(t => t.Project).filter(Boolean))].sort(), [tasks]);
-  const activeProjects = useMemo(() => projects.filter(p => tasks.some(t => t.Project === p && t.Archived !== "yes")), [projects, tasks]);
+    const warn = e => { if (pendingSyncRef.current || syncFailedRef.current) { e.preventDefault(); e.returnValue = ""; } };
+    window.addEventListener("beforeunload",warn);
+    return () => window.removeEventListener("beforeunload",warn);
+  },[]);
+  function updateDay(date,fn) {
+    if(!validDay(date))return;
+    setPlanningDays(prev=>patchDay(prev,date,routineTemplates,fn));
+  }
+  function assignWeek(id,week,level) {
+    if(level && (!validDay(week)||!["must","flex"].includes(level)))return;
+    setTasks(prev=>prev.map(t=>t.TaskID===id&&t.Archived!=="yes"?{...t,"Focus Week":level?monday(week):"","Focus Level":level}:t));
+  }
+  function assignDay(id,date,level) {
+    const task=tasks.find(t=>t.TaskID===id);
+    if(!task||task.Archived==="yes"||task.Status==="Done"||!["must","flex"].includes(level))return;
+    updateDay(date,p=>{
+      const existing=p.items.find(i=>i.kind==="task"&&i.taskId===id);
+      return {...p,items:existing?p.items.map(i=>i.id===existing.id?{...i,level}:i):[...p.items,taskPlanItem(task,level)]};
+    });
+  }
+  function removeDayItem(date,id){updateDay(date,p=>({...p,items:p.items.filter(i=>i.id!==id)}));}
+  function moveDayToWeek(date,id,week,level){assignWeek(id,week,level);removeDayItem(date,"task:"+id);}
+  function carryDay(from,to,id,level){
+    if(!validDay(from)||!validDay(to)||from===to)return;
+    const task=tasks.find(t=>t.TaskID===id&&t.Archived!=="yes"&&t.Status!=="Done");if(!task)return;
+    setPlanningDays(prev=>{
+      const old=dayPlan(prev,from,routineTemplates),item=old.items.find(i=>i.kind==="task"&&i.taskId===id);
+      if(!item)return prev;
+      const target=dayPlan(prev,to,routineTemplates);
+      const moved={...item,start:"",level:level==="flex"?"flex":"must"};
+      return {...prev,[from]:{...old,items:old.items.filter(i=>i.id!==item.id)},[to]:{...target,items:target.items.some(i=>i.taskId===id)?target.items.map(i=>i.taskId===id?{...i,level:moved.level}:i):[...target.items,moved]}};
+    });
+  }
+  function saveProject(record, previousName = null) {
+    const oldName = previousName === null ? record.name : previousName;
+    const newName = record.name;
+    const renaming = previousName !== null && oldName !== newName;
+    // Rename the project and all its tasks in the same React event. Task-specific
+    // keywords, IDs, completion/archival flags and every other task field are unchanged.
+    setProjectRecords(prev => [...prev.filter(p => p.name !== oldName && p.name !== newName), { ...record, focused: !!projectInfo(prev, oldName).focused }]);
+    if (renaming) {
+      setTasks(prev => prev.map(t => t.Project === oldName ? { ...t, Project: newName } : t));
+      setProjectFilter(prev => prev !== "All" && prev === oldName ? newName : prev);
+      setProjectBoardSelection(prev => prev === null ? null : [...new Set(prev.map(p => p === oldName ? newName : p))]);
+      setExpandedProject(prev => prev === oldName ? newName : prev);
+      setHiddenProjects(prev => {
+        if (!Object.prototype.hasOwnProperty.call(prev, oldName)) return prev;
+        const next = { ...prev };
+        delete next[oldName];
+        return { ...next, [newName]: prev[oldName] };
+      });
+      setLastProjectMove(prev => prev ? { ...prev, from: prev.from === oldName ? newName : prev.from, to: prev.to === oldName ? newName : prev.to } : prev);
+    }
+    setNewProjectOpen(false); setSelectedProject(newName);
+  }
+  function toggleProjectFocus(name) {
+    if (name === UNASSIGNED) return;
+    setProjectRecords(prev => [...prev.filter(p => p.name !== name), { ...projectInfo(prev,name), focused: !projectInfo(prev,name).focused }]);
+  }
+  const projects = useMemo(() => [...new Set([...tasks.map(t => t.Project), ...projectRecords.map(p => p.name)].filter(n => hasProject(n) && n !== UNASSIGNED))].sort(), [tasks, projectRecords]);
+  const activeProjects = useMemo(() => projects.filter(p => !projectCounts(tasks,p).archived), [projects, tasks]);
+  const categories = useMemo(() => {
+    const tags = new Map();
+    projectRecords.forEach(p => p.categories.forEach(c => { if (!tags.has(c.toLowerCase())) tags.set(c.toLowerCase(), c); }));
+    tasks.forEach(t => taskOwnCategories(t).forEach(c => { if (!tags.has(c.toLowerCase())) tags.set(c.toLowerCase(), c); }));
+    return [...tags.values()].sort((a,b) => a.localeCompare(b));
+  }, [projectRecords, tasks]);
+  useEffect(() => { if (category && category !== CATEGORY_NONE && !categories.some(c => c.toLowerCase() === category.toLowerCase())) setCategory(CATEGORY_ALL); }, [categories, category]);
+  function changeCategory(value) { setCategory(categories.find(c => value && c.toLowerCase() === value.toLowerCase()) || value); setProjectFilter("All"); setSelectedProject(""); setSelectedIds({}); }
   const archivedProjects = useMemo(() => projects.filter(p => tasks.filter(t => t.Project === p).length > 0 && tasks.filter(t => t.Project === p).every(t => t.Archived === "yes")), [projects, tasks]);
   const isArchivedProject = useMemo(() => { var m = {}; archivedProjects.forEach(p => m[p] = true); return m; }, [archivedProjects]);
 
@@ -667,7 +1237,7 @@ function TaskManager({ user }) {
       const preferred = [...(projectFilter !== "All" && activeProjects.includes(projectFilter) ? [projectFilter] : []), ...activeProjects, ...(tasks.some(t => !projectBucket(t) && t.Archived !== "yes") ? [""] : [])];
       setProjectBoardSelection([...new Set(preferred)].slice(0,4));
     } else {
-      try { localStorage.setItem("taskmanager-project-board:" + uid, JSON.stringify(projectBoardSelection)); } catch (e) {}
+      try { localStorage.setItem("taskmanager-manage-project-board:" + uid, JSON.stringify(projectBoardSelection)); } catch (e) {}
     }
   }, [loaded, loadError, projectBoardSelection, uid]);
   function addProjectColumn(name) {
@@ -687,10 +1257,17 @@ function TaskManager({ user }) {
     } else if (isArchivedProject[projectFilter]) {
       f = tasks.filter(t => t.Project === projectFilter);
     } else {
-      f = tasks.filter(t => t.Project === projectFilter && t.Archived !== "yes");
+      f = tasks.filter(t => matchesProject(t, projectFilter) && t.Archived !== "yes");
     }
+    f = f.filter(t => taskInCategory(projectRecords, t, category));
     if (view === "list" && sortCol) {
       f = [...f].sort((a, b) => {
+        if (sortCol === "Priority") {
+          const rank = { High: 0, Medium: 1, Low: 2, "": 3 };
+          const av = rank[a.Priority] ?? 3, bv = rank[b.Priority] ?? 3;
+          if (av === 3 || bv === 3) return av - bv;
+          return sortDir === "asc" ? av - bv : bv - av;
+        }
         const av = (a[sortCol] || "").toLowerCase(), bv = (b[sortCol] || "").toLowerCase();
         if (av < bv) return sortDir === "asc" ? -1 : 1;
         if (av > bv) return sortDir === "asc" ? 1 : -1;
@@ -698,7 +1275,7 @@ function TaskManager({ user }) {
       });
     }
     return f;
-  }, [tasks, projectFilter, sortCol, sortDir, view, isArchivedProject, hiddenProjects, isProjectBoard, projectBoardSelection, archivedProjects]);
+  }, [tasks, projectFilter, sortCol, sortDir, view, isArchivedProject, hiddenProjects, projectRecords, category, isProjectBoard, projectBoardSelection]);
 
   const activeTasks = useMemo(() => filtered.filter(t => t.Status !== "Done"), [filtered]);
   const stats = useMemo(() => {
@@ -773,7 +1350,7 @@ function TaskManager({ user }) {
         var parsed = parseCSV(text);
         if (parsed.length) {
           if (tasks.length > 0) setConfirmImportData(parsed);
-          else { setTasks(normalizeTaskDates(parsed)); setProjectFilter("All"); }
+          else { setTasks(normalizeImportedTasks(parsed)); setProjectFilter("All"); }
         }
       } else {
         // Non-standard format → show mapping screen
@@ -805,7 +1382,7 @@ function TaskManager({ user }) {
           return;
         }
         if (target === "Notes") { noteParts.push(val); return; }
-        t[target] = val;
+        t[target] = target === "Task Categories" ? canonicalCategories([...taskOwnCategories(t), ...parseCategories(val)], categories) : val;
       });
       // Defaults
       if (!t.Project) t.Project = "Imported";
@@ -816,8 +1393,7 @@ function TaskManager({ user }) {
     }).filter(function(t) { return t.Task; });
 
     // Assign IDs continuing from existing
-    var currentMax = 0;
-    tasks.forEach(function(t) { var n = parseInt((t.TaskID || "").replace("T-", ""), 10); if (!isNaN(n) && n > currentMax) currentMax = n; });
+    var currentMax = parseInt(nextTaskID(tasks,planningDays).replace("T-",""),10)-1;
     var withIds = mapped.map(function(t, i) { return Object.assign({}, t, { TaskID: "T-" + String(currentMax + i + 1).padStart(3, "0") }); });
 
     setTasks(function(prev) { return prev.concat(withIds); });
@@ -825,13 +1401,12 @@ function TaskManager({ user }) {
     setRawImport(null);
   }
   function handleImportReplace() {
-    if (confirmImportData) { setTasks(normalizeTaskDates(confirmImportData)); setProjectFilter("All"); setConfirmImportData(null); }
+    if (confirmImportData) { if (!confirm("Replace live tasks? Existing daily task assignments will be cleared; routines and project settings will remain.")) return; setTasks(normalizeImportedTasks(confirmImportData)); setPlanningDays(prev => Object.fromEntries(Object.entries(prev).map(([date,p])=>[date,{...p,items:p.items.filter(i=>i.kind==="routine")}]))); setProjectFilter("All"); setConfirmImportData(null); }
   }
   function handleImportAdd() {
     if (confirmImportData) {
       var normalized = normalizeTaskDates(confirmImportData);
-      var currentMax = 0;
-      tasks.forEach(function(t) { var n = parseInt((t.TaskID || "").replace("T-", ""), 10); if (!isNaN(n) && n > currentMax) currentMax = n; });
+      var currentMax = parseInt(nextTaskID(tasks,planningDays).replace("T-",""),10)-1;
       var withIds = normalized.map(function(t, i) {
         return Object.assign({}, t, { TaskID: "T-" + String(currentMax + i + 1).padStart(3, "0") });
       });
@@ -846,20 +1421,27 @@ function TaskManager({ user }) {
     const a = document.createElement("a"); a.href = url; a.download = "TaskList.csv"; a.click();
     URL.revokeObjectURL(url);
   }
+  function exportFullBackup() {
+    const data = {format:"manage-live-backup-v1",exportedAt:new Date().toISOString(),tasks,projectRecords,planningDays,routineTemplates,scratchpad:noteText,starred};
+    const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "Manage-Backup-"+localDay()+".json"; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+  }
   function handleTemplate() {
-    const header = "TaskID,Project,Task,Priority,Time Estimate,Due Date,Status,Notes,Archived";
-    const example = ',My Project,Example task,High,"Quick (< 15 min)",2026-04-01,Not Started,,';
+    const header = STD_FIELDS.join(",");
+    const example = ',My Project,Example task,High,"Quick (< 15 min)",2026-04-01,Not Started,,,,,';
     const blob = new Blob([header + "\n" + example + "\n"], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = "TaskList-Template.csv"; a.click();
     URL.revokeObjectURL(url);
   }
   function handleSave(form) {
-    if (modal.mode === "add") setTasks(prev => [...prev, { ...form, TaskID: nextTaskID(prev) }]);
+    if (!hasProject(form.Project)) form = { ...form, Project: "" };
+    if (modal.mode === "add") setTasks(prev => [...prev, { ...form, TaskID: nextTaskID(prev,planningDays) }]);
     else setTasks(prev => prev.map(t => t.TaskID === form.TaskID ? form : t));
     setModal(null);
   }
-  function handleDelete(id) { if (confirm("Delete this task? This can't be undone.")) { setTasks(prev => prev.filter(t => t.TaskID !== id)); setModal(null); } }
+  function handleDelete(id) { if (confirm("Delete this task? This can't be undone.")) { setTasks(prev => prev.filter(t => t.TaskID !== id)); setPlanningDays(prev => Object.fromEntries(Object.entries(prev).map(([d,p]) => [d,{...p,items:p.items.filter(i=>i.taskId!==id)}]))); setModal(null); } }
   function moveTaskStatus(id, status) {
     if (!STATUSES.includes(status) || !tasks.some(t => t.TaskID === id && t.Status !== status)) return;
     setTasks(prev => prev.map(t => t.TaskID === id ? { ...t, Status: status } : t));
@@ -1032,21 +1614,22 @@ function TaskManager({ user }) {
   }
 
   return (
-    <div style={{ fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif", background: "#f8f9fc", minHeight: "100vh", color: "#1e293b" }}>
+    <FocusContext.Provider value={{planningDays,assignWeek,assignDay,removeDayItem}}>
+    <div className="task-app" style={{ fontFamily: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif", background: "#f8f9fc", minHeight: "100vh", color: "#1e293b" }}>
 
       {/* Header */}
-      <div className="no-print" style={{ background: "#fff", borderBottom: "1.5px solid #f1f5f9", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50, flexWrap: "wrap", gap: 10 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+      <div className="no-print task-header" style={{ background: "#fff", borderBottom: "1.5px solid #f1f5f9", padding: "14px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50, flexWrap: "wrap", gap: 10 }}>
+        <div className="task-header-nav" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: "#0f172a", letterSpacing: "-0.02em" }}>
             <span style={{ color: "#6366f1" }}>▪</span> Task Manager
           </h1>
-          <div style={{ background: "#f1f5f9", borderRadius: 10, padding: 3, display: "flex", gap: 2 }}>
-            {[["list", IconList, "List"], ["kanban", IconColumns, "Board"], ["focus", IconClock, "What's Next"], ["upcoming", IconCalendar, "Upcoming"]].map(([v, Ico, label]) => (
-              <button key={v} onClick={() => setView(v)} style={{ ...btnBase, background: view === v ? "#fff" : "transparent", color: view === v ? "#4f46e5" : "#64748b", boxShadow: view === v ? "0 1px 3px rgba(0,0,0,.08)" : "none", padding: "6px 14px", fontSize: 13 }}><Ico size={15} /> {label}</button>
+          <div className="task-header-tabs" style={{ background: "#f1f5f9", borderRadius: 10, padding: 3, display: "flex", gap: 2, flexWrap: "wrap" }}>
+            {[["list", IconList, "List"], ["kanban", IconColumns, "Board"], ["focus", IconClock, "What's Next"], ["upcoming", IconCalendar, "Upcoming"], ["projects", IconList, "Projects"], ["plan", IconCalendar, "Focus & Plan"]].map(([v, Ico, label]) => (
+              <button key={v} onClick={() => { setView(v); setSelectedIds({}); }} style={{ ...btnBase, background: view === v ? "#fff" : "transparent", color: view === v ? "#4f46e5" : "#64748b", boxShadow: view === v ? "0 1px 3px rgba(0,0,0,.08)" : "none", padding: "6px 14px", fontSize: 13 }}><Ico size={15} /> {label}</button>
             ))}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="task-header-actions" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <input ref={fileRef} type="file" accept=".csv" onChange={handleFileSelect} style={{ display: "none" }} />
           <button onClick={triggerImport} style={{ ...btnBase, background: "#f1f5f9", color: "#475569" }}><IconUpload size={15} /> Import</button>
           {tasks.length > 0 && <button onClick={handleExport} style={{ ...btnBase, background: "#f1f5f9", color: "#475569" }}><IconDownload size={15} /> Export</button>}
@@ -1058,10 +1641,13 @@ function TaskManager({ user }) {
               {hiddenCount > 0 && <span style={{ background: "#4f46e5", color: "#fff", borderRadius: 8, fontSize: 10, fontWeight: 700, padding: "1px 6px" }}>{hiddenCount}</span>}
             </button>
             {projPanelOpen && (
-              <div style={{ position: "absolute", right: 0, top: "calc(100% + 6px)", background: "#fff", border: "1.5px solid #e2e8f0", borderRadius: 12, boxShadow: "0 16px 32px rgba(15,23,42,.12)", padding: 12, width: 240, zIndex: 60 }}>
+              <div className="project-visibility-menu" style={{ position: "absolute", right: 0, top: "calc(100% + 6px)", background: "#fff", border: "1.5px solid #e2e8f0", borderRadius: 12, boxShadow: "0 16px 32px rgba(15,23,42,.12)", padding: 12, width: 240, zIndex: 60 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
                   <span style={{ fontSize: 12, fontWeight: 700, color: "#334155" }}>Show projects</span>
-                  {hiddenCount > 0 && <button onClick={() => setHiddenProjects({})} style={{ background: "none", border: "none", color: "#4f46e5", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Show all</button>}
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    {hiddenCount > 0 && <button onClick={() => setHiddenProjects({})} style={{ background: "none", border: "none", color: "#4f46e5", fontSize: 12, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>Show all</button>}
+                    <button type="button" aria-label="Close project visibility menu" onClick={() => setProjPanelOpen(false)} style={{ background: "none", border: "none", color: "#64748b", fontSize: 18, lineHeight: 1, cursor: "pointer", padding: 2 }}>×</button>
+                  </div>
                 </div>
                 <div style={{ maxHeight: 240, overflow: "auto", display: "flex", flexDirection: "column", gap: 2 }}>
                   {activeProjects.length === 0 && <span style={{ fontSize: 13, color: "#94a3b8", padding: "4px 2px" }}>No projects yet.</span>}
@@ -1077,30 +1663,48 @@ function TaskManager({ user }) {
               </div>
             )}
           </div>
-          <button onClick={() => setModal({ mode: "add" })} style={{ ...btnBase, background: "#4f46e5", color: "#fff" }}><IconPlus size={16} /> Add Task</button>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: 4, paddingLeft: 12, borderLeft: "1.5px solid #f1f5f9" }}>
+          <button onClick={() => setModal({ mode: "add", project: taskProjectValue(view === "projects" ? selectedProject : projectFilter !== "All" ? projectFilter : "") })} style={{ ...btnBase, background: "#4f46e5", color: "#fff" }}><IconPlus size={16} /> Add Task</button>
+          <div className="task-account" style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: 4, paddingLeft: 12, borderLeft: "1.5px solid #f1f5f9" }}>
             <span title={user.email || ""} style={{ fontSize: 12, color: "#94a3b8", fontWeight: 600, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{user.email}</span>
             <button onClick={() => setPwModal(true)} title="Set a password for mobile sign-in" style={{ ...btnBase, background: "#f1f5f9", color: "#475569", padding: "8px 12px" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </button>
-            <button onClick={() => { if (confirm("Sign out?")) auth.signOut(); }} title="Sign out" style={{ ...btnBase, background: "#f1f5f9", color: "#475569", padding: "8px 12px" }}>
+            <button onClick={() => { if (pendingSyncRef.current || syncFailedRef.current) { alert("Please wait for changes to sync before signing out."); return; } if (confirm("Sign out?")) auth.signOut(); }} title="Sign out" style={{ ...btnBase, background: "#f1f5f9", color: "#475569", padding: "8px 12px" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             </button>
           </div>
         </div>
       </div>
 
-      {loaded && tasks.length === 0 ? (
+      <div className="no-print live-sync-bar" style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",padding:"7px 14px",fontSize:12,color:syncError?"#b91c1c":"#64748b"}}>
+        <span role="status" style={{flex:1}}>{syncError || (syncing ? "Saving…" : "Synced to your account")}</span>
+        {syncError && <button style={projectBtn} onClick={() => setSyncRetry(v=>v+1)}>Retry sync</button>}
+        <button style={{...projectBtn,padding:"5px 9px",fontSize:11}} onClick={exportFullBackup}>Full backup</button>
+      </div>
+      <div className="no-print" style={{ padding: "12px 24px 0", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 13, fontWeight: 700, color: "#475569" }}>Category</span>
+        {[CATEGORY_ALL, ...categories, CATEGORY_NONE].map(c => <button key={c || "all-categories"} aria-pressed={category.toLowerCase() === c.toLowerCase()} onClick={() => changeCategory(c)} style={{ ...(category.toLowerCase() === c.toLowerCase() ? projectPrimary : projectBtn), padding: "6px 10px", fontSize: 12 }}>{c === CATEGORY_ALL ? "All categories" : c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}
+      </div>
+      {view === "plan" ? (
+        <div className="task-content" style={{padding:"16px 24px"}}><PlanWorkspace tasks={tasks} records={projectRecords} category={category} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} date={planDate} setDate={setPlanDate} mode={planMode} setMode={setPlanMode} templates={routineTemplates} setTemplates={setRoutineTemplates} days={planningDays} updateDay={updateDay} assignWeek={assignWeek} assignDay={assignDay} removeDayItem={removeDayItem} moveDayToWeek={moveDayToWeek} carryDay={carryDay} editTask={t=>setModal({mode:"edit",task:t})} toggleDone={toggleDone}/></div>
+      ) : view === "projects" ? (
+        <div style={{ padding: "16px 24px" }}>
+          <ProjectWorkspace showDone={!hideCompleted} setShowDone={v => setHideCompleted(!v)} names={projects} records={projectRecords} tasks={tasks} categories={categories} category={category} onCategory={changeCategory} selected={selectedProject} onSelect={setSelectedProject} onNew={() => setNewProjectOpen(true)} onSave={saveProject} onFocus={toggleProjectFocus}
+            onAddTask={p => setModal({ mode: "add", project: taskProjectValue(p) })} onEditTask={t => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} onToggleStar={toggleStar} starred={starred}
+            onTaskList={p => { setCategory(CATEGORY_ALL); setProjectFilter(p); setSelectedIds({}); setView("list"); }} />
+        </div>
+      ) : loaded && tasks.length === 0 && projects.length === 0 ? (
         <WelcomeScreen onImport={triggerImport} />
       ) : (
-        <div style={{ padding: "16px 24px" }}>
+        <div className="task-content" style={{ padding: "16px 24px" }}>
           {/* Project pills + stats */}
-          {!isProjectBoard && <><div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-            <ProjectPill name="All" count={tasks.filter(t => t.Status !== "Done" && t.Archived !== "yes").length} active={projectFilter === "All"} onClick={() => { setProjectFilter("All"); setShowArchived(false); }} />
-            {activeProjects.map(p => (
+          {!isProjectBoard && <><div className="task-project-pills" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+            <ProjectPill name="All" count={tasks.filter(t => t.Status !== "Done" && t.Archived !== "yes" && taskInCategory(projectRecords,t,category)).length} active={projectFilter === "All"} onClick={() => { setProjectFilter("All"); setShowArchived(false); }} />
+            {(!category || tasks.some(t => matchesProject(t,UNASSIGNED) && t.Archived !== "yes" && taskInCategory(projectRecords,t,category))) && <ProjectPill name="Unassigned" count={tasks.filter(t => matchesProject(t,UNASSIGNED) && t.Status !== "Done" && t.Archived !== "yes" && taskInCategory(projectRecords,t,category)).length} active={projectFilter === UNASSIGNED} onClick={() => setProjectFilter(UNASSIGNED)} />}
+            {activeProjects.filter(p => projectMatchesCategory(projectRecords,tasks.filter(t => t.Archived !== "yes"),p,category)).map(p => (
               <div key={p} style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                <ProjectPill name={p} count={tasks.filter(t => t.Project === p && t.Status !== "Done" && t.Archived !== "yes").length} active={projectFilter === p} onClick={() => setProjectFilter(p)} />
-                {projectFilter === p && (
+                <ProjectPill name={p} count={tasks.filter(t => t.Project === p && t.Status !== "Done" && t.Archived !== "yes" && taskInCategory(projectRecords,t,category)).length} active={projectFilter === p} onClick={() => setProjectFilter(p)} />
+                {projectFilter === p && tasks.some(t => t.Project === p) && (
                   <button onClick={() => archiveProject(p)} title="Archive project" style={{ background: "none", border: "none", cursor: "pointer", padding: 2, display: "flex", alignItems: "center", opacity: 0.5, transition: "opacity .15s" }}
                     onMouseEnter={e => e.currentTarget.style.opacity = "1"} onMouseLeave={e => e.currentTarget.style.opacity = "0.5"}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
@@ -1113,9 +1717,9 @@ function TaskManager({ user }) {
                 {archivedProjects.length} archived
               </button>
             )}
-            {showArchived && archivedProjects.map(p => (
+            {showArchived && archivedProjects.filter(p => projectMatchesCategory(projectRecords,tasks.filter(t => t.Archived === "yes"),p,category)).map(p => (
               <div key={p} style={{ display: "flex", alignItems: "center", gap: 2, opacity: 0.6 }}>
-                <ProjectPill name={p} count={tasks.filter(t => t.Project === p).length} active={projectFilter === p} onClick={() => setProjectFilter(p)} />
+                <ProjectPill name={p} count={tasks.filter(t => t.Project === p && taskInCategory(projectRecords,t,category)).length} active={projectFilter === p} onClick={() => setProjectFilter(p)} />
                 {projectFilter === p && (
                   <button onClick={() => unarchiveProject(p)} title="Unarchive project" style={{ background: "none", border: "none", cursor: "pointer", padding: 2, display: "flex", alignItems: "center" }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
@@ -1168,8 +1772,13 @@ function TaskManager({ user }) {
                   <span style={{ fontSize: 11, color: "#818cf8", flexBasis: "100%", margin: 0 }}>Shift moves each selected task's due date by that many days (negative pulls earlier). Tasks with no date are left unchanged.</span>
                 </div>
               )}
-              <div style={{ background: "#fff", borderRadius: 14, border: "1.5px solid #f1f5f9", overflow: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 740 }}>
+              <div className="task-list-container" style={{ background: "#fff", borderRadius: 14, border: "1.5px solid #f1f5f9", overflow: "auto" }}>
+                <div className="mobile-list-controls no-print">
+                  <label style={{ marginRight: "auto" }}><input type="checkbox" checked={allSelected} onChange={toggleSelectAll} style={{ width: 15, height: 15, accentColor: "#4f46e5" }} /> Select all</label>
+                  <label>Sort <select aria-label="Sort tasks" value={sortCol || ""} onChange={e => { setSortCol(e.target.value || null); setSortDir("asc"); }}><option value="">Default</option>{["Project","Task","Priority","Time Estimate","Due Date","Status"].map(col => <option key={col} value={col}>{col}</option>)}</select></label>
+                  {sortCol && <button type="button" aria-label={sortDir === "asc" ? "Sort descending" : "Sort ascending"} onClick={() => setSortDir(v => v === "asc" ? "desc" : "asc")} style={{ background: "#eef2ff", color: "#4338ca", border: 0, borderRadius: 6, padding: "5px 7px", cursor: "pointer" }}>{sortDir === "asc" ? "↑" : "↓"}</button>}
+                </div>
+                <table className="task-list-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 740 }}>
                   <thead>
                     <tr style={{ background: "#f8f9fc" }}>
                       <th className="no-print" style={{ width: 34, padding: "12px 4px", textAlign: "center" }}>
@@ -1194,7 +1803,7 @@ function TaskManager({ user }) {
                       const isSel = !!selectedIds[t.TaskID];
                       const restBg = isSel ? "#eef2ff" : (isStar ? "#fffdf5" : "transparent");
                       return (
-                        <tr key={t.TaskID} style={{ borderTop: "1px solid #f1f5f9", transition: "background .1s", opacity: isDone ? 0.5 : 1, cursor: "pointer", background: restBg }}
+                        <tr className="task-list-row" key={t.TaskID} style={{ borderTop: "1px solid #f1f5f9", transition: "background .1s", opacity: isDone ? 0.5 : 1, cursor: "pointer", background: restBg }}
                           onMouseEnter={e => e.currentTarget.style.background = isSel ? "#e0e7ff" : (isStar ? "#fffbeb" : "#fafbff")}
                           onMouseLeave={e => e.currentTarget.style.background = restBg}>
                           <td className="no-print" onClick={e => e.stopPropagation()} style={{ padding: "10px 4px", textAlign: "center" }}>
@@ -1212,11 +1821,18 @@ function TaskManager({ user }) {
                             </div>
                           </td>
                           <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px" }}><span style={{ background: pc.bg, color: pc.text, padding: "2px 9px", borderRadius: 8, fontSize: 12, fontWeight: 600 }}>{t.Project}</span></td>
-                          <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px", fontWeight: 500, textDecoration: isDone ? "line-through" : "none", color: isDone ? "#94a3b8" : "#1e293b" }}>{t.Task}</td>
+                          <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px", fontWeight: 500, textDecoration: isDone ? "line-through" : "none", color: isDone ? "#94a3b8" : "#1e293b" }}>{t.Task} <TaskCategoryTags entries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} /> <FocusQuick task={t}/></td>
                           <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px" }}><PriorityDot priority={t.Priority} /></td>
                           <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px" }}><TimeBadge time={t["Time Estimate"]} short /></td>
                           <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px", fontSize: 12, color: (t.Status !== "Done" && isOverdue(t["Due Date"])) ? "#dc2626" : "#64748b", fontWeight: (t.Status !== "Done" && isOverdue(t["Due Date"])) ? 700 : 400 }}>{toDisplay(t["Due Date"]) || "—"}{t.Status !== "Done" && isOverdue(t["Due Date"]) && " !"}</td>
                           <td onClick={() => setModal({ mode: "edit", task: t })} style={{ padding: "10px 10px" }}><StatusBadge status={t.Status} /></td>
+                          <td className="mobile-task-meta" colSpan={9} onClick={() => setModal({ mode: "edit", task: t })}>
+                            <span style={{ background: pc.bg, color: pc.text, borderRadius: 7, padding: "2px 7px", fontSize: 11, fontWeight: 600 }}>{t.Project || "Unassigned"}</span>
+                            <PriorityDot priority={t.Priority} />
+                            {t["Time Estimate"] && <TimeBadge time={t["Time Estimate"]} short />}
+                            {t["Due Date"] && <span style={{ fontSize: 11, color: !isDone && isOverdue(t["Due Date"]) ? "#dc2626" : "#64748b", fontWeight: !isDone && isOverdue(t["Due Date"]) ? 700 : 400 }}>Due {toDisplay(t["Due Date"])}</span>}
+                            <StatusBadge status={t.Status} />
+                          </td>
                         </tr>
                       );
                     })}
@@ -1260,13 +1876,13 @@ function TaskManager({ user }) {
                       <span style={{ fontSize: 13, color: "#64748b" }}>{cards.filter(t => t.Status !== "Done").length} active{!hideCompleted && " · " + cards.filter(t => t.Status === "Done").length + " done"}</span>
                     </div>
                     {cards.map(t => <div key={t.TaskID} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                      <div style={{ flex: "1 1 280px", minWidth: 0 }}><FocusCard task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} /></div>
+                      <div style={{ flex: "1 1 280px", minWidth: 0 }}><FocusCard task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} /></div>
                       <div style={{ flex: "0 1 180px", minWidth: 130 }}><ProjectMoveSelect task={t} projects={boardProjects} onMove={moveTaskProject} /></div>
                     </div>)}
                     {!cards.length && <div style={{ padding: 30, color: "#64748b", textAlign: "center" }}>No visible tasks in this project.</div>}
                   </section>;
                 })() : <>
-                  <p className="no-print" style={{ color: "#64748b", fontSize: 12, margin: "0 0 10px" }}>Drag tasks between selected projects or use Move to project… on a card.</p>
+                  <p className="no-print" style={{ color: "#64748b", fontSize: 12, margin: "0 0 10px" }}>Drag tasks between selected projects or use Move to project… on a card. {category && "Tasks that no longer match the selected category will disappear from this view."}</p>
                   {!boardProjects.length && <div style={{ padding: 24, background: "#fff", borderRadius: 12, color: "#64748b" }}>Select up to four projects to start organizing tasks.</div>}
                   {!!boardProjects.length && <div style={{ display: "grid", gridTemplateColumns: "repeat(" + boardProjects.length + ", minmax(210px, 1fr))", gap: 12, alignItems: "stretch", overflowX: "auto", paddingBottom: 8 }}>
                     {boardProjects.map(p => {
@@ -1281,7 +1897,7 @@ function TaskManager({ user }) {
                           <button aria-label={"Expand project " + projectBucketLabel(p)} title="Expand project" onClick={() => setExpandedProject(p)} style={{ border: "none", borderRadius: 6, background: "#f1f5f9", color: "#475569", padding: 5, display: "flex", cursor: "pointer" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
                         </div>
                         <div style={{ padding: 8 }}>
-                          {cards.map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onToggleDone={toggleDone} onMove={moveTaskProject} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} projectMode moveProjects={boardProjects} />)}
+                          {cards.map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onToggleDone={toggleDone} onMove={moveTaskProject} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} projectMode moveProjects={boardProjects} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />)}
                           {!cards.length && <div style={{ padding: 20, color: draggingId ? "#6366f1" : "#94a3b8", textAlign: "center", fontSize: 12 }}>{draggingId ? "Drop task here" : "No visible tasks"}</div>}
                         </div>
                       </section>;
@@ -1308,7 +1924,7 @@ function TaskManager({ user }) {
                       <span style={{ background: sc.bg, color: sc.text, padding: "1px 8px", borderRadius: 10, fontSize: 12, fontWeight: 700 }}>{allCards.length}</span>
                     </div>
                     <div style={{ padding: 10 }}>
-                      {starredFirst(cards).map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onMove={moveTaskStatus} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} />)}
+                      {starredFirst(cards).map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onMove={moveTaskStatus} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />)}
                       {cards.length === 0 && <div style={{ padding: 20, textAlign: "center", color: draggingId ? "#6366f1" : "#94a3b8", fontSize: 13 }}>{draggingId ? "Drop task here" : completedHidden ? (allCards.length ? allCards.length + " completed hidden" : "Completed tasks hidden") : "No tasks"}</div>}
                     </div>
                   </div>
@@ -1322,6 +1938,7 @@ function TaskManager({ user }) {
           {/* FOCUS / WHAT'S NEXT VIEW */}
           {view === "focus" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div style={{ fontSize: 12, color: "#64748b", display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8 }}><strong>Category:</strong> {category === CATEGORY_NONE ? "Uncategorized" : category || "All categories"}{category && <button onClick={() => changeCategory(CATEGORY_ALL)} style={{ ...projectBtn, fontSize: 11, padding: "3px 8px" }}>Clear category</button>}<span>Click any category on a task to filter.</span></div>
               {/* Sort toggle */}
               <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, flexWrap: "wrap" }}>
                 <div style={{ display: "flex", gap: 2, marginRight: "auto", background: "#f1f5f9", borderRadius: 10, padding: 3 }}>
@@ -1348,7 +1965,7 @@ function TaskManager({ user }) {
                       <span style={{ fontSize: 13, color: "#64748b" }}>{openCount} active{total && " · " + total}</span>
                     </div>
                     {cards.map(t => <div key={t.TaskID} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                      <div style={{ flex: "1 1 280px", minWidth: 0 }}><FocusCard task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} /></div>
+                      <div style={{ flex: "1 1 280px", minWidth: 0 }}><FocusCard task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} /></div>
                       <div style={{ flex: "0 1 165px", minWidth: 130 }}><TimeMoveSelect task={t} onMove={moveTaskTime} /></div>
                     </div>)}
                     {!cards.length && <div style={{ padding: 30, color: "#64748b", textAlign: "center" }}>No tasks in this time group.</div>}
@@ -1373,7 +1990,7 @@ function TaskManager({ user }) {
                             <button type="button" aria-label={"Expand " + timeBucketLabel(bucket)} title="Expand time group" onClick={() => setExpandedTimeBucket(bucket)} style={{ border: "none", borderRadius: 6, background: "#f1f5f9", color: "#475569", cursor: "pointer", padding: 5, display: "flex" }}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
                           </div>
                           <div style={{ padding: 8 }}>
-                            {cards.map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onToggleDone={toggleDone} onMove={moveTaskTime} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} timeMode />)}
+                            {cards.map(t => <KanbanCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} onToggleDone={toggleDone} onMove={moveTaskTime} onDragStart={startBoardDrag} onDragEnd={finishBoardDrag} dragging={draggingId === t.TaskID} timeMode categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />)}
                             {!cards.length && <div style={{ color: draggingId ? "#6366f1" : "#94a3b8", padding: 20, textAlign: "center", fontSize: 12 }}>{draggingId ? "Drop task here" : "No tasks"}</div>}
                           </div>
                         </section>;
@@ -1400,7 +2017,7 @@ function TaskManager({ user }) {
                         <p style={{ fontSize: 12, color: "#92400e", margin: "0 0 10px", opacity: 0.8 }}>Add time estimates so they show up in the right bucket below.</p>
                         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                           {starredFirst(unest).map(t => (
-                            <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />
+                            <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />
                           ))}
                         </div>
                       </div>
@@ -1444,10 +2061,10 @@ function TaskManager({ user }) {
                           var po = { High: 0, Medium: 1, Low: 2, "": 3 };
                           return (po[a.Priority] !== undefined ? po[a.Priority] : 3) - (po[b.Priority] !== undefined ? po[b.Priority] : 3);
                         })).map(t => (
-                          <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />
+                          <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />
                         ))}
                         {starredFirst(done).map(t => (
-                          <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />
+                          <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />
                         ))}
                       </div>
                     )}
@@ -1457,7 +2074,7 @@ function TaskManager({ user }) {
               {!hideCompleted && filtered.some(t => t.Status === "Done" && !TIME_ORDER.includes(t["Time Estimate"])) && (
                 <section style={{ background: "#fff", border: "1.5px solid #f1f5f9", borderRadius: 14, padding: 14, display: "grid", gap: 6 }}>
                   <span style={{ color: "#64748b", fontSize: 13, fontWeight: 700 }}>Completed · no standard time estimate</span>
-                  {filtered.filter(t => t.Status === "Done" && !TIME_ORDER.includes(t["Time Estimate"])).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />))}
+                  {filtered.filter(t => t.Status === "Done" && !TIME_ORDER.includes(t["Time Estimate"])).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />))}
                 </section>
               )}
               {activeTasks.length === 0 && filtered.filter(t => t.Status === "Done").length > 0 && (
@@ -1514,7 +2131,7 @@ function TaskManager({ user }) {
                           {isOpen && (
                             <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
                               {sorted.map(t => (
-                                <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />
+                                <FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />
                               ))}
                             </div>
                           )}
@@ -1528,7 +2145,7 @@ function TaskManager({ user }) {
                     ) : (
                       <section style={{ background: "#fff", border: "1.5px solid #f1f5f9", borderRadius: 14, padding: 14, display: "grid", gap: 6 }}>
                         <span style={{ fontWeight: 700, fontSize: 14, color: "#166534" }}>Completed ({doneTasks.length})</span>
-                        {sortUpcomingTasks(doneTasks).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} />))}
+                        {sortUpcomingTasks(doneTasks).map(t => (<FocusCard key={t.TaskID} task={t} onClick={() => setModal({ mode: "edit", task: t })} onToggleDone={toggleDone} isStarred={!!starred[t.TaskID]} onToggleStar={toggleStar} categoryEntries={taskCategoryEntries(projectRecords,t)} onCategory={changeCategory} />))}
                       </section>
                     ))}
                     {filtered.filter(t => t.Status !== "Done").length === 0 && doneTasks.length > 0 && (
@@ -1542,10 +2159,11 @@ function TaskManager({ user }) {
         </div>
       )}
 
+      {newProjectOpen && <Modal onClose={() => setNewProjectOpen(false)}><h2 style={{ fontSize: 20, marginBottom: 16 }}>New project</h2><ProjectEditor isNew initial={{ ...PROJECT_DEFAULT, name: "", categories: category && category !== CATEGORY_NONE ? [category] : [] }} names={projects} categories={categories} onSave={saveProject} onCancel={() => setNewProjectOpen(false)} /></Modal>}
       {/* Edit/Add Modal */}
       {modal && (
         <Modal onClose={() => setModal(null)}>
-          <TaskForm task={modal.mode === "edit" ? modal.task : {}} onSave={handleSave} onDelete={handleDelete} onClose={() => setModal(null)} projects={activeProjects} />
+          <TaskForm task={modal.mode === "edit" ? { ...modal.task, Project: hasProject(modal.task.Project) ? modal.task.Project : "" } : { Project: modal.project || "" }} onSave={handleSave} onDelete={handleDelete} onClose={() => setModal(null)} projects={activeProjects} projectRecords={projectRecords} categories={categories} />
         </Modal>
       )}
 
@@ -1608,10 +2226,11 @@ function TaskManager({ user }) {
         </div>
       </div>
     </div>
+    </FocusContext.Provider>
   );
 }
 
-/* ---- Set / link a password so the account can sign in with email+password (reliable on mobile) ---- */
+/* ---- Sign in ---- */
 function PasswordLinkModal({ user, onClose }) {
   const hasPassword = (user.providerData || []).some(p => p.providerId === "password");
   const [pw, setPw] = useState("");
