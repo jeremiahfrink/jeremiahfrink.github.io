@@ -17,3 +17,46 @@
 .auth-dialog input{font-size:16px}
 .auth-dialog button:disabled{opacity:.5;cursor:wait}
 @media print{#cloudbar,.auth-dialog{display:none!important}}
+
+/* 1.5: quiet, mobile-first household planning */
+:root{--green:#275549;--line:#dce3dc;--muted:#6b756d;background:#f5f6f2;color:#24332e}
+header{padding:13px max(18px,calc((100vw - 1120px)/2));gap:16px}
+main{max-width:1120px;padding-top:22px}
+nav{padding-left:max(12px,calc((100vw - 1120px)/2));padding-right:max(12px,calc((100vw - 1120px)/2))}
+#cloudbar{padding:6px max(12px,calc((100vw - 1120px)/2));background:#edf2ed}
+#cloudbar button{min-height:32px}
+h1{font-weight:740;letter-spacing:-.035em}h2{font-weight:700;letter-spacing:-.02em}
+.week-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.week-control label{display:grid;gap:2px;min-width:145px;font-size:13px}
+.week-control input{margin:0;line-height:1.1;height:26px;background:#fff}
+.week-control button{min-height:36px}
+.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.home-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:110px;text-align:left;padding:17px;background:white;border-color:var(--line);border-radius:14px;color:#24332e}
+.home-tile b{font-size:17px}.home-tile span{font-size:13px;color:var(--muted);font-weight:400}
+.plan-toolbar{background:white;padding:13px 15px;border:1px solid var(--line);border-radius:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;margin:15px 0;flex-wrap:wrap}
+.plan-toolbar small,.entry-text small,.cookbook-row small{display:block;overflow-wrap:anywhere}
+.week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:start}
+.plan-day{margin:0;padding:14px;min-width:0}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.day-head h2{margin:0}.day-note{font-size:13px;margin:6px 0;color:#636c64;white-space:pre-wrap;overflow-wrap:anywhere}
+.is-today{border-color:#79a28e;box-shadow:inset 0 3px #6d9a83}
+.meal-slot{border-top:1px solid var(--line);padding:10px 0;margin-top:9px}
+.slot-title{font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.plan-entry{display:flex;gap:9px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e9eee8;min-width:0}
+.plan-entry:last-child{border-bottom:0}.entry-text{flex:1;min-width:0}.entry-title{font-weight:680;font-size:15px;overflow-wrap:anywhere}
+.entry-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.entry-actions button,.day-actions button,.cookbook-row button{font-size:12px;min-height:34px;padding:5px 8px}
+.plan-status{display:inline-block;padding:2px 7px;font-size:10px;border-radius:10px;background:#eef1ed;color:#5c6760;font-weight:650;vertical-align:middle}
+.plan-status.good{background:#e3f0e5;color:#285b36}.plan-status.waiting{background:#fff1d8;color:#81571f}
+.idea-entry{border-left:2px solid #d6b77d;padding-left:8px}
+.day-actions{border-top:1px solid var(--line);padding-top:8px;gap:5px}
+.cookbook-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:10px 2px;overflow-wrap:anywhere}.cookbook-row:last-child{border:0}
+.cookbook-row>div:first-child{flex:1;min-width:0}
+.cook-chapters details{padding:11px 14px;margin:8px 0}.cook-chapters summary{display:flex;justify-content:space-between;align-items:center;font-size:16px}.cook-chapters summary span{font-size:12px;color:var(--muted)}
+.filter-strip{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px}.filter-strip button{white-space:nowrap;font-size:13px;min-height:36px}
+.filter-grid{grid-template-columns:1fr 1fr;gap:9px}.recipe-chapter{font-size:13px;color:var(--muted)}
+.cooking li{font-size:18px;line-height:1.5;margin:8px 0}.cooking label{font-size:18px;align-items:flex-start}.cooking input:checked+span{text-decoration:line-through;color:var(--muted)}
+#p-paste,#p-ai-task{min-height:110px}
+button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:760px){.week-grid{grid-template-columns:1fr}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-tile{min-height:95px;padding:13px}.plan-toolbar{align-items:stretch}.plan-toolbar .row{gap:5px}.plan-toolbar button{font-size:12px;padding:6px 9px}.plan-entry{align-items:flex-start}.entry-actions{max-width:42%}}
+@media(max-width:420px){.entry-title{font-size:14px}.entry-actions button{font-size:11px}.week-control button{font-size:12px}.home-tile b{font-size:15px}.grid.filter-grid{grid-template-columns:1fr 1fr}main{padding-top:16px}.brand{font-size:14px}}

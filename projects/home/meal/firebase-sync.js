@@ -5,6 +5,7 @@ const app=window.familyKitchen,C=window.FamilySyncCore,bar=document.getElementBy
 const cfg=window.FAMILY_FIREBASE_CONFIG||{};
 const configured=['apiKey','authDomain','projectId','appId'].every(k=>typeof cfg[k]==='string'&&cfg[k].trim());
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/';
+let accountOpen=false;
 let api,auth,db,records,user=null,unsubscribe=null,phase='local',message='',base={},latest=null,revision=0,minRevision=0,localState=null,clock=null,inflight=false,problem=null,session=0,refreshPending=false;
 const ready=()=>phase==='ready';
 const local=()=>phase==='local';
@@ -18,7 +19,7 @@ function paint(){
  if(message){let p=document.createElement('small');p.className='cloud-message';p.textContent=message;bar.append(p);}
  if(local())bar.append(button('Google sign-in','sign-in',true),button('Email sign-in','email-sign-in'));
  if(phase==='setup'){bar.append(button('Use existing local data','initialize',true),button('Start with an empty household','initialize-empty'),button('Download local backup','backup'));}
- if(ready()){if(problem){bar.append(button('Retry sync','retry'),button('Download unsynced backup','backup'),button('Reload shared data','reload'));}else if(refreshPending)bar.append(button('Refresh','refresh'));if(user?.providerData?.some(p=>p.providerId==='google.com')&&!user.providerData.some(p=>p.providerId==='password'))bar.append(button('Set up email sign-in','link-password'));bar.append(button('Sign out','sign-out'));}
+ if(ready()){if(problem){bar.append(button('Retry sync','retry'),button('Download unsynced backup','backup'),button('Reload shared data','reload'));}else if(refreshPending)bar.append(button('Refresh','refresh'));bar.append(button(accountOpen?'Close account':'Account','account-toggle'));if(accountOpen){if(user?.providerData?.some(p=>p.providerId==='google.com')&&!user.providerData.some(p=>p.providerId==='password'))bar.append(button('Set up email sign-in','link-password'));bar.append(button('Sign out','sign-out'));}}
  if(phase==='loading'||phase==='error'||phase==='setup')bar.append(button('Return to local mode','sign-out'));
  // Do not expose editable state during a partial/failed sign-in or migration.
  const blocked=!local()&&!ready();
@@ -27,7 +28,7 @@ function paint(){
 }
 function fail(e){problem=e;message=e?.message||String(e);paint();}
 function errorState(e){if(ready()){fail(e);return;}phase='error';message=e?.code==='permission-denied'?'This account is not authorized. Use your approved Google account or its linked email/password login, and check the published Firestore rules.':(e?.message||String(e));paint();}
-function renderSafe(){let a=document.activeElement;let busy=a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName);let editor=document.querySelector('#recipe-form,#schedule-recipe,#request-form,#bulkentry,#reviewed,[data-action=recipe-confirm],[data-action=bulk-confirm]');let title=document.querySelector('#main h1')?.textContent;let standard=['Family Kitchen','Weekly menu','Plan the week','Shopping','Our recipes','Prepare & cook','Our household','Files & AI exchange','More'];return !busy&&!editor&&standard.includes(title);}
+function renderSafe(){let a=document.activeElement;let busy=a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName);let editor=document.querySelector('#recipe-form,#schedule-recipe,#request-form,#bulkentry,#reviewed,[data-action=recipe-confirm],[data-action=bulk-confirm],form[id^=p-],#p-paste:focus,#p-ai-task:focus');let title=document.querySelector('#main h1')?.textContent;let standard=['Family Kitchen','Weekly menu','Weekly plan','Plan the week','Shopping','Our recipes','Our cookbook','Prepare & cook','Our household','Files & AI exchange','AI exchange & files','More'];return !busy&&!editor&&!document.getElementById('p-paste')?.value?.trim()&&standard.includes(title);}
 function docFromSnap(s){return s.exists()?JSON.parse(s.data().payload):undefined;}
 function recordData(value){let payload=JSON.stringify(value);if(new TextEncoder().encode(payload).length>850000)throw Error('A shared record is too large. Download a backup and split this record before syncing.');return {payload,updatedAt:api.serverTimestamp(),updatedBy:user.uid};}
 function decodeSnapshot(s){let d=Object.create(null);let rev=null;for(let x of s.docs){if(x.id==='_meta'){rev=x.data().revision;continue;}d[x.id]=JSON.parse(x.data().payload);}return {docs:d,rev};}
@@ -194,6 +195,7 @@ window.familyCloud={get active(){return !local();},get accountId(){return user?.
 bar.addEventListener('click',async e=>{
  let a=e.target.closest('button')?.dataset.cloudAction;
  if(a==='sign-in')await signIn();
+ else if(a==='account-toggle'){accountOpen=!accountOpen;paint();}
  else if(a==='email-sign-in')showAuthDialog('email');
  else if(a==='link-password')showAuthDialog('link');
  else if(a==='initialize'||a==='initialize-empty'){if(confirm('Create the shared household using '+(a==='initialize'?'this device’s existing data':'a fresh empty plan')+'?'))await initialize(a==='initialize');}

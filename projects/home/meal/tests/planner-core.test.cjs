@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const P=require('../planner-core.js'), C=require('../sync-core.js');
+let v=P.parseIdeas('BEGIN FAMILY KITCHEN\nTYPE: MEAL_IDEAS\nWEEK: 2027-01-04\nDAY: Tuesday\nMEAL: Dinner\nTITLE: Wraps\nSTATUS: Idea\nNOTES: Car friendly\nDAY: Unassigned\nTITLE: Pizza\nEND FAMILY KITCHEN','2027-01-04');
+assert.equal(v.ideas[0].date,'2027-01-05');assert.equal(v.ideas[1].date,'');assert.deepEqual(P.validateIdeas(v,'2027-01-04'),[]);
+assert(P.validateIdeas({...v,ideas:[{...v.ideas[0],date:'2027-02-09'}]},'2027-01-04').length);
+assert.equal(P.weekFor('2027-01-10'),'2027-01-04');
+let m={id:'m1',title:'Fajitas',date:'2027-01-05',mealType:'Dinner',components:[{name:'Chicken',servings:3,ingredients:[],steps:['Cook']},{name:'Mushrooms',servings:1,ingredients:[],steps:['Cook separately']}],prep:[{date:'2027-01-04',task:'Prep',minutes:10}]};
+let r=P.makeCookbookMeal(m,'r1');assert.equal(r.mealTemplate.components.length,2);assert.equal(r.originMealId,'m1');
+let next=P.relocate(m,'2027-01-12','Dinner','m2');assert.equal(next.prep[0].date,'2027-01-11');assert.equal(next.id,'m2');
+next.sourceRecipeId=r.id;assert.equal(P.usage(r,{a:{meals:[m]},b:{meals:[next]}}).count,2);
+let state={week:'2027-01-04',profiles:[],rules:'',pantry:'',requests:v.ideas.map((i,n)=>({...i,id:'i'+n})),library:[r],plans:{a:{meals:[m]}},ui:{}};
+let docs=C.pack(state), restored=C.unpack(docs,state);assert.deepEqual(restored.requests,state.requests);assert.deepEqual(restored.library,state.library);
+console.log('PASS: text idea parsing, week validation, saved meals retain alternatives, prep relocation, frequency and Firestore record round-trip');
