@@ -1,24 +1,34 @@
-# Family Kitchen 1.5 — collaborative planning and family cookbook
+# Family Kitchen 1.5.1 — recipe-first planning
 
-This release extends the live 1.4.1 app. Keep the current GitHub Pages URL, Firebase project, security rules, linked accounts, and configured `firebase-config.js`. No new Firebase service, AI subscription or API key is required. Existing v1 household backup and meal-plan formats remain supported.
+## Install on the existing GitHub Pages site
+1. On the old site, wait for **Shared household · synced** and download a full backup privately.
+2. Unzip this package. Upload/replace the following files in the existing meal-planning folder on GitHub:
+   `index.html`, `style.css`, `app.js`, `planner-core.js`, `planner-ui.js`, `sync-core.js`, `firebase-sync.js`.
+3. Keep your current **firebase-config.js** exactly as it is. It is intentionally not in this ZIP. Do not change the working authentication settings or published Firestore rules. The example config and setup documents are reference only. No API key, new Firebase project or subscription is needed.
+4. Once GitHub Pages deploys, refresh on each device. Confirm v1.5.1, Shared household · synced, and existing plans and shopping lists. Both household users have the same views. Do not edit data from older versions simultaneously.
+5. If anything is wrong, retain your backup and revert the website files if necessary, not the database. Never reset Firestore just to update the UI.
 
-## Update instructions
-1. On the live v1.4.1 site, wait for **Shared household · synced**. Download a full household backup and store it privately.
-2. Unzip this package. In the same GitHub Pages folder, upload/replace:
-   `index.html`, `app.js`, `style.css`, `sync-core.js`, `firebase-sync.js`, `planner-core.js`, `planner-ui.js`.
-3. **Keep the working firebase-config.js in place.** It is not included in this ZIP; the example is for disaster recovery only. Do not overwrite with a blank template. No change to Firestore rules or login providers is necessary.
-4. After GitHub Pages deploys, refresh. Confirm v1.5, synced state, and existing meals/recipes/ratings. Refresh all household devices so both use the same release. Do not edit with old and new versions simultaneously.
-5. If something is wrong, retain your backup, report the problem, and if necessary restore the v1.4.1 website files while keeping the configured Firebase file. Do not reset the database. Older UI won't show the new idea/status/category fields; avoid editing data in an older version unless necessary.
+## Start with a recipe
+- In Recipes, tap a recipe name to open it, or tap **Add to plan** without opening it. Both views offer This week, Next week, or Choose a day / other week.
+- This week and Next week add a flexible idea to that week without changing the currently selected week or leaving the cookbook. The optional date path can assign a day or a whole week.
+- In Plan, **Ideas for this week** appears above the days. Tap Plan meal for a linked recipe, choose a date and servings, and confirm. Only confirmed meals add groceries. If that slot already contains a meal, you can add the recipe as a component or keep a separate meal.
+- From a planned meal, use Meal recipes or Manage meal recipes to add or remove individual components. Existing meal plans and original quantities are kept until you intentionally edit them.
 
-## What's new
-- Home, Plan, Recipes, Shop, More navigation. Account controls collapse under Account; the sync status remains visible.
-- In Plan, add a quick meal idea for any week, a selected week, or a specific day. Ideas have optional notes, contributor attribution and status. Confirm incomplete meals as Recipe needed; choose a cookbook recipe to confirm a meal and populate shopping. No ingredients are guessed for incomplete ideas.
-- Select any date and meal type (dinner, breakfast, lunch, snack). Move/copy meals with prep dates shifted. Add additional saved components, mark completion, remove meals with confirmation. Confirmed meals and grocery ingredients remain in the original v1 plan structure.
-- Cookbook and past meals are separate. From history or meal detail, use Add to cookbook to save a reusable full meal, preserving its component alternatives. Save individual recipes directly to the cookbook. Optional favorites, editable chapters/tags, recipe search, Want to try and Frequently used. Frequency derives from matching past scheduled meals and explicitly completed meals (not proof a past meal was actually cooked). Historical favorites remain accessible; saved recipes are not automatically duplicated.
-- Recipe pages retain ingredients/directions, source links, ratings and notes. Complete meals preserve component quantities; optional photo URL can be opened as a link, not automatically fetched. Meal cooking mode provides temporary step checkboxes.
-- More > AI exchange & files: copy planning prompt (includes confirmed meals and ideas), paste structured JSON or FAMILY KITCHEN meal-ideas text, or retain file workflow. Preview selections. Existing meal slots are unchecked by default and only replaced with explicit selection + confirmation. General/weekly/day ideas stay separate from confirmed meals. No AI API is called.
-- More > AI exchange & files: full household backup, current plan export, cookbook export, local restore. Existing shared database restore remains intentionally disabled; a local backup may seed an empty shared household. Shopping retains review/store views, notes, grouped items, Have/Purchased, and unchanged requirements are preserved.
-- Check all substitutions, labels and dietary suitability manually; ingredient flags are not a safety guarantee.
+## Save recipes from Pinterest or websites
+- Recipes > **Add recipe**. Paste one or more URL(s). Optionally name a single link. Save links for later, or save links and copy AI instructions.
+- Open your usual AI chat, paste the copied instructions (or set up one dedicated recipe assistant chat using the reusable instructions once). For later imports, send just the links to that chat.
+- The external AI must read accessible recipe sources, keep the original link and the submitted link, preserve ingredient amounts, and return downloadable version 1 recipe-library JSON or a copyable JSON code block. Inaccessible pages remain saved links; do not fabricate ingredients.
+- Back in Add recipe: Import recipe file, or expand Paste AI result instead. Review and save. A matched saved link is updated in place, preserving its ID and pending meal ideas. Matching is based on URLs (including submittedUrl), not guessing from titles. For unresolved redirects that the AI did not identify, an unmatched recipe may be saved separately.
+- Add your own recipe allows a title and optional notes or link; ingredients, directions and servings can be provided later. Incomplete entries cannot be confirmed into groceries.
+- Each recipe is an individual dish, not a complete meal. Save recipes from a historical or planned meal by selecting its individual components. Older combined meal entries remain readable in Older saved meal bundles; split them into reusable dishes. They are not offered as reusable whole meals. Existing historical plans and old bundle-level review data are not deleted. For a multi-dish meal, original whole-meal reviews are not automatically copied to each component.
 
-## Test status and limitations
-Syntax, sync-core tests, mock authentication tests, planning helper tests and simulated UI events passed. The local Chromium launch was unavailable; a browser regression script is included for use with functional Chromium and local HTTP server. The actual live Firebase backend, iPhone UI and desktop visual layout need household validation. No actual database or authentication settings were modified. Copy/paste supports full v1 meal-plan JSON, v1 recipe-library JSON, meal-ideas JSON or the documented plain-text block, and shopping list JSON. Arbitrary prose is not parsed. Some photo functionality, nutritional calculation, scheduled reminders, shared backup replacement, and embedded AI remain future work.
+## Organize the cookbook
+- Tap a recipe name, then Edit chapter & tags. Choose a chapter, enter comma-separated tags, then Save details. The saved category and tags appear on the recipe detail page. Return to the cookbook to browse using chapter and tag filters. For detailed cooking changes, expand Edit recipe ingredients & directions.
+- Favorites, Want to try, Frequently used, and Past meals remain available. Saved links are in their own filter; small cookbooks open chapters automatically. Ratings and notes remain separate by account.
+
+## External planning AI
+Plan manually, use AI only for ideas, or use More > AI exchange & files. Copy the planning prompt and discuss it with your AI; paste the resulting structured block or import its file. Existing confirmed meals are not replaced by default. File workflows and v1 formats remain supported. Incomplete saved recipe links are distinguished from complete recipes in planning context. No embedded AI calls or website scraping are performed.
+
+## Tests and limits
+JavaScript syntax, planner helper tests, simulated UI event tests (including recipe-to-week, metadata save, bookmark import, independent dish save, and Firebase record round-trip), sync-core tests and mocked authentication tests passed. The browser executable is missing in the build environment, so real desktop/iPhone visual checks and the live Firebase service have not been tested. Test the release on both devices after deployment. The package includes a browser regression script for an environment with functional Chromium and Playwright.
+Always verify ingredient labels, dietary suitability, allergens, cross-contact and quantities. The app and AI are not safety certifications.

@@ -60,3 +60,48 @@ h1{font-weight:740;letter-spacing:-.035em}h2{font-weight:700;letter-spacing:-.02
 button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:760px){.week-grid{grid-template-columns:1fr}.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-tile{min-height:95px;padding:13px}.plan-toolbar{align-items:stretch}.plan-toolbar .row{gap:5px}.plan-toolbar button{font-size:12px;padding:6px 9px}.plan-entry{align-items:flex-start}.entry-actions{max-width:42%}}
 @media(max-width:420px){.entry-title{font-size:14px}.entry-actions button{font-size:11px}.week-control button{font-size:12px}.home-tile b{font-size:15px}.grid.filter-grid{grid-template-columns:1fr 1fr}main{padding-top:16px}.brand{font-size:14px}}
+
+/* 1.5.1: quick-first controls and readable, touch-friendly cookbook */
+[hidden]{display:none!important}
+.recipe-title{border:0;background:transparent;padding:5px 0;min-height:44px;text-align:left;font-size:16px!important;font-weight:700;color:var(--green);overflow-wrap:anywhere;white-space:normal}
+.cookbook-row{align-items:flex-start;padding:10px 0;gap:12px}
+.cookbook-row .recipe-title{padding:3px 0;margin:0;min-height:30px}
+.quick-plan{position:relative;flex:0 0 auto;padding:0;margin:0;border:0;background:transparent;max-width:100%}
+.quick-plan>summary{display:flex;align-items:center;gap:6px;list-style:none;padding:9px 11px;border:1px solid #91aa9c;border-radius:9px;background:#edf5ee;color:var(--green);min-height:44px;font-size:13px;white-space:nowrap}
+.quick-plan>summary::-webkit-details-marker{display:none}
+.quick-plan>summary::after{content:"▾";font-size:11px}
+.quick-plan[open]>summary::after{content:"▴"}
+.quick-plan-options{position:absolute;z-index:3;right:0;top:calc(100% + 5px);background:#fff;box-shadow:0 6px 22px #213f3026;border:1px solid var(--line);border-radius:12px;padding:12px;width:min(255px,82vw);display:grid;gap:6px}
+.quick-plan-options button{min-height:44px;text-align:left;font-size:14px!important}
+.quick-plan-options small{margin-bottom:4px}
+.row>.quick-plan .quick-plan-options{right:auto;left:0}
+.context-help,.filter-tools{padding:10px 13px;background:transparent;border:1px solid var(--line)}
+.context-help summary,.filter-tools summary{color:var(--green);font-size:14px;min-height:32px;display:flex;align-items:center}
+.context-help summary::before,.filter-tools summary::before{content:"▸";margin-right:7px}
+.context-help[open] summary::before,.filter-tools[open] summary::before{content:"▾"}
+.context-help>div{padding:4px 2px;color:var(--muted)}
+.idea-pool h2{margin:0}.idea-pool .entry-actions{max-width:none}
+.day-more{padding:0;margin:0;border:0;background:transparent}
+.day-more summary{font-size:13px;padding:6px 8px;min-height:40px;display:flex;align-items:center}
+.day-more[open]{display:flex;align-items:center}
+.day-actions button,.entry-actions button{min-height:42px}
+#p-bookmark-form textarea{min-height:70px}
+#p-recipe-import small{overflow-wrap:anywhere}
+#p-recipe-import span{min-width:0;overflow-wrap:anywhere}
+#p-own-recipe details{margin:0;padding:12px}
+#p-own-recipe details label{margin-top:12px}
+#p-own-recipe textarea{min-height:65px}
+#p-combo-form{max-width:700px}
+.recipe-chapter{margin-bottom:8px;overflow-wrap:anywhere}
+.legacy-bundles{background:#f8f9f6}
+@media(max-width:680px){
+ .cookbook-row{gap:8px}
+ .quick-plan>summary{font-size:13px;padding:8px 9px}
+ .row>.quick-plan .quick-plan-options{left:auto;right:0}
+ .idea-pool .entry-actions{max-width:48%}
+ .plan-toolbar{padding:10px}
+ .plan-toolbar button{min-height:40px}
+ .recipe-title{font-size:16px!important}
+ input:not([type=checkbox]),select,textarea{font-size:16px}
+}
+@media print{.quick-plan,.context-help,.filter-tools,.day-more{display:none!important}}
