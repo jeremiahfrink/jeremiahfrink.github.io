@@ -24,6 +24,18 @@
   #root > :not(.app-footer) { flex:1 0 auto; min-height:0!important; }
   .app-footer { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; column-gap:12px; row-gap:4px; padding:15px 12px; border-top:1px solid #e2e8f0; background:#fff; color:#64748b; font-size:12px; text-align:center; overflow-wrap:anywhere; }
   .app-footer a { color:#475569; }
+  .daily-routines-panel{min-width:0}
+  .daily-routines-header{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
+  .routines-health-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;min-height:36px;border-radius:8px;background:#0f766e;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .routine-day-entry{background:#fff;border:1px solid #d1fae5;border-radius:7px;padding:3px 7px;min-width:0}
+  .routine-day-row{display:flex;align-items:center;min-width:0;gap:5px}
+  .routine-time-label{font-size:11px;color:#64748b;flex:0 0 60px}
+  .routine-check{display:flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+  .routine-check input{width:18px;height:18px;flex-shrink:0;accent-color:#0f766e}
+  .routine-check span{overflow-wrap:anywhere;min-width:0}
+  .routine-days,.routine-field-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+  .routine-field-row label{font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  @media(max-width:650px){.routine-day-row{gap:4px}.routine-time-label{flex-basis:52px;font-size:10px}.routine-check{min-height:44px}.routine-settings input,.routine-settings select{font-size:16px!important}.routines-health-link{min-height:44px}.routine-days button{min-height:38px}.daily-routines-header button{min-height:40px}}
   .myday{min-width:0}
   .myday-date-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .myday-date-nav button{min-height:42px}
@@ -165,7 +177,7 @@
 const { useState, useEffect, useRef, useMemo } = React;
 // Release convention: major releases advance the integer, minor tweaks advance .1.
 // AI integration is reserved for the next decade boundary (30.0 from 24.x).
-const APP_VERSION = "24.0";
+const APP_VERSION = "24.1";
 const COPYRIGHT_YEAR = 2027;
 const CONTACT_EMAIL = "jeremiah@impactedvisors.org";
 function AppFooter() {
@@ -940,7 +952,10 @@ function clockMinute(t) { if (!validStart(t)) return null; const [h,m]=t.split("
 function displayClock(n) { if(n===null)return ""; const h=Math.floor(n/60)%24,m=n%60; return ((h+11)%12+1)+":"+String(m).padStart(2,"0")+(h>=12?" PM":" AM")+(n>=1440?" +1d":""); }
 function levelLabel(level) { return level==="must"?"★1 Must":"★2 Flex"; }
 const DEFAULT_ROUTINES = [];
-function cleanRoutine(r) { return {id:String(r.id),name:String(r.name||"Routine"),minutes:boundedMinutes(r.minutes),start:validStart(r.start)?r.start:"",level:r.level==="flex"?"flex":"must"}; }
+function cleanRoutine(r) {
+  const weekdays=Array.isArray(r.weekdays)?[...new Set(r.weekdays.filter(d=>Number.isInteger(d)&&d>=0&&d<=6))]:[0,1,2,3,4,5,6];
+  return {id:String(r.id),name:String(r.name||"Routine"),minutes:boundedMinutes(r.minutes),start:validStart(r.start)?r.start:"",level:r.level==="flex"?"flex":"must",weekdays};
+}
 function liveSettings(prefs) {
   const p=prefs||{};
   const records=Array.isArray(p.projectRecords)?p.projectRecords.filter(r=>r && hasProject(r.name)).map(r=>({...PROJECT_DEFAULT,...r,categories:Array.isArray(r.categories)?r.categories.filter(c=>typeof c==="string"):[]})):[];
@@ -961,8 +976,26 @@ function normalizeImportedTasks(rows) {
     return {...t,TaskID:id,Project:typeof t.Project==="string"?t.Project:"",Status:STATUSES.includes(t.Status)?t.Status:"Not Started",Priority:PRIORITIES.includes(t.Priority)?t.Priority:"","Focus Week":validDay(t["Focus Week"])?monday(t["Focus Week"]):"","Focus Level":["must","flex"].includes(t["Focus Level"])?t["Focus Level"]:""};
   });
 }
-function routineItem(t) { return {id:"routine:"+t.id,kind:"routine",templateId:t.id,name:t.name,minutes:t.minutes,start:t.start,level:t.level,done:false}; }
-function dayPlan(days,date,templates) { return days[date]||{budgetMinutes:null,items:templates.map(routineItem)}; }
+function routineItem(t) { return {id:"routine:"+t.id,kind:"routine",templateId:t.id,name:t.name,minutes:t.minutes,start:t.start,level:t.level,done:false,skipped:false,customSchedule:false}; }
+function routineMatchesDate(t,date) {
+  const [y,m,d]=date.split("-").map(Number),weekday=new Date(y,m-1,d).getDay();
+  return (Array.isArray(t.weekdays)?t.weekdays:[0,1,2,3,4,5,6]).includes(weekday);
+}
+function dayPlan(days,date,templates) {
+  const saved=days[date]||{budgetMinutes:null,items:[]};
+  // Past days retain only their saved snapshots; today's and future days use scheduled defaults.
+  // No task documents are generated, and skipped/completed routines never roll forward.
+  if(date<localDay()||!validDay(date))return saved;
+  const scheduled=templates.filter(t=>routineMatchesDate(t,date)),byId=new Map(scheduled.map(t=>[t.id,t]));
+  const items=saved.items.filter(i=>i.kind!=="routine"||i.done||i.skipped||byId.has(i.templateId||i.id.replace(/^routine:/,""))).map(i=>{
+    if(i.kind!=="routine"||i.done||i.skipped)return i;
+    const t=byId.get(i.templateId||i.id.replace(/^routine:/,""));
+    // Legacy instances retain explicitly planned times; new instances with no day-specific override follow defaults.
+    return t&&i.customSchedule===false?{...i,name:t.name,minutes:t.minutes,start:t.start}:i;
+  });
+  scheduled.forEach(t=>{if(!items.some(i=>i.kind==="routine"&&(i.templateId===t.id||i.id==="routine:"+t.id)))items.push(routineItem(t));});
+  return {...saved,items};
+}
 function taskPlanItem(task,level) { return {id:"task:"+task.TaskID,kind:"task",taskId:task.TaskID,level,start:"",minutes:planMinutes(task)}; }
 function patchDay(days,date,templates,fn) { const before=dayPlan(days,date,templates);return {...days,[date]:fn(before)}; }
 const FocusContext=React.createContext(null);
@@ -994,10 +1027,74 @@ function FocusQuick({task}) {
 }
 const planPanel={background:"#fff",border:"1px solid #e2e8f0",borderRadius:13,padding:12,minWidth:0};
 const planControl={border:"1px solid #cbd5e1",borderRadius:7,padding:"7px 8px",font:"inherit",fontSize:12,color:"#334155",background:"#fff",minWidth:0,maxWidth:"100%"};
+const ROUTINE_WEEKDAYS=[1,2,3,4,5,6,0];
+const ROUTINE_DAY_LABELS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const HEALTH_TRACKER_URL="https://www.impactedvisors.org/projects/health/";
+function RoutineDayButtons({days,onChange,label}){
+  return <div className="routine-days" role="group" aria-label={label}>
+    {ROUTINE_WEEKDAYS.map(d=><button key={d} type="button" aria-pressed={days.includes(d)} aria-label={(days.includes(d)?"Remove ":"Add ")+ROUTINE_DAY_LABELS[d]+" for "+label} onClick={()=>onChange(days.includes(d)?days.filter(n=>n!==d):[...days,d])} style={{...(days.includes(d)?projectPrimary:projectBtn),padding:"6px 7px",fontSize:11}}>{ROUTINE_DAY_LABELS[d]}</button>)}
+    <button type="button" onClick={()=>onChange([...ROUTINE_WEEKDAYS])} style={{...projectBtn,fontSize:11,padding:"6px 7px"}}>Every day</button>
+  </div>;
+}
+function RoutineSettings({templates,setTemplates}){
+  const [name,setName]=useState("");
+  const [start,setStart]=useState("");
+  const [minutes,setMinutes]=useState(15);
+  const [weekdays,setWeekdays]=useState([...ROUTINE_WEEKDAYS]);
+  const [editing,setEditing]=useState(null);
+  const [draft,setDraft]=useState(null);
+  function add(e){
+    e.preventDefault();if(!name.trim()||!weekdays.length)return;
+    const t=cleanRoutine({id:"r-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name:name.trim(),minutes,start,weekdays});
+    setTemplates(prev=>[...prev,t]);setName("");setStart("");setMinutes(15);
+  }
+  function save(){if(!draft?.name.trim()||!draft.weekdays.length)return;setTemplates(prev=>prev.map(t=>t.id===editing?cleanRoutine({...draft,name:draft.name.trim()}):t));setEditing(null);setDraft(null);}
+  return <div className="routine-settings" style={{display:"grid",gap:9,padding:9,background:"#f8fafc",border:"1px solid #e2e8f0",borderRadius:9}}>
+    <strong style={{fontSize:13}}>Routine defaults</strong>
+    <span style={{fontSize:11,color:"#64748b"}}>Repeats on selected days. Changes apply to today and future days; individual time adjustments and past records stay intact.</span>
+    {templates.map(t=><div key={t.id} style={{background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,padding:8,display:"grid",gap:6}}>
+      {editing===t.id&&draft?<><input aria-label={"Edit routine name "+t.name} value={draft.name} onChange={e=>setDraft(v=>({...v,name:e.target.value}))} style={{...planControl,width:"100%"}}/><div className="routine-field-row"><label>Default time <input aria-label={"Default time for "+t.name} type="time" value={draft.start} onChange={e=>setDraft(v=>({...v,start:e.target.value}))} style={planControl}/></label><label>Minutes <input aria-label={"Default minutes for "+t.name} type="number" min="0" max="1440" value={draft.minutes} onChange={e=>setDraft(v=>({...v,minutes:e.target.value}))} style={{...planControl,width:78}}/></label></div><RoutineDayButtons days={draft.weekdays} onChange={v=>setDraft(d=>({...d,weekdays:v}))} label={t.name}/><div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button type="button" style={projectPrimary} disabled={!draft.name.trim()||!draft.weekdays.length} onClick={save}>Save routine</button><button type="button" style={projectBtn} onClick={()=>{setEditing(null);setDraft(null);}}>Cancel</button></div></>:
+      <div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}><div style={{flex:1,minWidth:90,overflowWrap:"anywhere"}}><strong style={{fontSize:13}}>{t.name}</strong><div style={{fontSize:11,color:"#64748b"}}>{t.start?displayClock(clockMinute(t.start)):"No time"} · {durationText(t.minutes)} · {t.weekdays.length===7?"Every day":ROUTINE_WEEKDAYS.filter(d=>t.weekdays.includes(d)).map(d=>ROUTINE_DAY_LABELS[d]).join(", ")}</div></div><button type="button" style={{...projectBtn,padding:"6px 8px"}} aria-label={"Edit routine "+t.name} onClick={()=>{setEditing(t.id);setDraft({...t,weekdays:[...t.weekdays]});}}>Edit</button><button type="button" style={{...projectBtn,padding:"6px 8px",color:"#991b1b",background:"#fef2f2"}} aria-label={"Delete routine "+t.name} onClick={()=>{if(confirm("Remove this recurring routine? Past records and completed entries will be kept.")){setTemplates(prev=>prev.filter(r=>r.id!==t.id));}}}>Remove</button></div>}
+    </div>)}
+    <form onSubmit={add} style={{display:"grid",gap:7}}>
+      <input aria-label="New daily routine" placeholder="e.g. Morning workout" value={name} onChange={e=>setName(e.target.value)} style={{...planControl,width:"100%"}}/>
+      <div className="routine-field-row"><label>Default time <input aria-label="New routine start time" type="time" value={start} onChange={e=>setStart(e.target.value)} style={planControl}/></label><label>Minutes <input aria-label="New routine minutes" type="number" min="0" max="1440" value={minutes} onChange={e=>setMinutes(e.target.value)} style={{...planControl,width:78}}/></label></div>
+      <RoutineDayButtons days={weekdays} onChange={setWeekdays} label="new routine"/>
+      <button type="submit" style={projectPrimary} disabled={!name.trim()||!weekdays.length}>Add routine</button>
+    </form>
+  </div>;
+}
+function DailyRoutinesPanel({date,items,templates,setTemplates,position,setPosition,updateDay,runAction}){
+  const [open,setOpen]=useState(true);
+  const [settings,setSettings]=useState(false);
+  const [editing,setEditing]=useState(null);
+  const [draft,setDraft]=useState({start:"",minutes:0});
+  const ordered=[...items].sort((a,b)=>(clockMinute(a.start)??1440)-(clockMinute(b.start)??1440));
+  const active=ordered.filter(i=>!i.skipped);
+  const finished=active.filter(i=>i.done).length;
+  const pending=active.filter(i=>!i.done).reduce((n,i)=>n+i.minutes,0);
+  const skipped=ordered.filter(i=>i.skipped).length;
+  function patch(i,changes){updateDay(date,p=>({...p,items:p.items.map(r=>r.id===i.id?{...r,...changes}:r)}));}
+  return <section className="daily-routines-panel" aria-label="Daily Routines" style={{...planPanel,background:"#f0fdfa",borderColor:"#a7f3d0",display:"grid",gap:7}}>
+    <div className="daily-routines-header"><button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{display:"flex",alignItems:"center",gap:6,border:0,background:"none",padding:0,color:"#115e59",font:"inherit",fontWeight:750,cursor:"pointer",textAlign:"left",minHeight:36}}>{open?<IconChevronUp size={15}/>:<IconChevronDown size={15}/>} Daily Routines</button><span style={{fontSize:11,color:"#0f766e",fontWeight:650}}>{finished}/{active.length} done{skipped?" · "+skipped+" skipped":""}{pending?" · "+durationText(pending)+" left":""}</span><a className="routines-health-link" href={HEALTH_TRACKER_URL} target="_blank" rel="noopener" title="Open your separate health tracker">Health tracker ↗</a><button type="button" style={{...projectBtn,color:"#115e59",background:"#ccfbf1",fontSize:11,padding:"6px 8px"}} aria-expanded={settings} onClick={()=>{setSettings(v=>!v);setOpen(true);}}>{settings?"Close settings":"Settings"}</button></div>
+    {settings&&open&&<><label style={{display:"flex",alignItems:"center",gap:7,flexWrap:"wrap",fontSize:12,color:"#475569"}}>Panel position <select aria-label="Routine panel position" value={position} onChange={e=>setPosition(e.target.value)} style={planControl}><option value="top">Above tasks</option><option value="bottom">Below tasks</option></select></label><RoutineSettings templates={templates} setTemplates={setTemplates}/></>}
+    {open&&<div style={{display:"grid",gap:4}}>
+      {ordered.map(i=><div key={i.id} className="routine-day-entry" style={{opacity:i.skipped?.65:1}}>
+        <div className="routine-day-row">
+          <span className="routine-time-label">{i.start?displayClock(clockMinute(i.start)):"No time"}</span>
+          <label className="routine-check"><input aria-label={"Complete routine "+i.name} type="checkbox" checked={!!i.done} disabled={!!i.skipped} onChange={()=>runAction(date,i,"complete")}/><span style={{textDecoration:i.done?"line-through":"none"}}>{i.name}</span></label>
+          <span style={{fontSize:11,color:"#64748b",whiteSpace:"nowrap"}}>{i.skipped?"Skipped":i.minutes?durationText(i.minutes):""}</span>
+          {i.skipped?<button type="button" style={projectBtn} onClick={()=>patch(i,{skipped:false})} aria-label={"Restore routine "+i.name}>Restore</button>:<button type="button" className="myday-icon" aria-label={"Routine actions "+i.name} title="Adjust or skip this routine" aria-expanded={editing===i.id} onClick={()=>{if(editing===i.id)setEditing(null);else{setEditing(i.id);setDraft({start:i.start||"",minutes:i.minutes});}}}><CompactIcon kind="menu"/></button>}
+        </div>
+        {editing===i.id&&!i.skipped&&<div className="myday-inline-panel"><label>Time <input aria-label={"Routine time for "+i.name} type="time" value={draft.start} onChange={e=>setDraft(v=>({...v,start:e.target.value}))} style={planControl}/></label><label>Minutes <input aria-label={"Routine minutes for "+i.name} type="number" min="0" max="1440" value={draft.minutes} onChange={e=>setDraft(v=>({...v,minutes:e.target.value}))} style={{...planControl,width:75}}/></label><button type="button" style={projectBtn} onClick={()=>setDraft(v=>({...v,start:""}))}>Clear time</button><button type="button" style={projectPrimary} onClick={()=>{patch(i,{start:validStart(draft.start)?draft.start:"",minutes:boundedMinutes(draft.minutes),customSchedule:true});setEditing(null);}}>Save for this day</button>{!i.done&&<button type="button" style={projectBtn} onClick={()=>{patch(i,{skipped:true,done:false});setEditing(null);}}>Skip this day</button>}<button type="button" style={projectBtn} onClick={()=>setEditing(null)}>Close</button></div>}
+      </div>)}
+      {!ordered.length&&<span style={{fontSize:12,color:"#0f766e"}}>{templates.length?"No routines scheduled for this day.":"Add your repeating routines in Settings."}</span>}
+    </div>}
+  </section>;
+}
+
 function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,weeklyBudgets,setWeeklyBudget,dayOrder,setDayOrder,hideCompleted,setHideCompleted,date,setDate,mode,setMode,templates,setTemplates,days,updateDay,assignWeek,assignDay,removeDayItem,moveDayToWeek,carryDay,editTask,toggleDone}) {
   const [showRoutines,setShowRoutines]=useState(false);
-  const [routineName,setRoutineName]=useState("");
-  const [routineMins,setRoutineMins]=useState(15);
   const [search,setSearch]=useState("");
   const [chooseTask,setChooseTask]=useState("");
   const [weeklySource,setWeeklySource]=useState("project");
@@ -1057,7 +1154,7 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
     return reasons.length?{name,reasons}:null;
   }).filter(Boolean);
   const planDates=id=>Object.entries(days).filter(([d,p])=>d>=week&&d<=weekEnd&&p.items.some(i=>i.kind==="task"&&i.taskId===id)).map(([d])=>d).sort();
-  const items=current.items.filter(i=>i.kind==="routine"||(byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes"));
+  const items=current.items.filter(i=>i.kind==="routine"?!i.skipped:(byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes"));
   const completed=i=>i.kind==="routine"?!!i.done:byId.get(i.taskId)?.Status==="Done";
   // Sorting by time is a view preference, not a destructive reorder of the saved day.
   const shown=items.filter(i=>!hideCompleted||!completed(i));
@@ -1077,7 +1174,7 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
     p.items.forEach(i=>{if(i.kind==="task"&&active(byId.get(i.taskId))&&inFilter(byId.get(i.taskId))&&!items.some(x=>x.taskId===i.taskId)&&!carry.has(i.taskId)&&!Object.entries(days).some(([later,v])=>later>=date&&v.items.some(x=>x.taskId===i.taskId)))carry.set(i.taskId,{date:d,item:i});});
   });
   const candidates=tasks.filter(t=>active(t)&&inFilter(t)&&(!search||((t.Task||"")+" "+(t.Project||"")).toLowerCase().includes(search.toLowerCase())));
-  function patchItem(id,changes) {updateDay(date,p=>({...p,items:p.items.map(i=>i.id===id?{...i,...changes}:i)}));}
+  function patchItem(id,changes) {updateDay(date,p=>({...p,items:p.items.map(i=>i.id===id?{...i,...changes,...(i.kind==="routine"&&("start" in changes||"minutes" in changes)?{customSchedule:true}:{})}:i)}));}
   function reorder(id,other) {
     if(dayOrder==="time"||id===other)return;
     updateDay(date,p=>{const arr=[...p.items],idx=arr.findIndex(i=>i.id===id);if(idx<0)return p;const [item]=arr.splice(idx,1);const target=arr.findIndex(i=>i.id===other);if(target<0)return p;arr.splice(target,0,item);return {...p,items:arr};});
@@ -1159,10 +1256,6 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
       {!!attentionProjects.length&&<section style={{...planPanel,display:"grid",gap:8}}><button aria-expanded={showAttention} onClick={()=>setShowAttention(v=>!v)} style={{...projectBtn,textAlign:"left",background:"#f8fafc",color:"#475569"}}>{showAttention?"▾":"▸"} Projects needing attention ({attentionProjects.length})</button>{showAttention&&attentionProjects.map(p=><div key={p.name} style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",borderBottom:"1px solid #e2e8f0",paddingBottom:6}}><strong style={{fontSize:13,flex:"1 1 120px"}}>{p.name}</strong><span style={{fontSize:12,color:"#92400e",flex:"2 1 140px"}}>{p.reasons.join(" · ")}</span><button style={projectBtn} onClick={()=>openProject(p.name)}>Review tasks</button></div>)}</section>}
     </>;
   }
-  function addRoutine(){
-    const n=routineName.trim();if(!n)return;
-    setTemplates(prev=>[...prev,{id:"r-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),name:n,minutes:boundedMinutes(routineMins),start:"",level:"must"}]);setRoutineName("");setRoutineMins(15);
-  }
   return <div className="plan-workspace" style={{display:"grid",gap:12}}>
     <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
       <h2 style={{fontSize:22,margin:0,flex:1}}>Focus &amp; Plan</h2>
@@ -1197,11 +1290,7 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
           {!!noEstimate&&<span style={{fontSize:11,color:"#92400e"}}>{noEstimate} planned task(s) have no duration yet.</span>}
           {over&&<span style={{fontSize:12,color:"#92400e"}}>Overplanned is okay. Add or schedule work as needed.</span>}
         </div>
-        {showRoutines&&<div style={{...planPanel,display:"grid",gap:8}}><strong style={{fontSize:13}}>Daily routine templates</strong><p style={{fontSize:11,color:"#64748b"}}>Defaults appear in new day plans. Editing templates won't change existing days. Routines can be reordered, timed and completed separately.</p>
-          {templates.map(t=><div key={t.id} style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}><input aria-label="Routine name" value={t.name} onChange={e=>setTemplates(prev=>prev.map(r=>r.id===t.id?{...r,name:e.target.value}:r))} style={{...planControl,flex:1}}/><input aria-label={"Duration for "+t.name} type="number" min="0" max="1440" value={t.minutes} onChange={e=>setTemplates(prev=>prev.map(r=>r.id===t.id?{...r,minutes:boundedMinutes(e.target.value)}:r))} style={{...planControl,width:65}}/><span style={{fontSize:11}}>min</span><button style={projectBtn} onClick={()=>setTemplates(prev=>prev.filter(r=>r.id!==t.id))}>Remove</button></div>)}
-          <div style={{display:"flex",flexWrap:"wrap",gap:6}}><input aria-label="New daily routine" placeholder="e.g. End-of-day review" value={routineName} onChange={e=>setRoutineName(e.target.value)} style={{...planControl,flex:1}}/><input aria-label="New routine minutes" type="number" min="0" max="1440" value={routineMins} onChange={e=>setRoutineMins(e.target.value)} style={{...planControl,width:65}}/><button style={projectBtn} onClick={addRoutine} disabled={!routineName.trim()}>Add default</button></div>
-          <button style={projectBtn} onClick={()=>updateDay(date,p=>({...p,items:[...p.items,...templates.filter(t=>!p.items.some(i=>i.id==="routine:"+t.id)).map(routineItem)]}))}>Add missing defaults to this day</button>
-        </div>}
+        {showRoutines&&<RoutineSettings templates={templates} setTemplates={setTemplates}/>}
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>{["must","flex"].map(level=><div key={level} {...dropProps("day:"+level)} style={{border:"1.5px dashed #cbd5e1",borderRadius:9,padding:10,background:level==="must"?"#fef2f2":"#fffbeb",textAlign:"center",fontSize:12,fontWeight:700,color:level==="must"?"#991b1b":"#92400e",...dropStyle("day:"+level)}}>{level==="must"?"★1 Must do":"★2 Can flex"}<div style={{fontSize:10,fontWeight:400}}>Drop tasks here</div></div>)}</div>
         <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}><span style={{fontSize:12,color:"#64748b",flex:1}}>Order by</span><div className="plan-order-options" role="group" aria-label="Daily plan order"><button aria-pressed={dayOrder==="manual"} style={{...(dayOrder==="manual"?projectPrimary:projectBtn),fontSize:12,padding:"6px 10px"}} onClick={()=>setDayOrder("manual")}>Manual order</button><button aria-pressed={dayOrder==="time"} style={{...(dayOrder==="time"?projectPrimary:projectBtn),fontSize:12,padding:"6px 10px"}} onClick={()=>setDayOrder("time")}>Start time</button></div></div>
         {dayOrder==="time"&&<span style={{fontSize:11,color:"#64748b"}}>Earliest start first; items without a start time appear at the bottom. Switch to manual order to rearrange.</span>}
@@ -1211,7 +1300,7 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
           const idx=current.items.findIndex(x=>x.id===i.id);
           return <div key={i.id} draggable onDragStart={e=>startDrag(e,{kind:"row",itemId:i.id,taskId:i.taskId})} onDragEnd={finishDrag} {...(dayOrder==="manual"?dropProps("row:"+i.id):{})} style={{...planPanel,padding:9,display:"grid",gap:7,borderColor:overlaps.has(i.id)?"#fbbf24":"#e2e8f0",opacity:done?.65:1,...dropStyle("row:"+i.id)}}>
             <div style={{display:"flex",alignItems:"flex-start",gap:7}}>{dayOrder==="manual"&&<span title="Drag to reorder" style={{color:"#94a3b8",cursor:"grab",flexShrink:0}}>⋮⋮</span>}<input aria-label={"Complete "+title} type="checkbox" checked={done} onChange={()=>task?toggleDone(task.TaskID):patchItem(i.id,{done:!done})} style={{marginTop:3,accentColor:"#4f46e5",flexShrink:0}}/>
-              <div style={{flex:1,minWidth:0}}>{task?<button style={{border:"none",background:"none",font:"inherit",fontWeight:650,cursor:"pointer",textAlign:"left",padding:0,color:"#1e293b",overflowWrap:"anywhere"}} onClick={()=>editTask(task)}>{title}</button>:<strong style={{overflowWrap:"anywhere"}}>{title}</strong>}<div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center",fontSize:11,color:"#64748b",marginTop:3}}>{task?projectBucketLabel(projectBucket(task)):"Daily routine"}<span style={focusChip(i.level)}>{levelLabel(i.level)}</span>{task&&task["Focus Week"]&&<span style={focusChip(task["Focus Level"],true)}>{levelLabel(task["Focus Level"])} week</span>}</div></div>
+              <div style={{flex:1,minWidth:0}}>{task?<button style={{border:"none",background:"none",font:"inherit",fontWeight:650,cursor:"pointer",textAlign:"left",padding:0,color:"#1e293b",overflowWrap:"anywhere"}} onClick={()=>editTask(task)}>{title}</button>:<strong style={{overflowWrap:"anywhere"}}>{title}</strong>}<div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center",fontSize:11,color:"#64748b",marginTop:3}}>{task?projectBucketLabel(projectBucket(task)):"Daily routine"}{task&&<span style={focusChip(i.level)}>{levelLabel(i.level)}</span>}{task&&task["Focus Week"]&&<span style={focusChip(task["Focus Level"],true)}>{levelLabel(task["Focus Level"])} week</span>}</div></div>
               {dayOrder==="manual"&&<div style={{display:"flex",gap:2}}><button style={{...projectBtn,padding:"3px 6px"}} aria-label={"Move "+title+" up"} disabled={idx===0} onClick={()=>step(i.id,-1)}>↑</button><button style={{...projectBtn,padding:"3px 6px"}} aria-label={"Move "+title+" down"} disabled={idx===current.items.length-1} onClick={()=>step(i.id,1)}>↓</button></div>}
             </div>
             <div className="plan-time-inputs" onDragStart={e=>{e.stopPropagation();e.preventDefault();}} style={{display:"flex",gap:7,flexWrap:"wrap",alignItems:"center",fontSize:11,color:"#64748b"}}>
@@ -1221,7 +1310,7 @@ function PlanWorkspace({saveNotes,openMyDayQuick,tasks,records,category,starred,
               {i.start&&<button style={{...projectBtn,padding:"3px 5px",fontSize:10}} onClick={()=>patchItem(i.id,{start:""})}>Clear time</button>}
               {overlaps.has(i.id)&&<span style={{color:"#92400e",fontWeight:650}}>Overlap</span>}
             </div>
-            <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}><select aria-label={"Daily commitment for "+title} value={i.level} onChange={e=>patchItem(i.id,{level:e.target.value})} style={{...planControl,padding:"4px 6px"}}><option value="must">★1 Must do</option><option value="flex">★2 Can flex</option></select>
+            <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>{task&&<select aria-label={"Daily commitment for "+title} value={i.level} onChange={e=>patchItem(i.id,{level:e.target.value})} style={{...planControl,padding:"4px 6px"}}><option value="must">★1 Must do</option><option value="flex">★2 Can flex</option></select>}
               {task&&<select aria-label={"Move planned "+title} value="" onChange={e=>{if(e.target.value==="must"||e.target.value==="flex")moveDayToWeek(date,task.TaskID,week,e.target.value);if(e.target.value==="next")carryDay(date,shiftDay(date,1),task.TaskID,i.level);}} style={{...planControl,padding:"4px 6px"}}><option value="">Move…</option><option value="must">★1 Back to week</option><option value="flex">★2 Back to week</option><option value="next">Next day</option></select>}
               <button style={{...projectBtn,padding:"4px 6px",fontSize:11,color:"#64748b",background:"#f1f5f9",marginLeft:"auto"}} onClick={()=>removeDayItem(date,i.id)}>Remove from day</button></div>
             {task&&<PlanningNotes task={task} onSave={saveNotes}/>}
@@ -1253,7 +1342,7 @@ function PlanningNotes({task,onSave}){
   const has=!!String(task.Notes||"").trim();
   return <div style={{display:"grid",gap:5,minWidth:0}}><button aria-expanded={open} aria-label={"Notes for "+task.Task} title="View or edit notes" onClick={()=>setOpen(v=>!v)} style={{...projectBtn,justifySelf:"start",padding:"4px 7px",fontSize:11,display:"flex",alignItems:"center",gap:4,color:has?"#4338ca":"#64748b",background:has?"#eef2ff":"#f1f5f9"}}><CompactIcon kind="notes" size={14}/>{has?"Notes":"Add notes"}</button>{open&&<InlineNotesEditor task={task} onSave={onSave} onClose={()=>setOpen(false)}/>}</div>;
 }
-function MyDay({initialQuickOpen,tasks,projects,days,templates,date,setDate,hideCompleted,setHideCompleted,updateDay,editTask,saveNotes,quickAdd,runAction,undo,undoAction,dismissUndo,defaultView,setDefaultView,openPlanning}){
+function MyDay({initialQuickOpen,tasks,projects,days,templates,setTemplates,routinePosition,setRoutinePosition,date,setDate,hideCompleted,setHideCompleted,updateDay,editTask,saveNotes,quickAdd,runAction,undo,undoAction,dismissUndo,defaultView,setDefaultView,openPlanning}){
   const [mustOnly,setMustOnly]=useState(false);
   const [review,setReview]=useState(false);
   const [panel,setPanel]=useState(null);
@@ -1270,12 +1359,13 @@ function MyDay({initialQuickOpen,tasks,projects,days,templates,date,setDate,hide
   const [minuteDraft,setMinuteDraft]=useState(15);
   const today=localDay(),current=dayPlan(days,date,templates);
   const byId=new Map(tasks.map(t=>[t.TaskID,t]));
-  const items=current.items.filter(i=>i.kind==="routine"||(byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes"));
+  const routineItems=current.items.filter(i=>i.kind==="routine");
+  const items=current.items.filter(i=>i.kind==="task"&&byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes");
   const done=i=>i.kind==="routine"?!!i.done:byId.get(i.taskId)?.Status==="Done";
   const ordered=[...items].sort((a,b)=>(clockMinute(a.start)??1440)-(clockMinute(b.start)??1440));
   const remaining=ordered.filter(i=>!done(i)),mustRemaining=remaining.filter(i=>i.level==="must");
   const workMins=remaining.filter(i=>i.kind==="task").reduce((n,i)=>n+i.minutes,0);
-  const routineMins=remaining.filter(i=>i.kind==="routine").reduce((n,i)=>n+i.minutes,0);
+  const routineMins=routineItems.filter(i=>!i.done&&!i.skipped).reduce((n,i)=>n+i.minutes,0);
   const next=remaining.find(i=>validStart(i.start));
   const shown=ordered.filter(i=>(!hideCompleted&&!review||!done(i))&&(!mustOnly||i.level==="must"));
   const timeLabel=i=>validStart(i.start)?displayClock(clockMinute(i.start)):"Unscheduled";
@@ -1291,6 +1381,7 @@ function MyDay({initialQuickOpen,tasks,projects,days,templates,date,setDate,hide
   function action(i,kind,target){runAction(date,i,kind,target);setPanel(null);}
   function add(e){e.preventDefault();const n=name.trim();if(!n)return;const ok=quickAdd(date,n,project,minutes,level);if(ok){setName("");setQuickError("");quickNameRef.current?.focus();}else setQuickError("Could not add task. Check the date and try again.");}
   const iconButton=(i,kind,label,extra={})=><button type="button" className="myday-icon" aria-label={label+" "+titleOf(i)} title={label} aria-expanded={panel?.id===i.id&&panel.kind===kind} onClick={()=>kind==="edit"?editTask(byId.get(i.taskId)):openPanel(i,kind)} style={extra}><CompactIcon kind={kind}/></button>;
+  const routinePanel=<DailyRoutinesPanel key={date} date={date} items={routineItems} templates={templates} setTemplates={setTemplates} position={routinePosition} setPosition={setRoutinePosition} updateDay={updateDay} runAction={runAction}/>;
   return <section className="myday" style={{display:"grid",gap:12,maxWidth:1000,margin:"0 auto"}}>
     <div className="myday-top" style={{...planPanel,display:"grid",gap:8}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap"}}><h2 style={{fontSize:22}}>My Day</h2><span style={{fontSize:12,color:"#64748b",fontWeight:650}}>{items.filter(done).length} of {items.length} done</span><button style={{...projectBtn,fontSize:11,padding:"6px 9px"}} onClick={()=>setDefaultView(defaultView==="myday"?"list":"myday")}>{defaultView==="myday"?"✓ Default view":"Make default"}</button></div>
@@ -1301,6 +1392,7 @@ function MyDay({initialQuickOpen,tasks,projects,days,templates,date,setDate,hide
     </div>
     {undo&&<div className="myday-undo" role="status"><span>{undo.label}</span><button style={projectBtn} onClick={undoAction}>Undo</button><button className="myday-icon" aria-label="Dismiss undo" onClick={dismissUndo}><IconX size={16}/></button></div>}
     {review&&<div style={{...planPanel,fontSize:12,color:"#475569"}}>Review unfinished tasks. Use the move controls to reschedule, return to the week or leave unplanned. Deadlines stay unchanged.</div>}
+    {routinePosition==="top"&&routinePanel}
     <div style={{display:"grid",gap:6}}>
     {shown.map(i=>{
       const task=i.kind==="task"?byId.get(i.taskId):null,complete=done(i),title=titleOf(i),hasNotes=!!String(task?.Notes||"").trim(),kind=panel?.id===i.id?panel.kind:null;
@@ -1322,6 +1414,7 @@ function MyDay({initialQuickOpen,tasks,projects,days,templates,date,setDate,hide
     })}
     {!shown.length&&<div style={{...planPanel,color:"#64748b",textAlign:"center",fontSize:13}}>{items.length?"No tasks match this view.":"Nothing planned for this day yet."} {!items.length&&<button style={projectBtn} onClick={openPlanning}>Plan day</button>}</div>}
     </div>
+    {routinePosition==="bottom"&&routinePanel}
     <div className={"myday-quick-dock"+(quickOpen?" quick-open":"")}>
       {quickOpen&&<form onSubmit={add} style={{display:"grid",gap:8,padding:10,background:"#fff",border:"1px solid #cbd5e1",borderRadius:10}}><input autoFocus ref={quickNameRef} aria-label="Quick task name" placeholder="What needs to be done?" value={name} onChange={e=>setName(e.target.value)} style={{...planControl,width:"100%"}}/><div style={{display:"flex",gap:6,flexWrap:"wrap"}}><label style={{flex:"1 1 120px",fontSize:12}}>Project<select aria-label="Quick project" value={project} onChange={e=>setProject(e.target.value)} style={{...planControl,display:"block",width:"100%"}}><option value="">Unassigned</option>{[...new Set([home,...projects])].map(p=><option key={p} value={p}>{p}</option>)}</select></label><label style={{flex:"1 1 100px",fontSize:12}}>Minutes<select aria-label="Quick duration" value={minutes} onChange={e=>setMinutes(Number(e.target.value))} style={{...planControl,display:"block",width:"100%"}}>{[0,5,10,15,30,60,90,120,240].map(m=><option key={m} value={m}>{m===0?"Unestimated":m+" min"}</option>)}</select></label><label style={{flex:"1 1 115px",fontSize:12}}>Focus<select aria-label="Quick focus" value={level} onChange={e=>setLevel(e.target.value)} style={{...planControl,display:"block",width:"100%"}}><option value="must">★1 Must</option><option value="flex">★2 Flexible</option></select></label></div><span style={{fontSize:11,color:"#64748b"}}>Due and planned {date===today?"today":prettyDay(date)} · also assigned to that week.</span>{quickError&&<span role="alert" style={{color:"#b91c1c"}}>{quickError}</span>}<button type="submit" disabled={!name.trim()} style={projectPrimary}>Add to day</button></form>}
       <button style={{...projectPrimary,width:"100%",minHeight:44}} aria-expanded={quickOpen} onClick={()=>setQuickOpen(v=>!v)}>{quickOpen?"Close Quick Add":"+ Quick Add"}</button>
@@ -1338,6 +1431,8 @@ function TaskManager({ user }) {
   const [myDayUndo,setMyDayUndo]=useState(null);
   const [myDayQuick,setMyDayQuick]=useState(false);
   const [myDayTools,setMyDayTools]=useState(false);
+  const [routinePosition,setRoutinePositionState]=useState(()=>{try{return localStorage.getItem("taskmanager-manage-routine-position:"+uid)==="bottom"?"bottom":"top";}catch(e){return "top";}});
+  function setRoutinePosition(v){const value=v==="bottom"?"bottom":"top";setRoutinePositionState(value);try{localStorage.setItem("taskmanager-manage-routine-position:"+uid,value);}catch(e){} }
   const [projectFilter, setProjectFilter] = useState("All");
   const [boardLayout, setBoardLayout] = useState(() => {
     try { return localStorage.getItem("taskmanager-manage-board-layout:" + uid) === "projects" ? "projects" : "status"; } catch (e) { return "status"; }
@@ -1469,7 +1564,7 @@ function TaskManager({ user }) {
       return {...p,items:existing?p.items.map(i=>i.id===existing.id?{...i,level}:i):[...p.items,taskPlanItem(task,level)]};
     });
   }
-  function removeDayItem(date,id){updateDay(date,p=>({...p,items:p.items.filter(i=>i.id!==id)}));}
+  function removeDayItem(date,id){updateDay(date,p=>({...p,items:p.items.flatMap(i=>i.id!==id?[i]:i.kind==="routine"?[{...i,skipped:true,done:false}]:[])}));}
   function moveDayToWeek(date,id,week,level){assignWeek(id,week,level);removeDayItem(date,"task:"+id);}
   function carryDay(from,to,id,level){
     if(!validDay(from)||!validDay(to)||from===to)return;
@@ -2024,7 +2119,7 @@ function TaskManager({ user }) {
         {[CATEGORY_ALL, ...categories, CATEGORY_NONE].map(c => <button key={c || "all-categories"} aria-pressed={category.toLowerCase() === c.toLowerCase()} onClick={() => changeCategory(c)} style={{ ...(category.toLowerCase() === c.toLowerCase() ? projectPrimary : projectBtn), padding: "6px 10px", fontSize: 12 }}>{c === CATEGORY_ALL ? "All categories" : c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}
       </div>}
       {view === "myday" ? (
-        <div className="task-content" style={{padding:"12px 24px"}}><MyDay initialQuickOpen={myDayQuick} tasks={tasks} projects={activeProjects} days={planningDays} templates={routineTemplates} date={planDate} setDate={setPlanDate} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} updateDay={updateDay} editTask={t=>setModal({mode:"edit",task:t})} saveNotes={saveTaskNotes} quickAdd={addQuickDay} runAction={runMyDayAction} undo={myDayUndo} undoAction={undoMyDay} dismissUndo={()=>setMyDayUndo(null)} defaultView={defaultView} setDefaultView={setDefaultView} openPlanning={()=>{setPlanMode("daily");setView("plan");}}/></div>
+        <div className="task-content" style={{padding:"12px 24px"}}><MyDay initialQuickOpen={myDayQuick} tasks={tasks} projects={activeProjects} days={planningDays} templates={routineTemplates} setTemplates={setRoutineTemplates} routinePosition={routinePosition} setRoutinePosition={setRoutinePosition} date={planDate} setDate={setPlanDate} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} updateDay={updateDay} editTask={t=>setModal({mode:"edit",task:t})} saveNotes={saveTaskNotes} quickAdd={addQuickDay} runAction={runMyDayAction} undo={myDayUndo} undoAction={undoMyDay} dismissUndo={()=>setMyDayUndo(null)} defaultView={defaultView} setDefaultView={setDefaultView} openPlanning={()=>{setPlanMode("daily");setView("plan");}}/></div>
       ) : view === "plan" ? (
         <div className="task-content" style={{padding:"16px 24px"}}><PlanWorkspace saveNotes={saveTaskNotes} openMyDayQuick={()=>{setMyDayQuick(true);setView("myday");}} tasks={tasks} records={projectRecords} category={category} starred={starred} weeklyBudgets={weeklyBudgets} setWeeklyBudget={setWeeklyBudget} dayOrder={dayOrder} setDayOrder={setDayOrder} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} date={planDate} setDate={setPlanDate} mode={planMode} setMode={setPlanMode} templates={routineTemplates} setTemplates={setRoutineTemplates} days={planningDays} updateDay={updateDay} assignWeek={assignWeek} assignDay={assignDay} removeDayItem={removeDayItem} moveDayToWeek={moveDayToWeek} carryDay={carryDay} editTask={t=>setModal({mode:"edit",task:t})} toggleDone={toggleDone}/></div>
       ) : view === "projects" ? (
