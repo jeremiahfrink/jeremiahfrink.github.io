@@ -82,6 +82,31 @@
   .plan-daily-grid { display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:12px;align-items:start; }
   .plan-week-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start; }
   .plan-task-card { cursor:grab; }
+  .weekly-review-grid {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+  .weekly-review-grid > * {min-width:0;overflow-wrap:anywhere}
+  .weekly-source-list {display:grid;gap:6px;max-height:65vh;overflow:auto;overscroll-behavior:contain}
+  .weekly-mobile-switch {display:none}
+  .weekly-source-actions {display:flex;gap:6px;flex-wrap:wrap}
+  .weekly-source-actions button {flex:1 1 80px;min-height:36px}
+  .weekly-budget-grid {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .weekly-budget-grid > * {min-width:0}
+  @media (max-width:900px) {
+    .weekly-review-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .weekly-mobile-switch {display:flex;gap:6px;flex-wrap:wrap}
+    .weekly-mobile-switch button {flex:1;min-height:44px}
+    .weekly-review-grid[data-pane="source"] > .weekly-commitment {display:none}
+    .weekly-review-grid[data-pane="plan"] > .weekly-source {display:none!important}
+    .weekly-source {grid-column:1/-1}
+    .weekly-source-list {max-height:none;overflow:visible}
+  }
+  @media (max-width:650px) { .weekly-mobile-switch {position:sticky;top:0;z-index:25;background:#f8f9fc;padding:5px 0} }
+  @media (max-width:600px) {
+    .weekly-review-grid {grid-template-columns:minmax(0,1fr)}
+    .weekly-review-grid input,.weekly-review-grid select,.weekly-budget-grid input {font-size:16px!important}
+    .weekly-review-grid button:not(.weekly-task-title) {min-height:44px}
+    .weekly-source-actions button {min-height:44px}
+    .weekly-source-actions {flex-wrap:nowrap}
+  }
   .plan-time-inputs label { display:flex;align-items:center;gap:4px; }
   .focus-quick select { vertical-align:middle; }
   @media screen and (max-width:700px) { .plan-daily-grid,.plan-week-grid{grid-template-columns:minmax(0,1fr)} .plan-time-inputs input {font-size:16px!important} }
@@ -315,6 +340,9 @@ async function writeSettingsChanges(uid, next, old) {
   // Merge changed dates only; separate dates changed on other devices are not overwritten.
   for (const [date,plan] of Object.entries(next.planningDays)) {
     if (!equalJSON(plan,old.planningDays[date])) await doc.set({planningDays:{[date]:plan}},{merge:true});
+  }
+  for (const [week,minutes] of Object.entries(next.weeklyBudgets)) {
+    if (!equalJSON(minutes,old.weeklyBudgets[week])) await doc.set({weeklyBudgets:{[week]:minutes}},{merge:true});
   }
   return next;
 }
@@ -863,7 +891,9 @@ function liveSettings(prefs) {
   for(const [date,v] of Object.entries(p.planningDays||{})) if(validDay(date)&&v&&Array.isArray(v.items)) {
     planningDays[date]={budgetMinutes:v.budgetMinutes===null||v.budgetMinutes===undefined?null:boundedMinutes(v.budgetMinutes),items:v.items.filter(i=>i&&typeof i.id==="string"&&(i.kind==="routine"||typeof i.taskId==="string")).map(i=>({...i,kind:i.kind==="routine"?"routine":"task",level:i.level==="flex"?"flex":"must",start:validStart(i.start)?i.start:"",minutes:boundedMinutes(i.minutes)}))};
   }
-  return {scratchpad:typeof p.scratchpad==="string"?p.scratchpad:"",starred:p.starred&&typeof p.starred==="object"?p.starred:{},projectRecords:records,planningDays,routineTemplates};
+  const weeklyBudgets={};
+  for (const [week,v] of Object.entries(p.weeklyBudgets||{})) if(validDay(week)&&monday(week)===week&&(v===null||typeof v==="number"&&Number.isFinite(v))) weeklyBudgets[week]=v===null?null:Math.min(10080,Math.max(0,Math.round(v)));
+  return {weeklyBudgets,scratchpad:typeof p.scratchpad==="string"?p.scratchpad:"",starred:p.starred&&typeof p.starred==="object"?p.starred:{},projectRecords:records,planningDays,routineTemplates};
 }
 function normalizeImportedTasks(rows) {
   const used=new Set(); let n=0;
@@ -906,21 +936,69 @@ function FocusQuick({task}) {
 }
 const planPanel={background:"#fff",border:"1px solid #e2e8f0",borderRadius:13,padding:12,minWidth:0};
 const planControl={border:"1px solid #cbd5e1",borderRadius:7,padding:"7px 8px",font:"inherit",fontSize:12,color:"#334155",background:"#fff",minWidth:0,maxWidth:"100%"};
-function PlanWorkspace({tasks,records,category,hideCompleted,setHideCompleted,date,setDate,mode,setMode,templates,setTemplates,days,updateDay,assignWeek,assignDay,removeDayItem,moveDayToWeek,carryDay,editTask,toggleDone}) {
+function PlanWorkspace({tasks,records,category,starred,weeklyBudgets,setWeeklyBudget,hideCompleted,setHideCompleted,date,setDate,mode,setMode,templates,setTemplates,days,updateDay,assignWeek,assignDay,removeDayItem,moveDayToWeek,carryDay,editTask,toggleDone}) {
   const [showRoutines,setShowRoutines]=useState(false);
   const [routineName,setRoutineName]=useState("");
   const [routineMins,setRoutineMins]=useState(15);
   const [search,setSearch]=useState("");
   const [chooseTask,setChooseTask]=useState("");
+  const [weeklySource,setWeeklySource]=useState("project");
+  const [sourceSearch,setSourceSearch]=useState("");
+  const [sourceCategory,setSourceCategory]=useState("");
+  const [openGroups,setOpenGroups]=useState(new Set());
+  const [weeklyPane,setWeeklyPane]=useState("source");
+  const [showAttention,setShowAttention]=useState(false);
   const [drop,setDrop]=useState("");
   const drag=useRef(null);
   const today=localDay(),tomorrow=shiftDay(today,1),week=monday(date),weekEnd=shiftDay(week,6);
   const current=dayPlan(days,date,templates),byId=new Map(tasks.map(t=>[t.TaskID,t]));
   const active=t=>t&&t.Archived!=="yes"&&t.Status!=="Done";
   const inFilter=t=>taskInCategory(records,t,category);
-  const weekTasks=tasks.filter(t=>t.Archived!=="yes"&&t["Focus Week"]===week&&["must","flex"].includes(t["Focus Level"])&&inFilter(t)&&(!hideCompleted||t.Status!=="Done"));
+  // Weekly commitments remain visible when browsing another project or category.
+  const allWeekTasks=tasks.filter(t=>t.Archived!=="yes"&&t["Focus Week"]===week&&["must","flex"].includes(t["Focus Level"]));
+  const weekTasks=allWeekTasks.filter(t=>(mode==="weekly"||inFilter(t))&&(!hideCompleted||t.Status!=="Done"));
+  const committedIds=new Set(allWeekTasks.map(t=>t.TaskID));
+  const available=tasks.filter(t=>active(t)&&!committedIds.has(t.TaskID)&&inFilter(t));
+  const due=t=>toInternal(t["Due Date"]);
+  const dueInWeek=t=>validDay(due(t))&&due(t)<=weekEnd;
+  const previousDailyIds=new Set(Object.entries(days).filter(([d])=>d<week).flatMap(([,p])=>p.items.filter(i=>i.kind==="task").map(i=>i.taskId)));
+  const upcomingDailyIds=new Set(Object.entries(days).filter(([d])=>d>=week).flatMap(([,p])=>p.items.filter(i=>i.kind==="task").map(i=>i.taskId)));
+  const earlier=t=>(validDay(t["Focus Week"])&&t["Focus Week"]<week&&["must","flex"].includes(t["Focus Level"]))||((!validDay(t["Focus Week"])||t["Focus Week"]<week)&&previousDailyIds.has(t.TaskID)&&!upcomingDailyIds.has(t.TaskID));
+  const rank=t=>({High:0,Medium:1,Low:2}[t.Priority]??3);
+  const compareTasks=(a,b)=>rank(a)-rank(b)||(validDay(due(a))?due(a):"9999").localeCompare(validDay(due(b))?due(b):"9999")||String(a.Task).localeCompare(String(b.Task));
+  const sourceCategories=[...new Map(available.flatMap(t=>taskCategoryEntries(records,t).map(c=>[c.name.toLowerCase(),c.name]))).values()].sort((a,b)=>a.localeCompare(b));
+  const sourceMatches=available.filter(t=>{
+    if(sourceSearch.trim()&&!([t.Task,t.Project,...taskCategoryEntries(records,t).map(c=>c.name)].join(" ").toLowerCase().includes(sourceSearch.trim().toLowerCase())))return false;
+    if(weeklySource==="category")return taskInCategory(records,t,sourceCategory);
+    if(weeklySource==="upcoming")return dueInWeek(t);
+    if(weeklySource==="starred")return !!starred[t.TaskID];
+    if(weeklySource==="carryover")return earlier(t);
+    if(weeklySource==="priority")return t.Priority==="High";
+    if(weeklySource==="unassigned")return !hasProject(t.Project);
+    return true;
+  }).sort(compareTasks);
+  const groupMap=new Map();
+  sourceMatches.forEach(t=>{const key=projectBucket(t);if(!groupMap.has(key))groupMap.set(key,[]);groupMap.get(key).push(t);});
+  const sourceGroups=[...groupMap].sort(([a],[b])=>projectBucketLabel(a).localeCompare(projectBucketLabel(b)));
+  const weeklyBudget=weeklyBudgets[week]??null;
+  const weeklyMust=allWeekTasks.filter(t=>t["Focus Level"]==="must").reduce((n,t)=>n+planMinutes(t),0);
+  const weeklyFlex=allWeekTasks.filter(t=>t["Focus Level"]==="flex").reduce((n,t)=>n+planMinutes(t),0);
+  const weeklyTotal=weeklyMust+weeklyFlex;
+  const weeklyUnknown=allWeekTasks.filter(t=>active(t)&&!planMinutes(t)).length;
+  const totalActive=tasks.filter(active);
+  const attentionProjects=[...new Set([...records.map(p=>p.name),...totalActive.map(projectBucket).filter(Boolean)])].map(name=>{
+    const p=projectInfo(records,name);
+    const work=totalActive.filter(t=>t.Project===name);
+    const committed=allWeekTasks.some(t=>t.Project===name);
+    const reasons=[];
+    if(p.status==="Completed"||p.status==="On Hold")return null;
+    if(p.priority==="High"&&!committed)reasons.push("High priority · not planned");
+    if(p.status==="Active"&&!work.some(t=>validDay(due(t))&&due(t)>=week)&&!committed)reasons.push("No upcoming due dates or weekly commitments");
+    const overdueCount=work.filter(t=>validDay(due(t))&&due(t)<today).length;
+    if(overdueCount)reasons.push(overdueCount+" overdue");
+    return reasons.length?{name,reasons}:null;
+  }).filter(Boolean);
   const planDates=id=>Object.entries(days).filter(([d,p])=>d>=week&&d<=weekEnd&&p.items.some(i=>i.kind==="task"&&i.taskId===id)).map(([d])=>d).sort();
-  const pastWeek=tasks.filter(t=>active(t)&&inFilter(t)&&validDay(t["Focus Week"])&&t["Focus Week"]<week&&["must","flex"].includes(t["Focus Level"]));
   const items=current.items.filter(i=>i.kind==="routine"||(byId.has(i.taskId)&&byId.get(i.taskId).Archived!=="yes"));
   const completed=i=>i.kind==="routine"?!!i.done:byId.get(i.taskId)?.Status==="Done";
   const shown=items.filter(i=>!hideCompleted||!completed(i));
@@ -969,13 +1047,55 @@ function PlanWorkspace({tasks,records,category,hideCompleted,setHideCompleted,da
       <button onClick={()=>editTask(t)} style={{border:0,background:"none",textAlign:"left",font:"inherit",fontWeight:650,color:"#1e293b",padding:0,cursor:"pointer",overflowWrap:"anywhere"}}>{t.Task}</button>
       <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:5,fontSize:11,color:"#64748b"}}><span>{projectBucketLabel(projectBucket(t))} · {planMinutes(t)?durationText(planMinutes(t)):"No estimate"}</span><PriorityDot priority={t.Priority}/></div>
       {!!dates.length&&<span style={{fontSize:11,color:"#4338ca"}}>Planned: {dates.map(prettyDay).join(", ")}</span>}
+      {mode==="weekly"&&active(t)&&<div className="weekly-source-actions"><button aria-label={"Move "+t.Task+" to "+(t["Focus Level"]==="must"?"flex":"must")} style={projectBtn} onClick={()=>assignWeek(t.TaskID,week,t["Focus Level"]==="must"?"flex":"must")}>{t["Focus Level"]==="must"?"★2 Flex":"★1 Must"}</button><button aria-label={"Remove "+t.Task+" from week"} style={{...projectBtn,background:"#f1f5f9",color:"#475569"}} onClick={()=>assignWeek(t.TaskID,"","")}>Remove</button></div>}
       {active(t)&&<select aria-label={"Plan "+t.Task} value="" onChange={e=>{const v=e.target.value;if(v==="must"||v==="flex")assignDay(t.TaskID,date,v);if(v==="wm"||v==="wf")assignWeek(t.TaskID,week,v==="wm"?"must":"flex");if(v==="clear")assignWeek(t.TaskID,"","");}} style={planControl}><option value="">Move / assign…</option><option value="must">★1 {prettyDay(date)}</option><option value="flex">★2 {prettyDay(date)}+</option><option value="wm">★1 Week</option><option value="wf">★2 Week+</option><option value="clear">Remove weekly focus</option></select>}
     </div>;
   }
   function lane(level,full){
-    const list=weekTasks.filter(t=>t["Focus Level"]===level&&(full||!planDates(t.TaskID).length));
+    const list=weekTasks.filter(t=>t["Focus Level"]===level&&(full||!planDates(t.TaskID).length)).sort(compareTasks);
     const target="week:"+level;
-    return <div {...dropProps(target)} style={{...planPanel,background:"#f8fafc",display:"grid",gap:7,alignContent:"start",...dropStyle(target)}}><div style={{display:"flex",justifyContent:"space-between",gap:6,fontSize:12,fontWeight:700,color:level==="must"?"#4338ca":"#92400e"}}>{level==="must"?"★1 Must this week":"★2 This week or next"}<span>{list.length}</span></div>{list.map(weeklyCard)}{!list.length&&<div style={{fontSize:12,color:"#94a3b8",padding:"8px 0"}}>Drop tasks here</div>}</div>;
+    return <div {...dropProps(target)} style={{...planPanel,background:mode==="weekly"?(level==="must"?"#fef2f2":"#fffbeb"):"#f8fafc",display:"grid",gap:7,alignContent:"start",...dropStyle(target)}}><div style={{display:"flex",justifyContent:"space-between",gap:6,fontSize:12,fontWeight:700,color:level==="must"?"#4338ca":"#92400e"}}>{level==="must"?"★1 Must this week":"★2 This week or next"}<span>{list.length} · {durationText(list.reduce((n,t)=>n+planMinutes(t),0))}</span></div>{list.map(weeklyCard)}{!list.length&&<div style={{fontSize:12,color:"#94a3b8",padding:"8px 0"}}>Drop tasks here</div>}</div>;
+  }
+  function sourceCard(t){
+    const dateDue=due(t);
+    const otherWeek=validDay(t["Focus Week"])&&t["Focus Week"]!==week&&["must","flex"].includes(t["Focus Level"]);
+    return <article key={t.TaskID} draggable onDragStart={e=>startDrag(e,{kind:"task",taskId:t.TaskID})} onDragEnd={finishDrag} className="plan-task-card" style={{...planPanel,padding:9,display:"grid",gap:6}}>
+      <button className="weekly-task-title" onClick={()=>editTask(t)} style={{font:"inherit",fontWeight:650,textAlign:"left",background:"none",border:0,padding:0,color:"#1e293b",cursor:"pointer",overflowWrap:"anywhere"}}>{t.Task}</button>
+      <div style={{display:"flex",gap:5,flexWrap:"wrap",alignItems:"center",fontSize:11,color:"#64748b"}}><span>{projectBucketLabel(projectBucket(t))} · {planMinutes(t)?durationText(planMinutes(t)):"No estimate"}</span><PriorityDot priority={t.Priority}/>{starred[t.TaskID]&&<span style={{color:"#d97706"}}>★</span>}</div>
+      {validDay(dateDue)&&<span style={{fontSize:11,color:dateDue<today?"#b91c1c":"#64748b"}}>Due {prettyDay(dateDue)}</span>}
+      {otherWeek&&<span style={{fontSize:11,color:"#92400e"}}>Currently planned: week of {prettyDay(t["Focus Week"])} · assigning moves it</span>}
+      <div className="weekly-source-actions"><button aria-label={"Assign "+t.Task+" must this week"} onClick={()=>assignWeek(t.TaskID,week,"must")} style={{...projectBtn,background:"#fee2e2",color:"#991b1b"}}>★1 Must</button><button aria-label={"Assign "+t.Task+" flexible this week"} onClick={()=>assignWeek(t.TaskID,week,"flex")} style={{...projectBtn,background:"#fef3c7",color:"#92400e"}}>★2 Flex</button></div>
+    </article>;
+  }
+  function openProject(name){setWeeklySource("project");setSourceSearch(name);setOpenGroups(prev=>new Set([...prev,name]));setWeeklyPane("source");}
+  function weeklyReview(){
+    const labels=[["project","Projects"],["category","Categories"],["upcoming","Upcoming"],["starred","Starred"],["carryover","Carryover"],["priority","High priority"],["unassigned","Unassigned"]];
+    const sourceCount=sourceMatches.length;
+    return <>
+      <section style={{...planPanel,display:"grid",gap:8}}>
+        <div className="weekly-budget-grid">
+          <label style={{fontWeight:650,fontSize:13,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>Weekly project hours <input aria-label="Available weekly project hours" type="number" min="0" max="168" step=".25" placeholder="Hours" value={weeklyBudget===null?"":weeklyBudget/60} onChange={e=>setWeeklyBudget(week,e.target.value===""?null:Math.min(10080,Math.max(0,Math.round(Number(e.target.value)*60)||0)))} style={{...planControl,width:90}}/></label>
+          <span style={{fontSize:14,fontWeight:700,marginLeft:"auto"}}>{durationText(weeklyTotal)} committed</span>
+        </div>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap",fontSize:12,fontWeight:650}}><span style={{color:"#991b1b"}}>★1 Must: {durationText(weeklyMust)}</span><span style={{color:"#92400e"}}>★2 Flex: {durationText(weeklyFlex)}</span></div>
+        {weeklyBudget!==null&&<><div style={{height:9,background:"#e2e8f0",borderRadius:5,display:"flex",overflow:"hidden"}}><div style={{background:"#dc2626",width:(weeklyMust/Math.max(weeklyBudget,weeklyTotal,1)*100)+"%"}}/><div style={{background:"#eab308",width:(weeklyFlex/Math.max(weeklyBudget,weeklyTotal,1)*100)+"%"}}/></div><div style={{fontSize:12,color:weeklyMust>weeklyBudget?"#b91c1c":"#166534"}}>{weeklyMust>weeklyBudget?durationText(weeklyMust-weeklyBudget)+" over on must-do work":durationText(weeklyBudget-weeklyMust)+" available after must-do work"}</div><div style={{fontSize:12,color:weeklyTotal>weeklyBudget?"#92400e":"#166534"}}>{weeklyTotal>weeklyBudget?durationText(weeklyTotal-weeklyBudget)+" over if all flexible work is included · overbooking allowed":durationText(weeklyBudget-weeklyTotal)+" remaining including flexible work"}</div></>}
+        <span style={{fontSize:11,color:"#64748b"}}>Based on task time estimates (upper end of each range). Completed commitments count toward the week.{weeklyUnknown?" "+weeklyUnknown+" active task(s) have no estimate yet.":""}</span>
+      </section>
+      <div className="weekly-mobile-switch"><button aria-pressed={weeklyPane==="source"} onClick={()=>setWeeklyPane("source")} style={weeklyPane==="source"?projectPrimary:projectBtn}>Find tasks ({sourceCount})</button><button aria-pressed={weeklyPane==="plan"} onClick={()=>setWeeklyPane("plan")} style={weeklyPane==="plan"?projectPrimary:projectBtn}>Weekly plan ({weekTasks.length})</button></div>
+      <div className="weekly-review-grid" data-pane={weeklyPane}>
+        <section className="weekly-source" style={{...planPanel,display:"grid",gap:8}}>
+          <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}><h3 style={{fontSize:15}}>Available tasks</h3><span style={{fontSize:12,color:"#64748b"}}>{sourceCount}</span></div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:4}}>{labels.map(([id,label])=><button key={id} aria-pressed={weeklySource===id} onClick={()=>setWeeklySource(id)} style={{...(weeklySource===id?projectPrimary:projectBtn),fontSize:12,padding:"7px 9px"}}>{label}</button>)}</div>
+          <input aria-label="Search available weekly tasks" placeholder="Search tasks, projects, categories…" value={sourceSearch} onChange={e=>setSourceSearch(e.target.value)} style={planControl}/>
+          {weeklySource==="category"&&<select aria-label="Weekly source category" value={sourceCategory} onChange={e=>setSourceCategory(e.target.value)} style={planControl}><option value="">All categories</option>{sourceCategories.map(c=><option key={c} value={c}>{c}</option>)}<option value={CATEGORY_NONE}>Uncategorized</option></select>}
+          {weeklySource==="project"&&<div style={{display:"flex",gap:5,flexWrap:"wrap"}}><button style={projectBtn} onClick={()=>setOpenGroups(new Set(sourceGroups.map(([p])=>p)))}>Expand all</button><button style={projectBtn} onClick={()=>setOpenGroups(new Set())}>Collapse all</button></div>}
+          <div className="weekly-source-list">{weeklySource==="project"?sourceGroups.map(([name,list])=>{const expanded=openGroups.has(name)||!!sourceSearch.trim();return <section key={name} style={{display:"grid",gap:6}}><button aria-expanded={expanded} onClick={()=>setOpenGroups(prev=>{const next=new Set(prev);if(next.has(name))next.delete(name);else next.add(name);return next;})} style={{...projectBtn,display:"flex",alignItems:"center",gap:6,textAlign:"left",background:"#f1f5f9",color:"#334155"}}><span>{expanded?"▾":"▸"}</span><span style={{flex:1,overflowWrap:"anywhere"}}>{projectBucketLabel(name)}</span><span>{list.length}</span></button>{expanded&&list.map(sourceCard)}</section>;}):sourceMatches.map(sourceCard)}{!sourceCount&&<p style={{color:"#64748b",fontSize:12}}>No matching unplanned tasks.</p>}</div>
+          <span style={{fontSize:11,color:"#64748b"}}>Tap ★1 or ★2, or drag a task into a commitment column. Assigned tasks leave this list.</span>
+        </section>
+        {["must","flex"].map(level=><div key={level} className="weekly-commitment">{lane(level,true)}</div>)}
+      </div>
+      {!!attentionProjects.length&&<section style={{...planPanel,display:"grid",gap:8}}><button aria-expanded={showAttention} onClick={()=>setShowAttention(v=>!v)} style={{...projectBtn,textAlign:"left",background:"#f8fafc",color:"#475569"}}>{showAttention?"▾":"▸"} Projects needing attention ({attentionProjects.length})</button>{showAttention&&attentionProjects.map(p=><div key={p.name} style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",borderBottom:"1px solid #e2e8f0",paddingBottom:6}}><strong style={{fontSize:13,flex:"1 1 120px"}}>{p.name}</strong><span style={{fontSize:12,color:"#92400e",flex:"2 1 140px"}}>{p.reasons.join(" · ")}</span><button style={projectBtn} onClick={()=>openProject(p.name)}>Review tasks</button></div>)}</section>}
+    </>;
   }
   function addRoutine(){
     const n=routineName.trim();if(!n)return;
@@ -994,14 +1114,14 @@ function PlanWorkspace({tasks,records,category,hideCompleted,setHideCompleted,da
       <button style={projectBtn} aria-label="Next planning period" onClick={()=>setDate(shiftDay(date,mode==="weekly"?7:1))}>→</button>
       <span style={{fontSize:12,fontWeight:650,color:"#475569"}}>{mode==="weekly"?prettyDay(week)+" – "+prettyDay(weekEnd):prettyDay(date)}</span>
     </div>
-    {category&&<div style={{fontSize:12,color:"#64748b"}}>Category filter applies to available tasks and weekly commitments. Your daily plan always shows all scheduled work.</div>}
-    <div style={{...planPanel,display:"flex",alignItems:"center",flexWrap:"wrap",gap:7}}>
+    {category&&<div style={{fontSize:12,color:"#64748b"}}>{mode==="weekly"?"Category filter applies to available tasks only. Weekly commitments and capacity always show all categories.":"Category filter applies to available tasks and weekly commitments. Your daily plan always shows all scheduled work."}</div>}
+    {mode==="daily"&&<div style={{...planPanel,display:"flex",alignItems:"center",flexWrap:"wrap",gap:7}}>
       <input aria-label="Search planning tasks" placeholder="Find a task…" value={search} onChange={e=>setSearch(e.target.value)} style={{...planControl,flex:"1 1 110px"}}/>
       <select aria-label="Choose planning task" value={chooseTask} onChange={e=>setChooseTask(e.target.value)} style={{...planControl,flex:"2 1 170px"}}><option value="">Select task</option>{candidates.map(t=><option key={t.TaskID} value={t.TaskID}>{t.Task} · {projectBucketLabel(projectBucket(t))}</option>)}</select>
       <button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignWeek(chooseTask,week,"must")}>★1 Week</button><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignWeek(chooseTask,week,"flex")}>★2 Week+</button>
       {mode==="daily"&&<><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignDay(chooseTask,date,"must")}>★1 Day</button><button disabled={!chooseTask} style={projectBtn} onClick={()=>chooseTask&&assignDay(chooseTask,date,"flex")}>★2 Day+</button></>}
-    </div>
-    {mode==="weekly"?<><div className="plan-week-grid">{lane("must",true)}{lane("flex",true)}</div>{!!pastWeek.length&&<section style={planPanel}><h3 style={{fontSize:15,marginBottom:8}}>Unfinished earlier weeks</h3><div className="plan-week-grid">{pastWeek.map(t=><div key={t.TaskID}><span style={{fontSize:11,color:"#b45309"}}>Week of {prettyDay(t["Focus Week"])}</span>{weeklyCard(t)}</div>)}</div></section>}</>:<div className="plan-daily-grid">
+    </div>}
+    {mode==="weekly"?weeklyReview():<div className="plan-daily-grid">
       <section style={{...planPanel,display:"grid",gap:9,alignContent:"start"}}><h3 style={{fontSize:16}}>Weekly commitments</h3><div style={{fontSize:12,color:"#64748b"}}>Unscheduled this week · {prettyDay(week)} – {prettyDay(weekEnd)}</div>{lane("must",false)}{lane("flex",false)}
         {!!carry.size&&<div style={{...planPanel,background:"#fffbeb",borderColor:"#fde68a",display:"grid",gap:7}}><h4 style={{fontSize:13,color:"#92400e"}}>Unfinished earlier plans</h4>{[...carry.entries()].map(([id,c])=><div key={id} draggable onDragStart={e=>startDrag(e,{kind:"carry",taskId:id,from:c.date})} onDragEnd={finishDrag} style={{...planPanel,padding:8,fontSize:12,display:"grid",gap:5}}><strong>{byId.get(id).Task}</strong><span style={{color:"#64748b"}}>{prettyDay(c.date)} · {durationText(c.item.minutes)}</span><button style={{...projectBtn,padding:"5px 7px",fontSize:11}} onClick={()=>carryDay(c.date,date,id,c.item.level)}>Carry to {prettyDay(date)}</button></div>)}</div>}
       </section>
@@ -1079,6 +1199,8 @@ function TaskManager({ user }) {
   const [syncRetry, setSyncRetry] = useState(0);
   const [pwModal, setPwModal] = useState(false);
   const [planningDays, setPlanningDays] = useState({});
+  const [weeklyBudgets, setWeeklyBudgets] = useState({});
+  function setWeeklyBudget(week,minutes){setWeeklyBudgets(prev=>({...prev,[week]:minutes}));}
   const [routineTemplates, setRoutineTemplates] = useState([]);
   const [planDate, setPlanDate] = useState(() => localDay());
   const [planMode, setPlanMode] = useState("daily");
@@ -1133,7 +1255,7 @@ function TaskManager({ user }) {
         baselineRef.current = taskBaseline(fireTasks);
         settingsBaselineRef.current = settings;
         setTasks(fireTasks); setNoteText(settings.scratchpad); setStarred(settings.starred);
-        setProjectRecords(settings.projectRecords); setPlanningDays(settings.planningDays); setRoutineTemplates(settings.routineTemplates);
+        setProjectRecords(settings.projectRecords); setPlanningDays(settings.planningDays); setRoutineTemplates(settings.routineTemplates); setWeeklyBudgets(settings.weeklyBudgets);
         setLoaded(true);
       } catch(e) { console.error(e); if (!cancelled) { setLoadError("Couldn't load your tasks. Check your connection and reload."); setLoaded(true); } }
     })();
@@ -1141,7 +1263,7 @@ function TaskManager({ user }) {
   }, [uid]);
   useEffect(() => {
     if (!loaded || loadError || !settingsBaselineRef.current) return;
-    const settings = {scratchpad:noteText,starred,projectRecords,planningDays,routineTemplates};
+    const settings = {weeklyBudgets,scratchpad:noteText,starred,projectRecords,planningDays,routineTemplates};
     const savedTasks = baselineRef.current;
     if (!pendingSyncRef.current && !syncFailedRef.current && tasks.length === savedTasks.size && tasks.every(t => equalJSON(t,savedTasks.get(t.TaskID))) && equalJSON(settings,settingsBaselineRef.current)) return;
     pendingSyncRef.current++; setSyncing(true);
@@ -1153,7 +1275,7 @@ function TaskManager({ user }) {
         syncFailedRef.current = false; setSyncError("");
       } catch(e) { console.error("Sync failed",e); syncFailedRef.current = true; setSyncError("Some changes have not synced. Keep this page open and retry."); }
     }).finally(() => { pendingSyncRef.current--; if (!pendingSyncRef.current) setSyncing(false); });
-  },[tasks,noteText,starred,projectRecords,planningDays,routineTemplates,loaded,loadError,uid,syncRetry]);
+  },[tasks,noteText,starred,projectRecords,planningDays,routineTemplates,weeklyBudgets,loaded,loadError,uid,syncRetry]);
   useEffect(() => {
     const warn = e => { if (pendingSyncRef.current || syncFailedRef.current) { e.preventDefault(); e.returnValue = ""; } };
     window.addEventListener("beforeunload",warn);
@@ -1422,7 +1544,7 @@ function TaskManager({ user }) {
     URL.revokeObjectURL(url);
   }
   function exportFullBackup() {
-    const data = {format:"manage-live-backup-v1",exportedAt:new Date().toISOString(),tasks,projectRecords,planningDays,routineTemplates,scratchpad:noteText,starred};
+    const data = {format:"manage-live-backup-v1",exportedAt:new Date().toISOString(),tasks,projectRecords,planningDays,routineTemplates,weeklyBudgets,scratchpad:noteText,starred};
     const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = "Manage-Backup-"+localDay()+".json"; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
@@ -1686,7 +1808,7 @@ function TaskManager({ user }) {
         {[CATEGORY_ALL, ...categories, CATEGORY_NONE].map(c => <button key={c || "all-categories"} aria-pressed={category.toLowerCase() === c.toLowerCase()} onClick={() => changeCategory(c)} style={{ ...(category.toLowerCase() === c.toLowerCase() ? projectPrimary : projectBtn), padding: "6px 10px", fontSize: 12 }}>{c === CATEGORY_ALL ? "All categories" : c === CATEGORY_NONE ? "Uncategorized" : c}</button>)}
       </div>
       {view === "plan" ? (
-        <div className="task-content" style={{padding:"16px 24px"}}><PlanWorkspace tasks={tasks} records={projectRecords} category={category} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} date={planDate} setDate={setPlanDate} mode={planMode} setMode={setPlanMode} templates={routineTemplates} setTemplates={setRoutineTemplates} days={planningDays} updateDay={updateDay} assignWeek={assignWeek} assignDay={assignDay} removeDayItem={removeDayItem} moveDayToWeek={moveDayToWeek} carryDay={carryDay} editTask={t=>setModal({mode:"edit",task:t})} toggleDone={toggleDone}/></div>
+        <div className="task-content" style={{padding:"16px 24px"}}><PlanWorkspace tasks={tasks} records={projectRecords} category={category} starred={starred} weeklyBudgets={weeklyBudgets} setWeeklyBudget={setWeeklyBudget} hideCompleted={hideCompleted} setHideCompleted={setHideCompleted} date={planDate} setDate={setPlanDate} mode={planMode} setMode={setPlanMode} templates={routineTemplates} setTemplates={setRoutineTemplates} days={planningDays} updateDay={updateDay} assignWeek={assignWeek} assignDay={assignDay} removeDayItem={removeDayItem} moveDayToWeek={moveDayToWeek} carryDay={carryDay} editTask={t=>setModal({mode:"edit",task:t})} toggleDone={toggleDone}/></div>
       ) : view === "projects" ? (
         <div style={{ padding: "16px 24px" }}>
           <ProjectWorkspace showDone={!hideCompleted} setShowDone={v => setHideCompleted(!v)} names={projects} records={projectRecords} tasks={tasks} categories={categories} category={category} onCategory={changeCategory} selected={selectedProject} onSelect={setSelectedProject} onNew={() => setNewProjectOpen(true)} onSave={saveProject} onFocus={toggleProjectFocus}
